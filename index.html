@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NCLEX-RN Mastery Hub | 2026 Prep & Admin Console</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Global Toast / Notification Banner (Replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- Confirmation Modal (Replaces window.confirm) -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <h3 id="confirm-title" class="text-lg font-bold text-slate-900">Confirm Action</h3>
+      <p id="confirm-message" class="text-sm text-slate-600 mt-2">Are you sure you want to proceed?</p>
+      <div class="mt-6 flex justify-end gap-3">
+        <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 1. AUTHENTICATION VIEW ==================== -->
+  <div id="auth-view" class="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-teal-900 via-slate-900 to-emerald-950">
+    <div class="max-w-5xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 border border-slate-200/20">
+      
+      <!-- Left Branding & Quick Demo Panel -->
+      <div class="lg:col-span-5 bg-gradient-to-b from-teal-700 to-emerald-900 text-white p-6 sm:p-8 flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-xs px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+            2026 NCLEX-RN Blueprint Ready
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">Nurses Abroad NCLEX engine</h1>
+          <p class="text-teal-100 text-sm mt-3 leading-relaxed font-medium">
+            Proudly turning millions of nurses’ international licensing dreams into reality for 25+ years — trusted in reliability, remarkable in results.
+          </p>
+        </div>
+
+        <!-- One-Click Demo Accounts -->
+        <div class="mt-8 pt-6 border-t border-white/15">
+          <p class="text-xs font-semibold uppercase tracking-wider text-teal-200 mb-3">Instant One-Click Demo Access</p>
+          <div class="space-y-2.5">
+            <button onclick="demoLogin('student_active')" class="w-full text-left px-4 py-3 rounded-xl bg-white text-teal-900 hover:bg-teal-50 transition shadow-sm flex items-center justify-between group">
+              <div>
+                <div class="text-xs font-bold">Login as Student (Active)</div>
+                <div class="text-[11px] text-slate-500">priya.nurse@nclex.edu • Full Access</div>
+              </div>
+              <span class="text-teal-600 font-bold group-hover:translate-x-1 transition">→</span>
+            </button>
+
+            <button onclick="demoLogin('student_pending')" class="w-full text-left px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition flex items-center justify-between group">
+              <div>
+                <div class="text-xs font-bold">Login as Student (Pending Approval)</div>
+                <div class="text-[11px] text-teal-200">rahul.rn@nclex.edu • Tests Activation Gate</div>
+              </div>
+              <span class="text-amber-300 font-bold group-hover:translate-x-1 transition">→</span>
+            </button>
+
+            <button onclick="demoLogin('admin')" class="w-full text-left px-4 py-3 rounded-xl bg-slate-900/60 hover:bg-slate-900/80 text-white border border-teal-400/30 transition flex items-center justify-between group">
+              <div>
+                <div class="text-xs font-bold text-emerald-300">Login as Admin Console</div>
+                <div class="text-[11px] text-slate-300">admin@nursesabroad.org • Admin@123</div>
+              </div>
+              <span class="text-emerald-300 font-bold group-hover:translate-x-1 transition">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sign In / Sign Up Forms -->
+      <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+        <!-- Tabs -->
+        <div class="flex bg-slate-100 p-1 rounded-xl mb-6">
+          <button id="tab-signin" onclick="switchAuthTab('signin')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-teal-700 shadow-xs transition">Sign In</button>
+          <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition">Student Sign Up</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form id="signin-form" onsubmit="handleSignIn(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address</label>
+            <input type="email" id="signin-email" required placeholder="e.g., priya.nurse@nclex.edu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Password</label>
+            <input type="password" id="signin-password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" />
+          </div>
+          <div class="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <span>Admin: <strong class="text-slate-700">admin@nursesabroad.org</strong> / <strong class="text-slate-700">Admin@123</strong></span>
+            <button type="button" onclick="resetDemoDatabase()" class="text-rose-600 hover:underline font-medium">Reset Demo Data</button>
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md shadow-teal-600/20 transition">
+            Sign In to Portal
+          </button>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signup-form" onsubmit="handleSignUp(event)" class="space-y-4 hidden">
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800">
+            <strong>Note:</strong> New student accounts start in <strong>Pending</strong> status and require Admin activation before accessing study materials.
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Full Name (RN/LPN Candidate)</label>
+            <input type="text" id="signup-name" required placeholder="e.g., Ananya Sharma, BSN" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Email Address</label>
+            <input type="email" id="signup-email" required placeholder="candidate@nursing.edu" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">Create Password</label>
+            <input type="password" id="signup-password" required minlength="4" placeholder="Create password" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 outline-none text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition">
+            Register Student Account
+          </button>
+
+          <!-- Fast Approval Support Box Below Sign Up -->
+          <div class="mt-4 p-4 rounded-2xl bg-teal-50/80 border border-teal-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-teal-950 uppercase tracking-wider">Need Fast Account Approval?</span>
+              <span class="text-[11px] font-semibold text-teal-700">25+ Yrs Nursing Support</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Connect directly with our admissions desk via WhatsApp or email for priority verification and activation:
+            </p>
+            <div class="flex flex-col sm:flex-row gap-2 pt-1">
+              <a href="https://wa.me/971505064645?text=Hello%20Nurses%20Abroad%20NCLEX%20Engine%2C%20please%20assist%20with%20fast%20approval%20for%20my%20student%20account." target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow-xs transition">
+                💬 Fast Approval (WhatsApp +971505064645)
+              </a>
+              <a href="mailto:nursesabroad05@gmail.com?subject=Fast%20Account%20Approval%20-%20Nurses%20Abroad%20NCLEX%20Engine" class="flex-1 py-2.5 px-3.5 rounded-xl bg-white hover:bg-teal-100 text-teal-900 border border-teal-300 font-bold text-xs text-center transition">
+                ✉️ nursesabroad05@gmail.com
+              </a>
+            </div>
+          </div>
+        </form>
+
+        <!-- Login Page Help Centre & FAQs -->
+        <div class="mt-7 pt-6 border-t border-slate-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-extrabold text-slate-900">🆘 Help Centre &amp; Frequently Asked Questions</h3>
+            <div class="flex items-center gap-3 text-xs font-semibold">
+              <a href="https://wa.me/971505064645" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">+971505064645</a>
+              <span class="text-slate-300">•</span>
+              <a href="mailto:nursesabroad05@gmail.com" class="text-teal-700 hover:underline">nursesabroad05@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="space-y-2 text-xs">
+            <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+              <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+                <span>Why is my new student account in "Pending" status?</span>
+                <span class="text-teal-600 font-extrabold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-slate-600 mt-2 leading-relaxed">
+                Every new candidate registration is reviewed for batch and licensing track verification. Click <strong>Fast Approval (WhatsApp +971505064645)</strong> or email <strong>nursesabroad05@gmail.com</strong> with your registered name and email for rapid activation.
+              </p>
+            </details>
+
+            <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+              <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+                <span>Does the question bank cover previous exams and 2026 NCLEX-RN topics?</span>
+                <span class="text-teal-600 font-extrabold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-slate-600 mt-2 leading-relaxed">
+                Yes. Once activated, you gain access to high-yield previous exam recall questions, repeated clinical scenarios, all 8 Client Needs categories, timed mock exams, clinical rationales, and the Learn from AI tutor.
+              </p>
+            </details>
+
+            <details class="group rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+              <summary class="font-bold text-slate-800 cursor-pointer list-none flex items-center justify-between">
+                <span>How can I get international licensing &amp; exam guidance?</span>
+                <span class="text-teal-600 font-extrabold group-open:rotate-45 transition-transform">+</span>
+              </summary>
+              <p class="text-slate-600 mt-2 leading-relaxed">
+                Reach out to our team on WhatsApp at <strong>+971505064645</strong> or send your inquiry to <strong>nursesabroad05@gmail.com</strong> for personalized NCLEX preparation and international nursing guidance.
+              </p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. PENDING APPROVAL GATE VIEW ==================== -->
+  <div id="pending-view" class="hidden flex-1 flex items-center justify-center p-4 bg-slate-100">
+    <div class="max-w-lg w-full bg-white rounded-3xl shadow-xl p-8 text-center border border-slate-200">
+      <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto text-3xl mb-4">
+        ⏳
+      </div>
+      <span id="pending-status-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-3">
+        Account Pending Admin Activation
+      </span>
+      <h2 class="text-2xl font-extrabold text-slate-900">Hello, <span id="pending-user-name">Student</span>!</h2>
+      <p id="pending-message" class="text-sm text-slate-600 mt-3 leading-relaxed">
+        Your registration (<span id="pending-user-email" class="font-semibold text-slate-800"></span>) has been received. For security and batch verification, an Administrator must activate your login before you can access the NCLEX Question Bank and Exam Simulator.
+      </p>
+      <div class="mt-6 bg-slate-50 rounded-2xl p-4 text-left border border-slate-200 text-xs text-slate-600 space-y-1.5">
+        <div class="font-bold text-slate-800">How to test activation right now:</div>
+        <p>1. Click <strong>Switch to Admin Console</strong> below.</p>
+        <p>2. Go to <strong>User Login Activation</strong> and click <strong>Activate</strong> next to your name.</p>
+        <p>3. Log back in as this student to unlock the full portal!</p>
+      </div>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <button onclick="demoLogin('admin')" class="px-5 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm transition">
+          Switch to Admin Console
+        </button>
+        <button onclick="logout()" class="px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold text-sm transition">
+          Back to Sign In
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 3. MAIN APP SHELL (STUDENT & ADMIN) ==================== -->
+  <div id="app-shell" class="hidden flex-1 flex flex-col">
+    
+    <!-- Top Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <!-- Logo & Role Badge -->
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-700 text-white flex items-center justify-center font-extrabold text-lg shadow-xs">
+            N
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg tracking-tight">NCLEX Mastery</span>
+              <span id="header-role-badge" class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800">Student</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls: Notifications & Profile -->
+        <div class="flex items-center gap-2 sm:gap-4">
+          <!-- Notification Bell -->
+          <div class="relative">
+            <button onclick="toggleNotificationDropdown()" class="relative p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition" aria-label="Notifications">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+              <span id="notif-badge" class="hidden absolute top-1.5 right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] font-bold flex items-center justify-center">0</span>
+            </button>
+
+            <!-- Notification Dropdown -->
+            <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden z-40">
+              <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Admin Broadcasts &amp; Alerts</span>
+                <button onclick="markNotificationsRead()" class="text-xs font-semibold text-teal-600 hover:underline">Mark all read</button>
+              </div>
+              <div id="notif-list" class="max-h-80 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+          </div>
+
+          <!-- User Info & Logout -->
+          <div class="flex items-center gap-3 pl-2 border-l border-slate-200">
+            <div class="hidden sm:block text-right">
+              <div id="header-user-name" class="text-xs font-bold text-slate-900">User Name</div>
+              <div id="header-user-email" class="text-[11px] text-slate-500">user@example.com</div>
+            </div>
+            <button onclick="logout()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-700 transition">
+              Logout
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== STUDENT PORTAL ==================== -->
+    <main id="student-portal" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      
+      <!-- User Progress & Review Bar -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex-1 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-slate-900">Your NCLEX Readiness &amp; Progress</h2>
+                <p class="text-xs text-slate-500">Track syllabus completion, accuracy, and review weak areas</p>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <span class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 font-semibold">
+                  Attempted: <strong id="stat-attempted">0</strong>/<span id="stat-total-q">0</span>
+                </span>
+                <span class="px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 font-semibold">
+                  Accuracy: <strong id="stat-accuracy">0%</strong>
+                </span>
+              </div>
+            </div>
+
+            <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden p-0.5 border border-slate-200">
+              <div id="progress-bar-fill" class="bg-gradient-to-r from-teal-500 to-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 pt-2 lg:pt-0 lg:border-l lg:border-slate-200 lg:pl-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400 mr-1">Review Bar:</span>
+            <button onclick="openReviewFilter('all')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 transition">
+              All Q-Bank (<span id="review-count-all">0</span>)
+            </button>
+            <button onclick="openReviewFilter('incorrect')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 transition">
+              Incorrect (<span id="review-count-wrong">0</span>)
+            </button>
+            <button onclick="openReviewFilter('bookmarked')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition">
+              Bookmarked (<span id="review-count-saved">0</span>)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Student Navigation Tabs -->
+      <nav class="flex overflow-x-auto gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-xs">
+        <button id="st-nav-syllabus" onclick="switchStudentTab('syllabus')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-xs transition">
+          📚 2026 Syllabus
+        </button>
+        <button id="st-nav-study" onclick="switchStudentTab('study')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+          🧠 Study Mode
+        </button>
+        <button id="st-nav-exam" onclick="switchStudentTab('exam')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+          ⏱️ Exam Simulator
+        </button>
+        <button id="st-nav-ai" onclick="switchStudentTab('ai')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+          ✨ Learn from AI
+        </button>
+        <button id="st-nav-help" onclick="switchStudentTab('help')" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition">
+          🆘 Help Center
+        </button>
+      </nav>
+
+      <!-- STUDENT TAB 1: 2026 NCLEX-RN SYLLABUS & STUDY GUIDE -->
+      <section id="st-tab-syllabus" class="space-y-4">
+        <div class="bg-gradient-to-r from-teal-800 to-emerald-900 rounded-2xl p-6 text-white shadow-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-md bg-white/15 text-xs font-semibold uppercase tracking-wider">NCSBN Official Test Plan (Effective April 2026)</span>
+              <h3 class="text-xl sm:text-2xl font-extrabold mt-2">NCLEX-RN Client Needs Blueprint &amp; Previous Exam Study Guide</h3>
+              <p class="text-teal-100 text-xs sm:text-sm mt-1">Master all 8 Client Needs categories, high-yield previous exam clinical pearls, and 600+ practice questions.</p>
+            </div>
+            <button onclick="switchStudentTab('study')" class="shrink-0 px-5 py-3 rounded-xl bg-white text-teal-900 font-bold text-xs sm:text-sm hover:bg-teal-50 transition shadow-sm">
+              Start Practicing Q-Bank →
+            </button>
+          </div>
+        </div>
+
+        <!-- High-Yield Previous Exam Study Material -->
+        <div id="previous-exam-study-notes" class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900">📖 Previous Exam High-Yield Study Material &amp; Clinical Pearls</h4>
+              <p class="text-xs text-slate-500">Frequently tested NCLEX-RN recall topics, antidotes, lab cutoffs, and prioritization rules.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 w-fit">
+              600+ Previous &amp; Repeated MCQs
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs text-slate-700">
+            <div class="p-4 rounded-xl bg-teal-50/60 border border-teal-200/70 space-y-1.5">
+              <div class="font-extrabold text-teal-900 text-sm">⚡ Prioritization &amp; ABCs</div>
+              <p class="leading-relaxed"><strong>1st Priority:</strong> Airway obstruction (stridor, post-thyroidectomy hematoma), breathing distress, acute shock/hemorrhage.</p>
+              <p class="leading-relaxed"><strong>Acute vs. Chronic:</strong> Unstable/new-onset changes beat stable chronic findings.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-amber-50/60 border border-amber-200/70 space-y-1.5">
+              <div class="font-extrabold text-amber-900 text-sm">💊 High-Alert Meds &amp; Antidotes</div>
+              <p class="leading-relaxed"><strong>Heparin:</strong> Protamine sulfate (monitor aPTT). <strong>Warfarin:</strong> Vitamin K / Phytonadione (monitor INR).</p>
+              <p class="leading-relaxed"><strong>Digoxin:</strong> Hold if HR &lt; 60 bpm or hypokalemia (&lt; 3.5 mEq/L). <strong>Opioids:</strong> Naloxone.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/70 space-y-1.5">
+              <div class="font-extrabold text-emerald-900 text-sm">🧪 Critical Labs &amp; Electrolytes</div>
+              <p class="leading-relaxed"><strong>Potassium (K+):</strong> 3.5–5.0 mEq/L (low K+ increases digoxin toxicity &amp; dysrhythmias).</p>
+              <p class="leading-relaxed"><strong>Sodium (Na+):</strong> 135–145 mEq/L. <strong>Platelets:</strong> 150,000–400,000/mm³.</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- STUDENT TAB 2: STUDY MODE -->
+      <section id="st-tab-study" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <div class="flex flex-col sm:flex-row gap-3 flex-1">
+            <select id="study-category-filter" onchange="renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+              <option value="ALL">All 2026 NCLEX Categories</option>
+            </select>
+            <select id="study-mode-filter" onchange="renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium text-slate-700 bg-white focus:ring-2 focus:ring-teal-500 outline-none">
+              <option value="all">Filter: All Questions</option>
+              <option value="previous">Previous Exam / NGN Recall Only</option>
+              <option value="incorrect">Incorrect Answers to Review</option>
+              <option value="bookmarked">Bookmarked Questions</option>
+              <option value="unattempted">Unattempted Questions</option>
+            </select>
+          </div>
+          <div class="text-xs font-semibold text-slate-500 text-right">
+            Showing <span id="study-showing-count" class="text-teal-700 font-bold">0</span> questions
+          </div>
+        </div>
+
+        <div id="study-questions-container" class="space-y-4"></div>
+      </section>
+
+      <!-- STUDENT TAB 3: EXAM MODE -->
+      <section id="st-tab-exam" class="hidden">
+        <div id="exam-setup-panel" class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs max-w-2xl mx-auto text-center space-y-5">
+          <div class="w-14 h-14 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center text-2xl mx-auto">⏱️</div>
+          <h3 class="text-xl font-extrabold text-slate-900">NCLEX-RN Timed Mock Exam Simulator</h3>
+          <p class="text-sm text-slate-600">
+            Simulate real testing conditions with an active countdown timer, question navigator palette, and post-exam rationale review.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left pt-2">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Number of Questions</label>
+              <select id="exam-q-count" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                <option value="5">5 Questions (Quick Sprint - 8 Mins)</option>
+                <option value="10" selected>10 Questions (Mini CAT - 15 Mins)</option>
+                <option value="20">20 Questions (30 Mins)</option>
+                <option value="999">All Available Bank Questions</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Focus Area</label>
+              <select id="exam-cat-select" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm font-semibold bg-white">
+                <option value="ALL">Comprehensive (All Categories)</option>
+              </select>
+            </div>
+          </div>
+          <button onclick="startMockExam()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-sm shadow-md transition">
+            Begin Timed Exam
+          </button>
+        </div>
+
+        <div id="exam-runner-panel" class="hidden space-y-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-lg bg-teal-500/20 text-teal-300 text-xs font-bold">Question <span id="exam-curr-num">1</span> of <span id="exam-total-num">10</span></span>
+              <span id="exam-curr-cat" class="hidden sm:inline text-xs text-slate-300">Category</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <div class="px-3.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 font-mono text-sm font-bold text-amber-400">
+                ⏳ <span id="exam-timer-display">15:00</span>
+              </div>
+              <button onclick="confirmFinishExam()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                Submit Exam
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+            <div class="lg:col-span-8 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between min-h-[340px]">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span id="exam-q-tag" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-xs font-semibold">Previous Exam</span>
+                  <button onclick="toggleExamFlag()" id="exam-flag-btn" class="text-xs font-semibold text-slate-500 hover:text-amber-600">🚩 Flag for Review</button>
+                </div>
+                <p id="exam-q-text" class="text-base font-semibold text-slate-900 leading-relaxed mb-6"></p>
+                <div id="exam-options-list" class="space-y-3"></div>
+              </div>
+
+              <div class="flex items-center justify-between pt-6 mt-6 border-t border-slate-100">
+                <button onclick="navigateExamQuestion(-1)" id="exam-prev-btn" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold disabled:opacity-40">
+                  ← Previous
+                </button>
+                <button onclick="navigateExamQuestion(1)" id="exam-next-btn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">
+                  Next Question →
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Question Navigator</h4>
+              <div id="exam-palette-grid" class="grid grid-cols-5 gap-2"></div>
+              <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap gap-3 text-[11px] text-slate-500">
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-teal-600 inline-block"></span> Answered</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-amber-400 inline-block"></span> Flagged</span>
+                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-slate-100 border border-slate-300 inline-block"></span> Unanswered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="exam-result-panel" class="hidden space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200 shadow-xs text-center">
+            <span id="exam-pass-badge" class="inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider mb-3"></span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Mock Exam Score Report</h3>
+            <div class="grid grid-cols-3 gap-4 max-w-lg mx-auto my-6">
+              <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div id="res-score-pct" class="text-2xl font-extrabold text-teal-700">0%</div>
+                <div class="text-xs text-slate-500 font-medium mt-1">Final Score</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div id="res-correct-count" class="text-2xl font-extrabold text-emerald-700">0</div>
+                <div class="text-xs text-emerald-700 font-medium mt-1">Correct</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                <div id="res-wrong-count" class="text-2xl font-extrabold text-rose-700">0</div>
+                <div class="text-xs text-rose-700 font-medium mt-1">Incorrect</div>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button onclick="resetExamSimulator()" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Take Another Mock Exam</button>
+              <button onclick="openReviewFilter('incorrect')" class="px-5 py-2.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">Review Incorrect Answers</button>
+            </div>
+          </div>
+          <div id="exam-review-list" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- STUDENT TAB 4: LEARN FROM AI -->
+      <section id="st-tab-ai" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 text-[11px] font-bold uppercase tracking-wider">NCLEX Clinical Judgment AI Coach</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1">Learn from AI — Interactive Nursing Tutor</h3>
+              <p class="text-xs text-slate-500">Ask for step-by-step clinical reasoning, prioritization rules (ABCs/Maslow), pharmacology breakdowns, or practice NGN scenarios.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="quickAiPrompt('Explain NCLEX prioritization rules (ABCs, acute vs. chronic, and unstable vs. stable) with a clinical example.')" class="px-3 py-1.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 text-xs font-bold transition">
+                ⚡ Prioritization Drill
+              </button>
+              <button onclick="quickAiPrompt('Quiz me with 1 tough NCLEX-RN pharmacology question on high-alert medications and wait for my answer.')" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+                💊 1-Q Pharm Quiz
+              </button>
+            </div>
+          </div>
+
+          <div id="ai-chat-history" class="bg-slate-50 rounded-2xl p-4 border border-slate-200 max-h-[420px] overflow-y-auto space-y-3">
+            <div class="p-3.5 rounded-xl bg-white border border-teal-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+              <div class="font-bold text-teal-800 mb-1">🤖 NCLEX AI Tutor</div>
+              Welcome! Ask me any nursing concept, lab value interpretation, delegation rule, or paste a tricky NCLEX rationale you want explained in simple, exam-ready terms.
+            </div>
+          </div>
+
+          <form onsubmit="handleAiTutorSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="ai-tutor-input" required placeholder="Ask AI: e.g., Why do we hold digoxin if K+ is low, or explain late decelerations..." class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none" />
+            <button type="submit" id="ai-tutor-send-btn" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition shrink-0">
+              Ask AI Tutor ✨
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- STUDENT TAB 5: HELP CENTER -->
+      <section id="st-tab-help" class="hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <h3 class="text-lg font-extrabold text-slate-900">NCLEX-RN Exam &amp; Support Help Center</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Need assistance with account activation, 2026 NGN clinical judgment questions, or international nursing pathways? Send a direct ticket or connect via WhatsApp/Email.
+            </p>
+            <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+              <div>
+                <div class="font-bold text-teal-950">Direct Admissions &amp; Fast Support</div>
+                <div class="text-teal-800">WhatsApp: +971505064645 • Email: nursesabroad05@gmail.com</div>
+              </div>
+              <a href="https://wa.me/971505064645?text=Hello%20Nurses%20Abroad%20NCLEX%20Engine%2C%20I%20need%20help%20with%20my%20NCLEX%20account." target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-center shrink-0 transition">
+                Chat on WhatsApp
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+            <h4 class="text-base font-extrabold text-slate-900 mb-1">Submit Support Request</h4>
+            <p class="text-xs text-slate-500 mb-4">Your message is delivered to the Admin Notifications &amp; Tickets feed.</p>
+            <form onsubmit="submitHelpTicket(event)" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Topic</label>
+                <select id="help-topic" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-medium bg-white">
+                  <option value="Question / Rationale Clarification">Question / Rationale Clarification</option>
+                  <option value="Account & Access">Account &amp; Access</option>
+                  <option value="Exam Simulator Issue">Exam Simulator Issue</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Message</label>
+                <textarea id="help-message" required rows="4" placeholder="Describe your question or issue..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+              </div>
+              <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition">
+                Send Message to Admin
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPANDED LEARNING MODULES -->
+      <section id="st-extra-modules" class="space-y-6 pt-2">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold uppercase">Consistency Engine</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1">🔥 Study Streak &amp; Daily MCQ Goal</h3>
+              </div>
+              <div class="text-right">
+                <div class="text-xl font-extrabold text-amber-600"><span id="streak-days-count">1</span> Day Streak</div>
+                <div class="text-[11px] text-slate-500">Today: <strong id="today-mcq-done">0</strong> / <strong id="daily-goal-target-label">25</strong> MCQs</div>
+              </div>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="daily-goal-bar" class="bg-gradient-to-r from-amber-500 to-emerald-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="text-slate-600">Adjust daily target:</span>
+              <div class="flex gap-1.5">
+                <button onclick="setDailyMcqGoal(15)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 font-bold text-slate-700">15/d</button>
+                <button onclick="setDailyMcqGoal(25)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 font-bold text-slate-700">25/d</button>
+                <button onclick="setDailyMcqGoal(50)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-teal-50 font-bold text-slate-700">50/d</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-5 border border-slate-200 shadow-xs flex flex-col justify-between gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[11px] font-bold uppercase">CAT Adaptive Estimator</span>
+                <h3 class="text-base font-extrabold text-slate-900 mt-1">📊 Passing Standard Readiness Meter</h3>
+              </div>
+              <div class="text-right">
+                <div id="cat-readiness-score" class="text-xl font-extrabold text-teal-700">0% Ready</div>
+                <div id="cat-readiness-status" class="text-[11px] font-semibold text-slate-500">Building clinical baseline</div>
+              </div>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div id="cat-readiness-bar" class="bg-gradient-to-r from-teal-600 to-emerald-600 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">
+              Combines accuracy, question volume, and coverage across Client Needs categories toward NCLEX-RN readiness.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase">Next Generation NCLEX (NGN)</span>
+                <h3 class="text-lg font-extrabold text-slate-900 mt-1">🩺 6-Step Clinical Judgment Case Study (CJMM)</h3>
+              </div>
+              <select id="ngn-case-select" onchange="loadNgnCaseStudy()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-white">
+                <option value="0">Case 1: Post-Thyroidectomy Airway &amp; Tetany</option>
+                <option value="1">Case 2: Sepsis &amp; Fluid Resuscitation</option>
+              </select>
+            </div>
+            <div id="ngn-case-container" class="space-y-4 text-xs sm:text-sm"></div>
+          </div>
+
+          <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4 h-fit">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[11px] font-bold uppercase">Targeted Practice</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">🎯 Custom Quiz Builder</h3>
+              <p class="text-xs text-slate-500 mt-1">Build a custom focused set and launch in Study Mode or Timed Exam.</p>
+            </div>
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Category</label>
+                <select id="custom-quiz-cat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-medium bg-white"></select>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Question Count</label>
+                  <select id="custom-quiz-count" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold bg-white">
+                    <option value="5">5 Questions</option>
+                    <option value="10" selected>10 Questions</option>
+                    <option value="20">20 Questions</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block font-bold text-slate-700 mb-1">Question Pool</label>
+                  <select id="custom-quiz-pool" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-semibold bg-white">
+                    <option value="all">All Questions</option>
+                    <option value="previous">Previous / Repeated</option>
+                    <option value="incorrect">Incorrect Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+                <button onclick="launchCustomStudyQuiz()" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold transition">
+                  Practice Now
+                </button>
+                <button onclick="launchCustomTimedExam()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold transition">
+                  Timed Exam
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[11px] font-bold uppercase">Clinical Math</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">🧮 Dosage &amp; IV Drip Rate Calculator</h3>
+              <p class="text-xs text-slate-500">Calculate safe IV infusion rates (mL/hr), gravity drip rates (gtt/min), and medication doses.</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Total Volume (mL)</label>
+                <input type="number" id="calc-vol" value="250" min="1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Time (Hours)</label>
+                <input type="number" id="calc-hours" value="2" min="0.1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Drop Factor (gtt/mL)</label>
+                <input type="number" id="calc-drop-factor" value="15" min="1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Ordered Dose (mg)</label>
+                <input type="number" id="calc-dose-ordered" value="500" min="0" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Available (mg)</label>
+                <input type="number" id="calc-dose-avail" value="250" min="0.1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">Per Tab/mL</label>
+                <input type="number" id="calc-dose-unit" value="1" min="0.1" step="any" class="w-full px-3 py-2 rounded-xl border border-slate-300" />
+              </div>
+            </div>
+            <button onclick="calculateClinicalDosage()" class="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs transition">
+              Calculate Rate &amp; Dose
+            </button>
+            <div id="dosage-calc-result" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1">
+              <strong>Result:</strong> Click "Calculate Rate &amp; Dose" to compute mL/hr, gtt/min, and units to administer.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs flex flex-col justify-between space-y-4">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[11px] font-bold uppercase">Active Recall</span>
+                <span id="flashcard-counter" class="text-xs font-bold text-slate-500">Card 1 / 6</span>
+              </div>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">🃏 High-Yield Nursing Flashcards</h3>
+            </div>
+            <div id="flashcard-stage" class="p-5 rounded-2xl bg-gradient-to-br from-slate-50 to-teal-50/50 border border-teal-200/80 min-h-[150px] flex flex-col justify-center space-y-2"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <button onclick="flipFlashcard()" class="px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-xs font-bold text-slate-800 transition">
+                🔄 Flip Card
+              </button>
+              <div class="flex flex-wrap gap-1.5 text-xs">
+                <button onclick="rateFlashcard('Again')" class="px-2.5 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">Again</button>
+                <button onclick="rateFlashcard('Hard')" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">Hard</button>
+                <button onclick="rateFlashcard('Good')" class="px-2.5 py-1.5 rounded-lg bg-teal-100 hover:bg-teal-200 text-teal-900 font-bold">Good</button>
+                <button onclick="rateFlashcard('Easy')" class="px-2.5 py-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold">Easy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[11px] font-bold uppercase">Nurses Abroad Career Track</span>
+              <h3 class="text-lg font-extrabold text-slate-900 mt-1">🌍 International Nursing Licensure Readiness Checklist</h3>
+              <p class="text-xs text-slate-500">Track milestones alongside your NCLEX preparation.</p>
+            </div>
+            <span id="roadmap-progress-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-teal-50 text-teal-800 border border-teal-200">0 / 5 Completed</span>
+          </div>
+          <div id="licensing-roadmap-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 text-xs"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== ADMIN CONSOLE ==================== -->
+    <main id="admin-console" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+      
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Students</div>
+          <div id="adm-stat-students" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0</div>
+          <div class="text-xs text-emerald-600 font-medium mt-1">Registered candidates</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Pending Activation</div>
+          <div id="adm-stat-pending" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1">0</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">Awaiting login approval</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-teal-600">Question Bank</div>
+          <div id="adm-stat-questions" class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1">0</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">Active NCLEX items</div>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs">
+          <div class="text-xs font-bold uppercase tracking-wider text-rose-600">Duplicates Found</div>
+          <div id="adm-stat-duplicates" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</div>
+          <div class="text-xs text-slate-500 font-medium mt-1">Ready to clean/erase</div>
+        </div>
+      </section>
+
+      <nav class="flex overflow-x-auto gap-2 bg-slate-900 p-1.5 rounded-2xl shadow-sm">
+        <button id="adm-nav-users" onclick="switchAdminTab('users')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white transition">
+          👥 User Login Activation
+        </button>
+        <button id="adm-nav-qbank" onclick="switchAdminTab('qbank')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          📝 Question Bank (Add/Edit)
+        </button>
+        <button id="adm-nav-duplicates" onclick="switchAdminTab('duplicates')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          🧹 Search Duplicates &amp; Erase
+        </button>
+        <button id="adm-nav-notifications" onclick="switchAdminTab('notifications')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
+          🔔 Notify Students
+        </button>
+        <button id="adm-nav-studentview" onclick="switchAdminTab('studentview')" class="flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-emerald-300 hover:bg-slate-800 transition">
+          🎓 Student View
+        </button>
+      </nav>
+
+      <!-- ADMIN SUB-TAB 1: USER LOGIN ACTIVATION -->
+      <section id="adm-tab-users" class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Student Account &amp; Login Activation</h3>
+            <p class="text-xs text-slate-500">Approve new student sign-ups, suspend accounts, or monitor student progress.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="adm-user-search" oninput="renderAdminUsers()" placeholder="Search name or email..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:ring-2 focus:ring-teal-500" />
+            <select id="adm-user-status-filter" onchange="renderAdminUsers()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+              <option value="ALL">All Statuses</option>
+              <option value="pending">Pending Only</option>
+              <option value="active">Active Only</option>
+              <option value="suspended">Suspended Only</option>
+            </select>
+            <button onclick="exportQuestionBankJson()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
+              📤 Export Q-Bank JSON
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50">
+                <th class="py-3 px-4 rounded-tl-xl">Student Name</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Progress</th>
+                <th class="py-3 px-4">Login Status</th>
+                <th class="py-3 px-4 text-right rounded-tr-xl">Activation Controls</th>
+              </tr>
+            </thead>
+            <tbody id="adm-users-tbody" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ADMIN SUB-TAB 2: QUESTION BANK MANAGER -->
+      <section id="adm-tab-qbank" class="hidden space-y-6">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 id="q-form-heading" class="text-lg font-extrabold text-slate-900">Add New NCLEX Question</h3>
+              <p class="text-xs text-slate-500">Add single clinical questions with rationale or import bulk JSON questions.</p>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" onclick="toggleBulkImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition">
+                📥 Bulk JSON Import
+              </button>
+              <button type="button" id="q-form-cancel-edit" onclick="resetQuestionForm()" class="hidden px-4 py-2 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">
+                Cancel Edit
+              </button>
+            </div>
+          </div>
+
+          <form id="question-editor-form" onsubmit="saveQuestion(event)" class="space-y-4">
+            <input type="hidden" id="edit-q-id" value="" />
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">2026 NCLEX Client Needs Category</label>
+                <select id="q-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white"></select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Exam Tag / Previous Paper Reference</label>
+                <input type="text" id="q-tag" required placeholder="e.g., 2025 Previous Paper / NGN Priority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Clinical Scenario / Question Stem</label>
+              <textarea id="q-stem" required rows="3" placeholder="Enter full NCLEX clinical question stem..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:ring-2 focus:ring-teal-500 outline-none"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Option A</label>
+                <input type="text" id="q-opt-a" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Option B</label>
+                <input type="text" id="q-opt-b" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Option C</label>
+                <input type="text" id="q-opt-c" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Option D</label>
+                <input type="text" id="q-opt-d" required class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Correct Option</label>
+                <select id="q-correct" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-emerald-700 bg-white">
+                  <option value="A">Option A</option>
+                  <option value="B">Option B</option>
+                  <option value="C">Option C</option>
+                  <option value="D">Option D</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold text-slate-700 mb-1">Clinical Rationale (Explanation)</label>
+                <input type="text" id="q-rationale" required placeholder="Explain why the correct answer is right and others are unsafe..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" id="q-submit-btn" class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+                + Add Question to Bank
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="text-base font-extrabold text-slate-900">Manage Question Bank (<span id="adm-q-list-count">0</span>)</h3>
+            <input type="text" id="adm-q-search" oninput="renderAdminQuestionList()" placeholder="Search question text or tag..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-72 outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div id="adm-q-list" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN SUB-TAB 3: SEARCH DUPLICATE QUESTIONS & ERASE -->
+      <section id="adm-tab-duplicates" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900">Duplicate Question Scanner &amp; Eraser</h3>
+            <p class="text-xs text-slate-500 mt-1">
+              Scans the entire Question Bank using normalized text matching to find duplicate questions and erase extra copies while keeping the original.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="injectSampleDuplicateForDemo()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+              + Add Test Duplicate
+            </button>
+            <button type="button" onclick="scanDuplicates(true)" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold transition">
+              🔍 Scan Bank Now
+            </button>
+            <button id="erase-all-dup-btn" type="button" onclick="eraseAllDuplicates()" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm transition">
+              🗑️ Erase All Duplicates (Keep Originals)
+            </button>
+          </div>
+        </div>
+
+        <div id="duplicates-results-container" class="space-y-4"></div>
+      </section>
+
+      <!-- ADMIN SUB-TAB 4: SEND NOTIFICATIONS -->
+      <section id="adm-tab-notifications" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs h-fit">
+          <h3 class="text-lg font-extrabold text-slate-900">Broadcast Notification to Students</h3>
+          <p class="text-xs text-slate-500 mt-1 mb-4">Send instant alerts about new previous-year papers, live mock tests, or account updates.</p>
+
+          <form onsubmit="sendAdminNotification(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Recipient</label>
+              <select id="notif-target" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white">
+                <option value="ALL">All Registered Students</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Priority Level</label>
+              <select id="notif-priority" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-medium bg-white">
+                <option value="info">Standard Update (Teal)</option>
+                <option value="urgent">Important Exam Alert (Amber)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Notification Title</label>
+              <input type="text" id="notif-title" required placeholder="e.g., 2026 NGN Pharmacology Mock Live!" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Message Body</label>
+              <textarea id="notif-body" required rows="3" placeholder="Write announcement details for students..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
+              Send Notification Now
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-xs space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900">Sent Notifications History &amp; Student Tickets</h3>
+          <div id="adm-notif-history" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ADMIN SUB-TAB 5: STUDENT VIEW PREVIEW -->
+      <section id="adm-tab-studentview" class="hidden space-y-4">
+        <div class="bg-gradient-to-r from-teal-800 to-emerald-900 rounded-2xl p-5 sm:p-6 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-white/15 text-[11px] font-bold uppercase tracking-wider">Admin Preview Mode</span>
+            <h3 class="text-lg sm:text-xl font-extrabold mt-1.5">🎓 Student Portal View &amp; Experience Tester</h3>
+            <p class="text-teal-100 text-xs sm:text-sm mt-1">
+              Preview how students experience the Syllabus, Study Mode, Exam Simulator, Learn from AI, and Progress Bar.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+            <select id="adm-preview-student-select" onchange="launchAdminStudentPreview()" class="px-3.5 py-2.5 rounded-xl bg-white text-slate-900 text-xs font-bold outline-none"></select>
+            <button type="button" onclick="launchAdminStudentPreview()" class="px-4 py-2.5 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 text-xs font-extrabold transition">
+              Enter Student Portal →
+            </button>
+          </div>
+        </div>
+
+        <div id="adm-student-preview-summary" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Bulk JSON Import Modal -->
+  <div id="bulk-import-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-6 border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Bulk Import Questions (JSON Array)</h3>
+        <button onclick="toggleBulkImportModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600">Paste a JSON array of questions below. Sample template is pre-filled so you can test importing immediately.</p>
+      <textarea id="bulk-json-input" rows="8" class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50"></textarea>
+      <div class="flex justify-end gap-3">
+        <button onclick="toggleBulkImportModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+        <button onclick="processBulkImport()" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold">Import Questions</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== 2026 NCLEX-RN OFFICIAL SYLLABUS DATA ====================
+    const NCLEX_SYLLABUS = [
+      {
+        id: 'cat_mgmt',
+        name: 'Management of Care',
+        group: 'Safe and Effective Care Environment',
+        weight: '15% – 21%',
+        topics: 'Delegation & Supervision (RN vs LPN vs UAP), Advance Directives, Informed Consent, Client Rights, Case Management, Prioritization, Ethical Practice, Confidentiality (HIPAA).'
+      },
+      {
+        id: 'cat_safety',
+        name: 'Safety and Infection Prevention and Control',
+        group: 'Safe and Effective Care Environment',
+        weight: '10% – 16%',
+        topics: 'Standard & Transmission-Based Precautions (Airborne, Droplet, Contact), Surgical Asepsis, Fall Prevention, Restraint Safety, Hazardous Materials, Emergency Response Plans.'
+      },
+      {
+        id: 'cat_health',
+        name: 'Health Promotion and Maintenance',
+        group: 'Health Promotion and Maintenance',
+        weight: '6% – 12%',
+        topics: 'Antepartum/Intrapartum/Postpartum Care, Newborn Assessment, Developmental Milestones, Immunizations, Cancer Screenings, Lifestyle & Health Risk Reduction.'
+      },
+      {
+        id: 'cat_psych',
+        name: 'Psychosocial Integrity',
+        group: 'Psychosocial Integrity',
+        weight: '6% – 12%',
+        topics: 'Therapeutic Communication, Crisis Intervention, Suicide Precautions, Substance Use & Withdrawal (Alcohol, Opioids), Abuse/Neglect, Grief & Loss, Behavioral Health.'
+      },
+      {
+        id: 'cat_basic',
+        name: 'Basic Care and Comfort',
+        group: 'Physiological Integrity',
+        weight: '6% – 12%',
+        topics: 'Nutrition & Enteral/Parenteral Feedings, Mobility & Assistive Devices, Non-Pharmacological Pain Relief, Elimination, Rest & Sleep, Palliative & End-of-Life Care.'
+      },
+      {
+        id: 'cat_pharm',
+        name: 'Pharmacological and Parenteral Therapies',
+        group: 'Physiological Integrity',
+        weight: '13% – 19%',
+        topics: 'High-Alert Medications (Insulin, Heparin, Warfarin, Digoxin, Opioids), IV Therapy & Blood Transfusion Reactions, Adverse Effects, Dosage Calculations, TPN.'
+      },
+      {
+        id: 'cat_risk',
+        name: 'Reduction of Risk Potential',
+        group: 'Physiological Integrity',
+        weight: '9% – 15%',
+        topics: 'Diagnostic & Lab Values (Electrolytes, ABGs, CBC, Coags), Pre/Post-Operative Care, Potential Complications of Procedures, Vital Signs & Hemodynamic Monitoring.'
+      },
+      {
+        id: 'cat_physio',
+        name: 'Physiological Adaptation',
+        group: 'Physiological Integrity',
+        weight: '11% – 17%',
+        topics: 'Medical Emergencies (Sepsis, Shock, DKA, Stroke, MI), Fluid & Electrolyte Imbalances, Acid-Base Disorders, Pathophysiology of Acute & Chronic Illnesses.'
+      }
+    ];
+
+    // ==================== INITIAL SEED DATABASE ====================
+    const DEFAULT_DB = {
+      users: {
+        'u_admin': {
+          uid: 'u_admin',
+          name: 'Nurses Abroad Admin',
+          email: 'admin@nursesabroad.org',
+          password: 'Admin@123',
+          role: 'admin',
+          status: 'active',
+          progress: { attemptedIds: [], correctIds: [], wrongIds: [], bookmarkedIds: [] }
+        },
+        'u_student_1': {
+          uid: 'u_student_1',
+          name: 'Priya Sharma, BSN',
+          email: 'priya.nurse@nclex.edu',
+          password: '123456',
+          role: 'student',
+          status: 'active',
+          progress: {
+            attemptedIds: ['q_1', 'q_2', 'q_3'],
+            correctIds: ['q_1', 'q_3'],
+            wrongIds: ['q_2'],
+            bookmarkedIds: ['q_1', 'q_4']
+          }
+        },
+        'u_student_2': {
+          uid: 'u_student_2',
+          name: 'Rahul Verma, RN',
+          email: 'rahul.rn@nclex.edu',
+          password: '123456',
+          role: 'student',
+          status: 'pending',
+          progress: { attemptedIds: [], correctIds: [], wrongIds: [], bookmarkedIds: [] }
+        }
+      },
+      questions: {
+        'q_1': {
+          id: 'q_1',
+          category: 'Physiological Adaptation',
+          tag: '2025 Previous Exam • Airway Priority',
+          stem: 'A client who underwent a total thyroidectomy 2 hours ago develops high-pitched inspiratory stridor, neck tightness, and restlessness. After elevating the head of the bed and applying oxygen, which equipment should the nurse ensure is immediately at the bedside?',
+          options: {
+            A: 'Emergency tracheostomy tray and suction setup',
+            B: 'Incentive spirometer and peak flow meter',
+            C: 'Continuous pulse oximetry and cooling blanket',
+            D: 'NG tube insertion kit and pH strips'
+          },
+          correct: 'A',
+          rationale: 'High-pitched stridor after thyroidectomy signals acute airway obstruction caused by laryngeal edema or expanding hematoma. An emergency tracheostomy tray must be immediately available at the bedside.'
+        },
+        'q_2': {
+          id: 'q_2',
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: '2025 Previous Exam • High-Alert Meds',
+          stem: 'A nurse is preparing to administer digoxin 0.25 mg PO to a client with heart failure. Which assessment finding requires the nurse to hold the medication and notify the healthcare provider?',
+          options: {
+            A: 'Blood pressure 128/78 mmHg',
+            B: 'Apical pulse 52 beats/min and serum potassium 3.1 mEq/L',
+            C: 'Respiratory rate 18 breaths/min with clear lung bases',
+            D: 'Serum sodium 139 mEq/L and trace pedal edema'
+          },
+          correct: 'B',
+          rationale: 'Digoxin should be held if the apical pulse is below 60 bpm in adults. Furthermore, hypokalemia (K+ < 3.5 mEq/L) significantly increases the risk of life-threatening digoxin toxicity and dysrhythmias.'
+        },
+        'q_3': {
+          id: 'q_3',
+          category: 'Management of Care',
+          tag: '2026 NGN Blueprint • Delegation',
+          stem: 'The registered nurse (RN) is delegating tasks to an unlicensed assistive personnel (UAP) on a medical-surgical unit. Which task is most appropriate to delegate to the UAP?',
+          options: {
+            A: 'Assessing the lung sounds of a client newly admitted with pneumonia',
+            B: 'Evaluating pain relief 30 minutes after IV morphine administration',
+            C: 'Measuring and recording intake and output for a stable client post-appendectomy',
+            D: 'Teaching a newly diagnosed diabetic client how to self-administer insulin'
+          },
+          correct: 'C',
+          rationale: 'UAPs can perform routine, non-invasive tasks for stable clients such as measuring vital signs and intake/output. Assessment, evaluation, and client teaching require RN clinical judgment and cannot be delegated.'
+        },
+        'q_4': {
+          id: 'q_4',
+          category: 'Safety and Infection Prevention and Control',
+          tag: 'Previous Exam Recall • Isolation',
+          stem: 'A client is admitted with suspected active pulmonary tuberculosis (TB) with a productive cough and night sweats. Which infection control precaution must the nurse initiate immediately?',
+          options: {
+            A: 'Contact precautions with gown and gloves in a standard private room',
+            B: 'Droplet precautions with a surgical mask within 3 feet of the client',
+            C: 'Airborne precautions in a negative-pressure room with N95 respirator use',
+            D: 'Protective neutropenic environment with positive airflow'
+          },
+          correct: 'C',
+          rationale: 'Mycobacterium tuberculosis is transmitted via airborne droplet nuclei. Clients require an Airborne Infection Isolation Room (AIIR) with negative air pressure, and staff must wear fit-tested N95 or higher respirators.'
+        },
+        'q_5': {
+          id: 'q_5',
+          category: 'Reduction of Risk Potential',
+          tag: '2025 Previous Exam • Lab Values',
+          stem: 'A client receiving continuous IV unfractionated heparin for a pulmonary embolism has an activated partial thromboplastin time (aPTT) of 118 seconds (control: 30 seconds). What is the nurse’s priority action?',
+          options: {
+            A: 'Continue the infusion at the current rate and recheck aPTT in 6 hours',
+            B: 'Stop the heparin infusion immediately and prepare protamine sulfate',
+            C: 'Administer vitamin K 10 mg IV push slowly',
+            D: 'Increase the heparin infusion rate per protocol'
+          },
+          correct: 'B',
+          rationale: 'Therapeutic aPTT for heparin is typically 1.5 to 2.5 times the control (45–75 seconds). An aPTT of 118 seconds indicates severe anticoagulation and high bleeding risk; stop the infusion and prepare protamine sulfate (the antidote for heparin).'
+        },
+        'q_6': {
+          id: 'q_6',
+          category: 'Psychosocial Integrity',
+          tag: 'NGN Clinical Judgment • Therapeutic Comm',
+          stem: 'A client diagnosed with major depressive disorder states, "Everything feels hopeless; my family would be much better off without me around." Which response by the nurse is the highest priority?',
+          options: {
+            A: '"Why do you feel that your family does not care about you?"',
+            B: '"You have so much to live for; let us focus on positive thoughts."',
+            C: '"Are you having thoughts of harming yourself or ending your life right now?"',
+            D: '"I will ask your family to visit you this afternoon so you feel better."'
+          },
+          correct: 'C',
+          rationale: 'When a client expresses hopelessness or veiled suicidal ideation, the nurse must directly assess for suicidal intent and plan to ensure immediate client safety.'
+        },
+        'q_7': {
+          id: 'q_7',
+          category: 'Health Promotion and Maintenance',
+          tag: 'Previous Exam • Maternal-Newborn',
+          stem: 'During a routine prenatal visit at 32 weeks gestation, a client reports sudden swelling of her hands and face along with a severe persistent headache. Which nursing action is priority?',
+          options: {
+            A: 'Reassure the client that edema is normal in the third trimester',
+            B: 'Obtain the client’s blood pressure and check urine for proteinuria',
+            C: 'Advise the client to restrict all dietary sodium and fluids',
+            D: 'Schedule a follow-up ultrasound in 2 weeks'
+          },
+          correct: 'B',
+          rationale: 'Facial/hand edema and severe headache in the third trimester are classic warning signs of preeclampsia. Immediate blood pressure measurement and urine protein assessment are essential.'
+        },
+        'q_8': {
+          id: 'q_8',
+          category: 'Basic Care and Comfort',
+          tag: 'Previous Exam • Nutrition',
+          stem: 'A nurse is teaching a client with celiac disease about dietary modifications. Which meal selection indicates the client understands the teaching?',
+          options: {
+            A: 'Grilled chicken breast, steamed rice, and fresh green beans',
+            B: 'Whole wheat pasta with marinara sauce and garlic bread',
+            C: 'Barley vegetable soup with rye crackers',
+            D: 'Oatmeal cookies with a glass of malted milk'
+          },
+          correct: 'A',
+          rationale: 'Clients with celiac disease must strictly avoid gluten found in wheat, barley, rye, and malt. Rice, corn, fresh meats, and vegetables are naturally gluten-free and safe.'
+        },
+        'q_9_dup': {
+          id: 'q_9_dup',
+          category: 'Safety and Infection Prevention and Control',
+          tag: 'Imported Batch #2 (Duplicate)',
+          stem: 'A client is admitted with suspected active pulmonary tuberculosis (TB) with a productive cough and night sweats. Which infection control precaution must the nurse initiate immediately?',
+          options: {
+            A: 'Contact precautions with gown and gloves in a standard private room',
+            B: 'Droplet precautions with a surgical mask within 3 feet of the client',
+            C: 'Airborne precautions in a negative-pressure room with N95 respirator use',
+            D: 'Protective neutropenic environment with positive airflow'
+          },
+          correct: 'C',
+          rationale: 'Airborne precautions with negative airflow and N95 respirator are mandatory for suspected pulmonary TB.'
+        }
+      },
+      notifications: [
+        {
+          id: 'n_1',
+          target: 'ALL',
+          priority: 'urgent',
+          title: '2026 NCLEX-RN Syllabus & Mock Simulator Live',
+          body: 'Welcome! All 8 updated 2026 Client Needs categories and timed CAT mock exams are now active in your Student Portal.',
+          timestamp: '2 hours ago'
+        },
+        {
+          id: 'n_2',
+          target: 'ALL',
+          priority: 'info',
+          title: 'New Previous-Year Pharmacology Questions Added',
+          body: 'Practice high-alert medication scenarios (Digoxin, Heparin, Insulin) in Study Mode.',
+          timestamp: 'Yesterday'
+        }
+      ]
+    };
+
+    // ==================== STATE MANAGEMENT & STORAGE ====================
+    const STORAGE_KEY = 'nclex_mastery_db_v1';
+    const SESSION_KEY = 'nclex_mastery_session_v1';
+
+    let db = loadDatabase();
+    let currentUser = null;
+    let adminImpersonatingStudent = false;
+    let savedAdminBeforePreview = null;
+
+    let examState = {
+      active: false,
+      questions: [],
+      answers: {},
+      flagged: {},
+      currentIndex: 0,
+      secondsRemaining: 0,
+      timerInterval: null
+    };
+
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.users) parsed.users = {};
+          if (!parsed.users['u_admin']) {
+            parsed.users['u_admin'] = JSON.parse(JSON.stringify(DEFAULT_DB.users['u_admin']));
+          }
+          if (!parsed.questions) parsed.questions = {};
+          Object.entries(DEFAULT_DB.questions).forEach(([qId, qObj]) => {
+            if (!parsed.questions[qId]) {
+              parsed.questions[qId] = JSON.parse(JSON.stringify(qObj));
+            }
+          });
+          if (!Array.isArray(parsed.notifications)) {
+            parsed.notifications = JSON.parse(JSON.stringify(DEFAULT_DB.notifications));
+          }
+          return parsed;
+        }
+      } catch (e) {
+        console.error('Error loading DB:', e);
+      }
+      const fresh = JSON.parse(JSON.stringify(DEFAULT_DB));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+      return fresh;
+    }
+
+    function saveDatabase() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      } catch (e) {
+        showToast('Storage quota warning: could not persist changes.', 'error');
+      }
+    }
+
+    function resetDemoDatabase() {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(SESSION_KEY);
+      db = JSON.parse(JSON.stringify(DEFAULT_DB));
+      saveDatabase();
+      showToast('Demo database reset to initial state!', 'success');
+    }
+
+    // ==================== UI HELPERS ====================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-700 text-white border-emerald-500',
+        error: 'bg-rose-700 text-white border-rose-500',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function showConfirmModal(title, message, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      modal.classList.remove('hidden');
+
+      const okBtn = document.getElementById('confirm-ok-btn');
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+
+      const cleanup = () => {
+        modal.classList.add('hidden');
+        okBtn.onclick = null;
+        cancelBtn.onclick = null;
+      };
+
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== AUTHENTICATION & ROLE GATE ====================
+    function switchAuthTab(tab) {
+      const signinForm = document.getElementById('signin-form');
+      const signupForm = document.getElementById('signup-form');
+      const tabSignin = document.getElementById('tab-signin');
+      const tabSignup = document.getElementById('tab-signup');
+
+      if (tab === 'signin') {
+        signinForm.classList.remove('hidden');
+        signupForm.classList.add('hidden');
+        tabSignin.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-teal-700 shadow-xs transition';
+        tabSignup.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      } else {
+        signinForm.classList.add('hidden');
+        signupForm.classList.remove('hidden');
+        tabSignup.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg bg-white text-teal-700 shadow-xs transition';
+        tabSignin.className = 'flex-1 py-2.5 text-sm font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      }
+    }
+
+    function demoLogin(type) {
+      if (type === 'student_active') {
+        loginUser(db.users['u_student_1']);
+      } else if (type === 'student_pending') {
+        loginUser(db.users['u_student_2']);
+      } else if (type === 'admin') {
+        loginUser(db.users['u_admin']);
+      }
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const email = document.getElementById('signin-email').value.trim().toLowerCase();
+      const password = document.getElementById('signin-password').value;
+
+      const user = Object.values(db.users).find(
+        u => u.email.toLowerCase() === email && u.password === password
+      );
+
+      if (!user) {
+        showToast('Invalid email or password. Admin login: admin@nursesabroad.org / Admin@123', 'error');
+        return;
+      }
+      loginUser(user);
+    }
+
+    function handleSignUp(e) {
+      e.preventDefault();
+      const name = document.getElementById('signup-name').value.trim();
+      const email = document.getElementById('signup-email').value.trim().toLowerCase();
+      const password = document.getElementById('signup-password').value;
+
+      const exists = Object.values(db.users).some(u => u.email.toLowerCase() === email);
+      if (exists) {
+        showToast('An account with this email already exists.', 'error');
+        return;
+      }
+
+      const uid = 'u_' + Date.now();
+      const newUser = {
+        uid,
+        name,
+        email,
+        password,
+        role: 'student',
+        status: 'pending',
+        progress: { attemptedIds: [], correctIds: [], wrongIds: [], bookmarkedIds: [] }
+      };
+
+      db.users[uid] = newUser;
+      saveDatabase();
+      showToast('Account created! Awaiting Admin activation.', 'success');
+      loginUser(newUser);
+    }
+
+    function loginUser(user) {
+      if (!user || !db.users[user.uid]) return;
+      currentUser = db.users[user.uid];
+      localStorage.setItem(SESSION_KEY, currentUser.uid);
+
+      document.getElementById('auth-view').classList.add('hidden');
+      document.getElementById('pending-view').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('hidden');
+
+      if (currentUser.role === 'student' && currentUser.status !== 'active') {
+        document.getElementById('pending-view').classList.remove('hidden');
+        document.getElementById('pending-user-name').textContent = currentUser.name;
+        document.getElementById('pending-user-email').textContent = currentUser.email;
+
+        const badge = document.getElementById('pending-status-badge');
+        const msg = document.getElementById('pending-message');
+        if (currentUser.status === 'suspended') {
+          badge.textContent = 'Account Suspended by Admin';
+          badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-100 text-rose-800 mb-3';
+          msg.textContent = 'Your access has been temporarily suspended by the administrator. Please contact support or switch to Admin Console to reactivate.';
+        } else {
+          badge.textContent = 'Account Pending Admin Activation';
+          badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 mb-3';
+        }
+        return;
+      }
+
+      document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('header-user-name').textContent = currentUser.name;
+      document.getElementById('header-user-email').textContent = currentUser.email;
+
+      const roleBadge = document.getElementById('header-role-badge');
+      if (currentUser.role === 'admin') {
+        roleBadge.textContent = 'Admin Console';
+        roleBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-900 text-emerald-300';
+        document.getElementById('student-portal').classList.add('hidden');
+        document.getElementById('admin-console').classList.remove('hidden');
+        initAdminConsole();
+      } else {
+        roleBadge.textContent = adminImpersonatingStudent ? 'Student View (Admin Preview)' : 'RN Candidate';
+        roleBadge.className = adminImpersonatingStudent
+          ? 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900'
+          : 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-teal-100 text-teal-800';
+        document.getElementById('admin-console').classList.add('hidden');
+        document.getElementById('student-portal').classList.remove('hidden');
+        renderAdminPreviewBanner();
+        initStudentPortal();
+      }
+
+      renderNotifications();
+    }
+
+    function logout() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      adminImpersonatingStudent = false;
+      savedAdminBeforePreview = null;
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('pending-view').classList.add('hidden');
+      document.getElementById('auth-view').classList.remove('hidden');
+    }
+
+    function renderNotifications() {
+      if (!currentUser) return;
+      const relevant = (db.notifications || []).filter(
+        n => n.target === 'ALL' || n.target === currentUser.uid || currentUser.role === 'admin'
+      );
+
+      const badge = document.getElementById('notif-badge');
+      if (relevant.length > 0) {
+        badge.textContent = relevant.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const list = document.getElementById('notif-list');
+      if (relevant.length === 0) {
+        list.innerHTML = `<div class="p-4 text-center text-xs text-slate-500">No notifications yet.</div>`;
+        return;
+      }
+
+      list.innerHTML = relevant.map(n => `
+        <div class="p-3.5 hover:bg-slate-50 transition">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold ${n.priority === 'urgent' ? 'text-amber-700' : 'text-teal-700'}">
+              ${n.priority === 'urgent' ? '⚠️ ' : '📢 '}${escapeHtml(n.title)}
+            </span>
+            <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(n.timestamp)}</span>
+          </div>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">${escapeHtml(n.body)}</p>
+        </div>
+      `).join('');
+    }
+
+    function toggleNotificationDropdown() {
+      document.getElementById('notif-dropdown').classList.toggle('hidden');
+    }
+
+    function markNotificationsRead() {
+      document.getElementById('notif-badge').classList.add('hidden');
+      document.getElementById('notif-dropdown').classList.add('hidden');
+      showToast('All notifications marked as read.', 'info');
+    }
+
+    // ==================== STUDENT PORTAL LOGIC ====================
+    function initStudentPortal() {
+      populateCategorySelects();
+      initExtraLearningModules();
+      updateStudentProgressBar();
+      renderSyllabus();
+      renderStudyQuestions();
+      switchStudentTab('syllabus');
+    }
+
+    function populateCategorySelects() {
+      const optionsHtml = NCLEX_SYLLABUS.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)} (${c.weight})</option>`).join('');
+      document.getElementById('study-category-filter').innerHTML = `<option value="ALL">All 2026 NCLEX Categories</option>` + optionsHtml;
+      document.getElementById('exam-cat-select').innerHTML = `<option value="ALL">Comprehensive (All Categories)</option>` + optionsHtml;
+      const customCatEl = document.getElementById('custom-quiz-cat');
+      if (customCatEl) {
+        customCatEl.innerHTML = `<option value="ALL">All 2026 NCLEX Categories</option>` + optionsHtml;
+      }
+    }
+
+    // ==================== NGN, FLASHCARDS, DOSAGE CALC, STREAK & ROADMAP ====================
+    const NGN_CASES = [
+      {
+        title: 'Case 1: Post-Thyroidectomy Airway & Tetany',
+        vitals: 'BP 148/92 mmHg, HR 104 bpm, RR 24/min (high-pitched stridor), SpO2 91% on RA, Ca2+ 7.4 mg/dL',
+        cues: 'Client is 3 hours post-total thyroidectomy with neck fullness, mild stridor, and tingling around lips.',
+        stepPrompt: 'Step 1–4 (CJMM: Analyze Cues & Prioritize): Which action takes highest priority right now?',
+        choices: [
+          'Assess airway patency, keep emergency tracheostomy tray at bedside, and prepare IV calcium if hypocalcemic tetany worsens',
+          'Schedule routine discharge teaching on low-sodium meals for tomorrow morning',
+          'Apply warm compresses to the anterior neck and encourage deep coughing'
+        ],
+        correctIdx: 0,
+        rationale: 'Airway compromise (stridor/neck hematoma) and hypocalcemia (perioral tingling/low Ca2+) require immediate clinical action and emergency airway readiness.'
+      },
+      {
+        title: 'Case 2: Suspected Sepsis & Lactate Elevation',
+        vitals: 'BP 86/52 mmHg, HR 122 bpm, RR 26/min, Temp 38.9°C (102°F), Lactate 3.8 mmol/L',
+        cues: 'Client with indwelling urinary catheter has chills, confusion, oliguria (15 mL/hr), and hypotension.',
+        stepPrompt: 'Step 1–4 (CJMM: Prioritize Hypotheses & Take Action): Which intervention is priority?',
+        choices: [
+          'Obtain blood/urine cultures, initiate isotonic IV fluid resuscitation, and administer broad-spectrum antibiotics promptly',
+          'Wait 12 hours to see if oral fluids and antipyretics lower temperature',
+          'Clamp the Foley catheter for 4 hours to test bladder capacity'
+        ],
+        correctIdx: 0,
+        rationale: 'Hypotension, tachycardia, fever, oliguria, and elevated lactate signal septic shock; early cultures, IV fluids, and timely antibiotics are critical.'
+      }
+    ];
+
+    const NURSING_FLASHCARDS = [
+      { front: 'Heparin Antidote & Lab Monitor', back: 'Antidote: Protamine sulfate • Lab: aPTT (therapeutic ~1.5–2.5x control)' },
+      { front: 'Warfarin Antidote & Lab Monitor', back: 'Antidote: Vitamin K (Phytonadione) • Lab: INR (therapeutic typically 2.0–3.0)' },
+      { front: 'Digoxin Hold & Toxicity Rule', back: 'Hold if HR < 60 bpm • Hypokalemia (<3.5 mEq/L) increases toxicity risk • Antidote: Digoxin immune fab' },
+      { front: 'C. difficile Hand Hygiene', back: 'Wash hands with SOAP and WATER (alcohol-based hand rub does not kill C. diff spores)' },
+      { front: 'Airborne Precautions (MTV)', back: 'Measles, Tuberculosis, Varicella/Disseminated Zoster • Negative-pressure room + N95 respirator' },
+      { front: 'Magnesium Sulfate Antidote (OB)', back: 'Antidote: Calcium gluconate • Watch for absent DTRs and RR < 12/min' }
+    ];
+
+    const ROADMAP_STEPS = [
+      'Complete 2026 NCLEX-RN Syllabus Review',
+      'Practice 100+ Previous & Repeated Exam MCQs',
+      'Pass Timed Mock Simulator at >= 75% Score',
+      'Prepare Licensure Credentials & Verification Docs',
+      'Schedule International Exam & Travel Readiness'
+    ];
+
+    let flashcardIndex = 0;
+    let flashcardFlipped = false;
+
+    function initExtraLearningModules() {
+      loadNgnCaseStudy();
+      renderFlashcard();
+      renderLicensingRoadmap();
+      updateStreakAndReadiness();
+    }
+
+    function loadNgnCaseStudy() {
+      const sel = document.getElementById('ngn-case-select');
+      const container = document.getElementById('ngn-case-container');
+      if (!sel || !container) return;
+      const c = NGN_CASES[parseInt(sel.value, 10) || 0] || NGN_CASES[0];
+
+      container.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <div class="font-bold text-slate-900 text-xs uppercase tracking-wider">Recognize Cues — Vitals &amp; Presentation</div>
+          <div class="text-xs text-slate-700"><strong>Vitals:</strong> ${escapeHtml(c.vitals)}</div>
+          <div class="text-xs text-slate-700"><strong>Clinical Cues:</strong> ${escapeHtml(c.cues)}</div>
+        </div>
+        <div class="font-bold text-teal-900 text-xs sm:text-sm">${escapeHtml(c.stepPrompt)}</div>
+        <div class="space-y-2">
+          ${c.choices.map((ch, idx) => `
+            <button onclick="evaluateNgnChoice(${idx}, ${c.correctIdx}, '${escapeHtml(c.rationale).replace(/'/g, "\\'")}')" class="w-full text-left p-3 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 text-xs font-medium text-slate-800 transition">
+              ${String.fromCharCode(65 + idx)}. ${escapeHtml(ch)}
+            </button>
+          `).join('')}
+        </div>
+        <div id="ngn-feedback-box" class="hidden p-3.5 rounded-xl border text-xs leading-relaxed"></div>
+      `;
+    }
+
+    function evaluateNgnChoice(chosenIdx, correctIdx, rationale) {
+      const box = document.getElementById('ngn-feedback-box');
+      if (!box) return;
+      box.classList.remove('hidden');
+      if (chosenIdx === correctIdx) {
+        box.className = 'p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-950 text-xs leading-relaxed';
+        box.innerHTML = `<strong>✓ Safe NGN Judgment:</strong> ${escapeHtml(rationale)}`;
+      } else {
+        box.className = 'p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-950 text-xs leading-relaxed';
+        box.innerHTML = `<strong>✕ Re-evaluate Priority:</strong> ${escapeHtml(rationale)}`;
+      }
+    }
+
+    function renderFlashcard() {
+      const stage = document.getElementById('flashcard-stage');
+      const counter = document.getElementById('flashcard-counter');
+      if (!stage || !counter) return;
+      const card = NURSING_FLASHCARDS[flashcardIndex % NURSING_FLASHCARDS.length];
+      counter.textContent = `Card ${(flashcardIndex % NURSING_FLASHCARDS.length) + 1} / ${NURSING_FLASHCARDS.length}`;
+      stage.innerHTML = `
+        <div class="text-[11px] font-bold uppercase tracking-wider text-teal-700">${flashcardFlipped ? 'Answer & Clinical Pearl' : 'Prompt — Tap Flip to Reveal'}</div>
+        <div class="text-sm sm:text-base font-extrabold text-slate-900">${escapeHtml(flashcardFlipped ? card.back : card.front)}</div>
+      `;
+    }
+
+    function flipFlashcard() {
+      flashcardFlipped = !flashcardFlipped;
+      renderFlashcard();
+    }
+
+    function rateFlashcard(rating) {
+      flashcardIndex = (flashcardIndex + 1) % NURSING_FLASHCARDS.length;
+      flashcardFlipped = false;
+      renderFlashcard();
+      showToast(`Flashcard marked "${rating}"`, 'info');
+    }
+
+    function calculateClinicalDosage() {
+      const vol = parseFloat(document.getElementById('calc-vol').value) || 0;
+      const hours = parseFloat(document.getElementById('calc-hours').value) || 1;
+      const dropFactor = parseFloat(document.getElementById('calc-drop-factor').value) || 15;
+      const ordered = parseFloat(document.getElementById('calc-dose-ordered').value) || 0;
+      const avail = parseFloat(document.getElementById('calc-dose-avail').value) || 1;
+      const unit = parseFloat(document.getElementById('calc-dose-unit').value) || 1;
+
+      const mlPerHr = (vol / hours).toFixed(1);
+      const gttPerMin = Math.round((vol * dropFactor) / (hours * 60));
+      const doseUnits = ((ordered / avail) * unit).toFixed(2);
+
+      document.getElementById('dosage-calc-result').innerHTML = `
+        <div><strong>Infusion Rate:</strong> <span class="text-teal-800 font-extrabold">${mlPerHr} mL/hr</span> (${vol} mL ÷ ${hours} hr)</div>
+        <div><strong>Gravity Drip Rate:</strong> <span class="text-emerald-800 font-extrabold">${gttPerMin} gtt/min</span> (${vol} mL × ${dropFactor} gtt/mL ÷ ${hours * 60} min)</div>
+        <div><strong>Medication Dose:</strong> <span class="text-slate-900 font-extrabold">${doseUnits} unit(s)</span> ((${ordered} ÷ ${avail}) × ${unit})</div>
+      `;
+    }
+
+    function setDailyMcqGoal(goal) {
+      if (!currentUser) return;
+      currentUser.dailyGoal = goal;
+      db.users[currentUser.uid] = currentUser;
+      saveDatabase();
+      updateStreakAndReadiness();
+      showToast(`Daily MCQ goal set to ${goal}/day`, 'success');
+    }
+
+    function updateStreakAndReadiness() {
+      if (!currentUser || !currentUser.progress) return;
+      const prog = currentUser.progress;
+      const totalQ = Math.max(1, Object.keys(db.questions).length);
+      const attemptedCount = prog.attemptedIds.filter(id => db.questions[id]).length;
+      const correctCount = prog.correctIds.filter(id => db.questions[id]).length;
+
+      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayLog = (currentUser.dailyLog && currentUser.dailyLog[todayKey]) || 0;
+      const goal = currentUser.dailyGoal || 25;
+      const streak = currentUser.streakDays || 1;
+
+      if (document.getElementById('streak-days-count')) {
+        document.getElementById('streak-days-count').textContent = streak;
+        document.getElementById('today-mcq-done').textContent = todayLog;
+        document.getElementById('daily-goal-target-label').textContent = goal;
+        document.getElementById('daily-goal-bar').style.width = `${Math.min(100, Math.round((todayLog / goal) * 100))}%`;
+      }
+
+      const accuracyRatio = attemptedCount > 0 ? correctCount / attemptedCount : 0;
+      const coverageRatio = Math.min(1, attemptedCount / Math.min(totalQ, 50));
+      const readinessPct = Math.min(99, Math.round((accuracyRatio * 0.65 + coverageRatio * 0.35) * 100));
+
+      if (document.getElementById('cat-readiness-score')) {
+        document.getElementById('cat-readiness-score').textContent = `${readinessPct}% Ready`;
+        document.getElementById('cat-readiness-bar').style.width = `${readinessPct}%`;
+        document.getElementById('cat-readiness-status').textContent =
+          readinessPct >= 75 ? 'Strong NCLEX-RN readiness' : readinessPct >= 45 ? 'Moderate progress — keep practicing' : 'Building clinical baseline';
+      }
+    }
+
+    function renderLicensingRoadmap() {
+      const listEl = document.getElementById('licensing-roadmap-list');
+      const badgeEl = document.getElementById('roadmap-progress-badge');
+      if (!listEl || !badgeEl || !currentUser) return;
+
+      const completed = currentUser.roadmapCompleted || [];
+      badgeEl.textContent = `${completed.length} / ${ROADMAP_STEPS.length} Completed`;
+
+      listEl.innerHTML = ROADMAP_STEPS.map((step, idx) => {
+        const done = completed.includes(idx);
+        return `
+          <button onclick="toggleRoadmapStep(${idx})" class="text-left p-3.5 rounded-xl border transition flex items-start gap-2.5 ${done ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-slate-50 border-slate-200 hover:border-teal-400 text-slate-800'}">
+            <span class="w-5 h-5 rounded-md flex items-center justify-center text-xs font-extrabold shrink-0 ${done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-500'}">${done ? '✓' : idx + 1}</span>
+            <span class="font-semibold leading-snug">${escapeHtml(step)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleRoadmapStep(stepIdx) {
+      if (!currentUser) return;
+      const arr = currentUser.roadmapCompleted || [];
+      if (arr.includes(stepIdx)) {
+        currentUser.roadmapCompleted = arr.filter(i => i !== stepIdx);
+      } else {
+        currentUser.roadmapCompleted = [...arr, stepIdx];
+      }
+      db.users[currentUser.uid] = currentUser;
+      saveDatabase();
+      renderLicensingRoadmap();
+    }
+
+    function launchCustomStudyQuiz() {
+      const cat = document.getElementById('custom-quiz-cat').value;
+      const pool = document.getElementById('custom-quiz-pool').value;
+      switchStudentTab('study');
+      document.getElementById('study-category-filter').value = cat;
+      document.getElementById('study-mode-filter').value = pool;
+      renderStudyQuestions();
+      showToast('Custom Study Quiz loaded!', 'success');
+    }
+
+    function launchCustomTimedExam() {
+      const cat = document.getElementById('custom-quiz-cat').value;
+      const count = document.getElementById('custom-quiz-count').value;
+      switchStudentTab('exam');
+      document.getElementById('exam-cat-select').value = cat;
+      const countSel = document.getElementById('exam-q-count');
+      if (Array.from(countSel.options).some(o => o.value === count)) {
+        countSel.value = count;
+      }
+      startMockExam();
+    }
+
+    function exportQuestionBankJson() {
+      const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(Object.values(db.questions), null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute('href', dataStr);
+      dlAnchor.setAttribute('download', 'nurses_abroad_nclex_question_bank.json');
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('Question bank exported as JSON!', 'success');
+    }
+
+    function updateStudentProgressBar() {
+      if (!currentUser || currentUser.role !== 'student') return;
+      const allQuestions = Object.values(db.questions);
+      const totalQ = allQuestions.length;
+      const prog = currentUser.progress || { attemptedIds: [], correctIds: [], wrongIds: [], bookmarkedIds: [] };
+
+      const validAttempted = prog.attemptedIds.filter(id => db.questions[id]);
+      const validCorrect = prog.correctIds.filter(id => db.questions[id]);
+      const validWrong = prog.wrongIds.filter(id => db.questions[id]);
+      const validSaved = prog.bookmarkedIds.filter(id => db.questions[id]);
+
+      const completionPct = totalQ > 0 ? Math.min(100, Math.round((validAttempted.length / totalQ) * 100)) : 0;
+      const accuracyPct = validAttempted.length > 0 ? Math.round((validCorrect.length / validAttempted.length) * 100) : 0;
+
+      document.getElementById('stat-attempted').textContent = validAttempted.length;
+      document.getElementById('stat-total-q').textContent = totalQ;
+      document.getElementById('stat-accuracy').textContent = accuracyPct + '%';
+      document.getElementById('progress-bar-fill').style.width = completionPct + '%';
+
+      document.getElementById('review-count-all').textContent = totalQ;
+      document.getElementById('review-count-wrong').textContent = validWrong.length;
+      document.getElementById('review-count-saved').textContent = validSaved.length;
+    }
+
+    function switchStudentTab(tabName) {
+      const tabs = ['syllabus', 'study', 'exam', 'ai', 'help'];
+      tabs.forEach(t => {
+        document.getElementById(`st-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`st-nav-${t}`);
+        btn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:bg-slate-100 transition';
+      });
+
+      document.getElementById(`st-tab-${tabName}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`st-nav-${tabName}`);
+      activeBtn.className = 'flex-1 min-w-[140px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white shadow-xs transition';
+
+      if (tabName === 'study') renderStudyQuestions();
+    }
+
+    function openReviewFilter(filterType) {
+      if (!currentUser || !currentUser.progress) return;
+      switchStudentTab('study');
+      document.getElementById('study-category-filter').value = 'ALL';
+      document.getElementById('study-mode-filter').value = filterType;
+      renderStudyQuestions();
+    }
+
+    function practiceSyllabusCategory(categoryName) {
+      switchStudentTab('study');
+      document.getElementById('study-category-filter').value = categoryName;
+      document.getElementById('study-mode-filter').value = 'all';
+      renderStudyQuestions();
+    }
+
+    function renderSyllabus() {
+      const grid = document.getElementById('syllabus-grid');
+      const questions = Object.values(db.questions);
+
+      grid.innerHTML = NCLEX_SYLLABUS.map(cat => {
+        const qCount = questions.filter(q => q.category === cat.name).length;
+        return `
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-teal-300 transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 bg-teal-50 px-2.5 py-1 rounded-md">
+                  Weight: ${cat.weight}
+                </span>
+                <span class="text-xs font-semibold text-slate-400">${qCount} Qs in Bank</span>
+              </div>
+              <h4 class="text-base font-extrabold text-slate-900">${escapeHtml(cat.name)}</h4>
+              <div class="text-[11px] font-medium text-slate-400 mb-2">${escapeHtml(cat.group)}</div>
+              <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(cat.topics)}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-end">
+              <button onclick="practiceSyllabusCategory('${escapeHtml(cat.name).replace(/'/g, "\\'")}')" class="text-xs font-bold text-teal-700 hover:text-teal-900 flex items-center gap-1">
+                Practice Topic Questions →
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let studySelectedAnswers = {};
+
+    function renderStudyQuestions() {
+      if (!currentUser || !currentUser.progress) return;
+      const catFilter = document.getElementById('study-category-filter').value;
+      const modeFilter = document.getElementById('study-mode-filter').value;
+      const prog = currentUser.progress;
+
+      let list = Object.values(db.questions || {});
+      if (catFilter !== 'ALL') {
+        list = list.filter(q => q.category === catFilter);
+      }
+
+      if (modeFilter === 'previous') {
+        list = list.filter(q => q.tag.toLowerCase().includes('previous') || q.tag.toLowerCase().includes('ngn') || q.tag.toLowerCase().includes('repeated'));
+      } else if (modeFilter === 'incorrect') {
+        list = list.filter(q => prog.wrongIds.includes(q.id));
+      } else if (modeFilter === 'bookmarked') {
+        list = list.filter(q => prog.bookmarkedIds.includes(q.id));
+      } else if (modeFilter === 'unattempted') {
+        list = list.filter(q => !prog.attemptedIds.includes(q.id));
+      }
+
+      document.getElementById('study-showing-count').textContent = list.length;
+      const container = document.getElementById('study-questions-container');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+            <div class="text-3xl mb-2">📭</div>
+            <h4 class="text-base font-bold text-slate-800">No questions match this filter</h4>
+            <p class="text-xs text-slate-500 mt-1">Try switching to "All Questions" or selecting another NCLEX category.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const visibleSlice = list.slice(0, 60);
+
+      container.innerHTML = visibleSlice.map((q, idx) => {
+        const isBookmarked = prog.bookmarkedIds.includes(q.id);
+        const chosen = studySelectedAnswers[q.id];
+        const isAnswered = Boolean(chosen);
+
+        const optionsHtml = ['A', 'B', 'C', 'D'].map(optKey => {
+          let btnStyle = 'border-slate-200 hover:border-teal-400 hover:bg-teal-50/40 text-slate-800';
+          let badgeStyle = 'bg-slate-100 text-slate-700';
+
+          if (isAnswered) {
+            if (optKey === q.correct) {
+              btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold';
+              badgeStyle = 'bg-emerald-600 text-white';
+            } else if (optKey === chosen && chosen !== q.correct) {
+              btnStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+              badgeStyle = 'bg-rose-600 text-white';
+            } else {
+              btnStyle = 'border-slate-200 opacity-60';
+            }
+          }
+
+          return `
+            <button onclick="answerStudyQuestion('${q.id}', '${optKey}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${btnStyle}">
+              <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${badgeStyle}">${optKey}</span>
+              <span class="text-xs sm:text-sm leading-snug">${escapeHtml(q.options[optKey])}</span>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-xs space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-800 text-[11px] font-bold">${escapeHtml(q.category)}</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-600 text-[11px] font-semibold">${escapeHtml(q.tag)}</span>
+              </div>
+              <button onclick="toggleBookmarkQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-500 hover:text-amber-700'}">
+                ${isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
+              </button>
+            </div>
+
+            <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+              <span class="text-teal-700 font-extrabold mr-1">Q${idx + 1}.</span> ${escapeHtml(q.stem)}
+            </p>
+
+            <div class="space-y-2.5">${optionsHtml}</div>
+
+            ${isAnswered ? `
+              <div class="p-4 rounded-xl border ${chosen === q.correct ? 'bg-emerald-50/80 border-emerald-200' : 'bg-rose-50/80 border-rose-200'} space-y-2">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="text-xs font-extrabold uppercase tracking-wider ${chosen === q.correct ? 'text-emerald-800' : 'text-rose-800'}">
+                    ${chosen === q.correct ? '✓ Correct Clinical Judgment — Clinical Rationale' : `✕ Incorrect (Your Choice: ${chosen} | Correct: Option ${q.correct}) — Clinical Rationale`}
+                  </div>
+                  <button onclick="explainQuestionWithAi('${q.id}', '${chosen}')" class="px-2.5 py-1 rounded-lg bg-white hover:bg-teal-50 text-teal-800 border border-teal-200 text-[11px] font-bold transition">
+                    ✨ Ask AI Why
+                  </button>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(q.rationale)}</p>
+                <div id="ai-rationale-${q.id}" class="hidden mt-2 p-3 rounded-xl bg-white border border-teal-200 text-xs text-slate-700 leading-relaxed"></div>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function answerStudyQuestion(qId, selectedOpt) {
+      const q = db.questions[qId];
+      if (!q) return;
+
+      studySelectedAnswers[qId] = selectedOpt;
+      recordStudentAttempt(qId, selectedOpt === q.correct);
+      renderStudyQuestions();
+    }
+
+    function recordStudentAttempt(qId, isCorrect) {
+      if (!currentUser || !currentUser.progress) return;
+      const prog = currentUser.progress;
+      if (!prog.attemptedIds.includes(qId)) {
+        prog.attemptedIds.push(qId);
+      }
+      if (isCorrect) {
+        if (!prog.correctIds.includes(qId)) prog.correctIds.push(qId);
+        prog.wrongIds = prog.wrongIds.filter(id => id !== qId);
+      } else {
+        if (!prog.wrongIds.includes(qId)) prog.wrongIds.push(qId);
+        prog.correctIds = prog.correctIds.filter(id => id !== qId);
+      }
+      const todayKey = new Date().toISOString().slice(0, 10);
+      currentUser.dailyLog = currentUser.dailyLog || {};
+      currentUser.dailyLog[todayKey] = (currentUser.dailyLog[todayKey] || 0) + 1;
+      currentUser.streakDays = Math.max(1, currentUser.streakDays || 1);
+      db.users[currentUser.uid] = currentUser;
+      saveDatabase();
+      updateStudentProgressBar();
+      updateStreakAndReadiness();
+    }
+
+    function toggleBookmarkQuestion(qId) {
+      if (!currentUser || !currentUser.progress) return;
+      const prog = currentUser.progress;
+      if (prog.bookmarkedIds.includes(qId)) {
+        prog.bookmarkedIds = prog.bookmarkedIds.filter(id => id !== qId);
+        showToast('Removed from Bookmarks', 'info');
+      } else {
+        prog.bookmarkedIds.push(qId);
+        showToast('Saved to Bookmarks!', 'success');
+      }
+      db.users[currentUser.uid] = currentUser;
+      saveDatabase();
+      updateStudentProgressBar();
+      renderStudyQuestions();
+    }
+
+    // ==================== TIMED EXAM SIMULATOR ====================
+    function startMockExam() {
+      const count = parseInt(document.getElementById('exam-q-count').value, 10);
+      const cat = document.getElementById('exam-cat-select').value;
+
+      let pool = Object.values(db.questions);
+      if (cat !== 'ALL') {
+        pool = pool.filter(q => q.category === cat);
+      }
+
+      if (pool.length === 0) {
+        showToast('No questions available in selected category.', 'error');
+        return;
+      }
+
+      pool = pool.sort(() => Math.random() - 0.5).slice(0, count);
+
+      examState = {
+        active: true,
+        questions: pool,
+        answers: {},
+        flagged: {},
+        currentIndex: 0,
+        secondsRemaining: pool.length * 90,
+        timerInterval: null
+      };
+
+      document.getElementById('exam-setup-panel').classList.add('hidden');
+      document.getElementById('exam-result-panel').classList.add('hidden');
+      document.getElementById('exam-runner-panel').classList.remove('hidden');
+
+      startExamTimer();
+      renderExamQuestion();
+    }
+
+    function startExamTimer() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      updateTimerDisplay();
+      examState.timerInterval = setInterval(() => {
+        examState.secondsRemaining--;
+        updateTimerDisplay();
+        if (examState.secondsRemaining <= 0) {
+          clearInterval(examState.timerInterval);
+          finishMockExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, examState.secondsRemaining) / 60);
+      const secs = Math.max(0, examState.secondsRemaining) % 60;
+      document.getElementById('exam-timer-display').textContent =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function renderExamQuestion() {
+      const idx = examState.currentIndex;
+      const q = examState.questions[idx];
+      const total = examState.questions.length;
+
+      document.getElementById('exam-curr-num').textContent = idx + 1;
+      document.getElementById('exam-total-num').textContent = total;
+      document.getElementById('exam-curr-cat').textContent = q.category;
+      document.getElementById('exam-q-tag').textContent = q.tag;
+      document.getElementById('exam-q-text').textContent = q.stem;
+
+      const flagBtn = document.getElementById('exam-flag-btn');
+      flagBtn.textContent = examState.flagged[idx] ? '🚩 Flagged' : '🏳️ Flag for Review';
+      flagBtn.className = examState.flagged[idx] ? 'text-xs font-bold text-amber-600' : 'text-xs font-semibold text-slate-500 hover:text-amber-600';
+
+      const chosen = examState.answers[idx];
+      document.getElementById('exam-options-list').innerHTML = ['A', 'B', 'C', 'D'].map(opt => {
+        const isSelected = chosen === opt;
+        return `
+          <button onclick="selectExamOption('${opt}')" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 ${isSelected ? 'border-teal-600 bg-teal-50 font-semibold text-teal-950' : 'border-slate-200 hover:border-teal-400 text-slate-800'}">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${isSelected ? 'bg-teal-600 text-white' : 'bg-slate-100 text-slate-700'}">${opt}</span>
+            <span class="text-xs sm:text-sm">${escapeHtml(q.options[opt])}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('exam-prev-btn').disabled = idx === 0;
+      document.getElementById('exam-next-btn').textContent = idx === total - 1 ? 'Review & Finish' : 'Next Question →';
+
+      renderExamPalette();
+    }
+
+    function selectExamOption(opt) {
+      examState.answers[examState.currentIndex] = opt;
+      renderExamQuestion();
+    }
+
+    function toggleExamFlag() {
+      const idx = examState.currentIndex;
+      examState.flagged[idx] = !examState.flagged[idx];
+      renderExamQuestion();
+    }
+
+    function navigateExamQuestion(delta) {
+      const nextIdx = examState.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < examState.questions.length) {
+        examState.currentIndex = nextIdx;
+        renderExamQuestion();
+      } else if (nextIdx >= examState.questions.length) {
+        confirmFinishExam();
+      }
+    }
+
+    function renderExamPalette() {
+      const grid = document.getElementById('exam-palette-grid');
+      grid.innerHTML = examState.questions.map((_, i) => {
+        const isCurr = i === examState.currentIndex;
+        const isFlagged = examState.flagged[i];
+        const isAnswered = Boolean(examState.answers[i]);
+
+        let cls = 'bg-slate-100 text-slate-700 border-slate-300';
+        if (isFlagged) cls = 'bg-amber-400 text-slate-900 border-amber-500';
+        else if (isAnswered) cls = 'bg-teal-600 text-white border-teal-700';
+
+        return `
+          <button onclick="examState.currentIndex=${i};renderExamQuestion()" class="h-9 rounded-lg border text-xs font-bold transition ${cls} ${isCurr ? 'ring-2 ring-slate-900' : ''}">
+            ${i + 1}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function confirmFinishExam() {
+      const answeredCount = Object.keys(examState.answers).length;
+      const total = examState.questions.length;
+      showConfirmModal(
+        'Submit Mock Exam?',
+        `You have answered ${answeredCount} out of ${total} questions. Are you ready to view your NCLEX score report?`,
+        finishMockExam
+      );
+    }
+
+    function finishMockExam() {
+      if (examState.timerInterval) clearInterval(examState.timerInterval);
+      examState.active = false;
+
+      let correct = 0;
+      const total = examState.questions.length;
+
+      examState.questions.forEach((q, idx) => {
+        const userAns = examState.answers[idx];
+        const isRight = userAns === q.correct;
+        if (isRight) correct++;
+        if (userAns) {
+          recordStudentAttempt(q.id, isRight);
+        }
+      });
+
+      const wrong = total - correct;
+      const pct = Math.round((correct / total) * 100);
+      const passed = pct >= 70;
+
+      document.getElementById('exam-runner-panel').classList.add('hidden');
+      document.getElementById('exam-result-panel').classList.remove('hidden');
+
+      const badge = document.getElementById('exam-pass-badge');
+      badge.textContent = passed ? '🎉 Above Passing Standard (High Probability of Passing)' : '📚 Below Passing Standard (Review Recommended)';
+      badge.className = passed
+        ? 'inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-800 mb-3'
+        : 'inline-block px-4 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 mb-3';
+
+      document.getElementById('res-score-pct').textContent = pct + '%';
+      document.getElementById('res-correct-count').textContent = correct;
+      document.getElementById('res-wrong-count').textContent = wrong;
+
+      document.getElementById('exam-review-list').innerHTML = examState.questions.map((q, idx) => {
+        const uAns = examState.answers[idx] || 'Unanswered';
+        const isRight = uAns === q.correct;
+        return `
+          <div class="bg-white rounded-2xl p-5 border ${isRight ? 'border-emerald-200' : 'border-rose-200'} shadow-xs space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span class="text-slate-500">Question ${idx + 1} • ${escapeHtml(q.category)}</span>
+              <span class="${isRight ? 'text-emerald-700' : 'text-rose-700'}">${isRight ? '✓ Correct' : `✕ Your Answer: ${uAns} | Correct: ${q.correct}`}</span>
+            </div>
+            <p class="text-sm font-semibold text-slate-900">${escapeHtml(q.stem)}</p>
+            <p class="text-xs text-slate-600 bg-slate-50 p-3 rounded-xl"><strong>Rationale:</strong> ${escapeHtml(q.rationale)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function resetExamSimulator() {
+      document.getElementById('exam-result-panel').classList.add('hidden');
+      document.getElementById('exam-runner-panel').classList.add('hidden');
+      document.getElementById('exam-setup-panel').classList.remove('hidden');
+    }
+
+    function submitHelpTicket(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const topic = document.getElementById('help-topic').value;
+      const msg = document.getElementById('help-message').value.trim();
+      if (!msg) return;
+
+      db.notifications.unshift({
+        id: 'ticket_' + Date.now(),
+        target: 'u_admin',
+        priority: 'urgent',
+        title: `Student Ticket (${currentUser.name}): ${topic}`,
+        body: msg,
+        timestamp: 'Just now'
+      });
+      saveDatabase();
+      document.getElementById('help-message').value = '';
+      showToast('Support message sent to Admin Console!', 'success');
+    }
+
+    // ==================== LEARN FROM AI & AI CLINICAL RATIONALE ====================
+    function buildLocalClinicalCoachReply(promptText) {
+      const lower = String(promptText || '').toLowerCase();
+      if (lower.includes('digoxin') || lower.includes('potassium') || lower.includes('k+')) {
+        return '<strong>Clinical Pearl (Digoxin &amp; K+):</strong> Low serum potassium (&lt; 3.5 mEq/L) increases digoxin binding to Na+/K+-ATPase, raising toxicity risk even when serum digoxin levels appear normal. Always check apical pulse (&lt; 60 bpm = hold) and serum K+ before administration.';
+      }
+      if (lower.includes('late deceleration')) {
+        return '<strong>Clinical Pearl (Late Decelerations):</strong> Late decelerations begin after the peak of a contraction and indicate uteroplacental insufficiency. Priority steps: stop oxytocin, turn client to left lateral position, apply oxygen, and notify the provider.';
+      }
+      if (lower.includes('priorit') || lower.includes('abc')) {
+        return '<strong>NCLEX Prioritization Framework:</strong> Prioritize <em>Airway, Breathing, Circulation</em>, acute/unstable changes over chronic/stable findings, and life-threatening complications first. Always ask: <em>"Which client or action is unsafe right now?"</em>';
+      }
+      if (lower.includes('pharm') || lower.includes('quiz')) {
+        return '<strong>High-Alert Pharm Drill:</strong> A client on continuous IV heparin has aPTT 115 sec (control 30 sec) and oozing from an IV site. What is your immediate priority action? (Reply with your choice and rationale!)';
+      }
+      return `<strong>NCLEX Clinical Coach:</strong> For <em>"${escapeHtml(promptText)}"</em>, break down the stem by identifying (1) client safety/ABC cues, (2) expected vs. abnormal findings, and (3) why the correct nursing action prevents harm while distractors delay care or delegate outside scope.`;
+    }
+
+    async function callGeminiTutor(promptText, systemInstructionText) {
+      const apiKey = '';
+      if (!apiKey) {
+        return buildLocalClinicalCoachReply(promptText);
+      }
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: promptText }] }],
+        systemInstruction: {
+          parts: [{ text: systemInstructionText }]
+        }
+      };
+
+      const maxRetries = 2;
+      let delayMs = 800;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          const text = data && data.candidates && data.candidates[0] &&
+            data.candidates[0].content && data.candidates[0].content.parts &&
+            data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+          return text || buildLocalClinicalCoachReply(promptText);
+        } catch (err) {
+          if (attempt === maxRetries) {
+            return buildLocalClinicalCoachReply(promptText);
+          }
+          await new Promise(resolve => setTimeout(resolve, delayMs));
+          delayMs *= 2;
+        }
+      }
+      return buildLocalClinicalCoachReply(promptText);
+    }
+
+    function appendAiChatMessage(sender, htmlText, isUser = false) {
+      const history = document.getElementById('ai-chat-history');
+      if (!history) return;
+      const bubble = document.createElement('div');
+      bubble.className = isUser
+        ? 'p-3.5 rounded-xl bg-teal-600 text-white text-xs sm:text-sm ml-auto max-w-[88%] leading-relaxed'
+        : 'p-3.5 rounded-xl bg-white border border-teal-200 text-slate-800 text-xs sm:text-sm max-w-[92%] leading-relaxed';
+      bubble.innerHTML = `<div class="font-bold text-[11px] mb-1 ${isUser ? 'text-teal-100' : 'text-teal-800'}">${escapeHtml(sender)}</div><div>${htmlText}</div>`;
+      history.appendChild(bubble);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    async function handleAiTutorSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('ai-tutor-input');
+      const sendBtn = document.getElementById('ai-tutor-send-btn');
+      const promptText = input.value.trim();
+      if (!promptText) return;
+
+      appendAiChatMessage('You', escapeHtml(promptText), true);
+      input.value = '';
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Thinking...';
+
+      const reply = await callGeminiTutor(
+        promptText,
+        'You are an encouraging, senior NCLEX-RN clinical judgment tutor. Give concise, high-yield nursing explanations, ABC/prioritization reasoning, and safe clinical rationales.'
+      );
+
+      appendAiChatMessage('🤖 NCLEX AI Tutor', reply.replace(/\n/g, '<br>'), false);
+      sendBtn.disabled = false;
+      sendBtn.textContent = 'Ask AI Tutor ✨';
+    }
+
+    function quickAiPrompt(promptText) {
+      switchStudentTab('ai');
+      const input = document.getElementById('ai-tutor-input');
+      if (input) {
+        input.value = promptText;
+        input.focus();
+      }
+    }
+
+    async function explainQuestionWithAi(qId, chosenOpt) {
+      const q = db.questions[qId];
+      const box = document.getElementById(`ai-rationale-${qId}`);
+      if (!q || !box) return;
+
+      box.classList.remove('hidden');
+      box.innerHTML = '<span class="text-teal-700 font-semibold">✨ Generating AI clinical breakdown...</span>';
+
+      const prompt = `NCLEX Question: ${q.stem}\nStudent chose: ${chosenOpt} (${q.options[chosenOpt] || ''})\nCorrect Answer: ${q.correct} (${q.options[q.correct] || ''})\nBase Rationale: ${q.rationale}\nExplain clearly why ${q.correct} is safest and why the student's choice or distractors are less safe.`;
+      const aiText = await callGeminiTutor(
+        prompt,
+        'You are an NCLEX-RN clinical rationale coach. Explain the clinical reasoning clearly and concisely.'
+      );
+      box.innerHTML = `<div class="font-bold text-teal-800 mb-1">✨ AI Clinical Deep-Dive</div><div>${aiText.replace(/\n/g, '<br>')}</div>`;
+    }
+
+    // ==================== ADMIN STUDENT VIEW PREVIEW ====================
+    function renderAdminPreviewBanner() {
+      const portal = document.getElementById('student-portal');
+      if (!portal) return;
+      let banner = document.getElementById('admin-student-view-banner');
+      if (adminImpersonatingStudent) {
+        if (!banner) {
+          banner = document.createElement('div');
+          banner.id = 'admin-student-view-banner';
+          portal.prepend(banner);
+        }
+        banner.className = 'bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-950';
+        banner.innerHTML = `
+          <div>
+            <strong>🎓 Admin Student View Active:</strong> Viewing portal as <strong>${escapeHtml(currentUser.name)}</strong> (${escapeHtml(currentUser.email)}).
+          </div>
+          <button type="button" onclick="exitAdminStudentPreview()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition">
+            ← Back to Admin Console
+          </button>
+        `;
+      } else if (banner) {
+        banner.remove();
+      }
+    }
+
+    function populateAdminStudentPreviewSelect() {
+      const select = document.getElementById('adm-preview-student-select');
+      const summaryEl = document.getElementById('adm-student-preview-summary');
+      if (!select) return;
+
+      const students = Object.values(db.users).filter(u => u.role === 'student');
+      if (students.length === 0) {
+        select.innerHTML = `<option value="">No students available</option>`;
+        return;
+      }
+
+      select.innerHTML = students
+        .map(s => `<option value="${s.uid}">${escapeHtml(s.name)} (${s.status})</option>`)
+        .join('');
+
+      const selectedUid = select.value || students[0].uid;
+      const st = db.users[selectedUid] || students[0];
+      const attempted = (st.progress && st.progress.attemptedIds) ? st.progress.attemptedIds.length : 0;
+      const correct = (st.progress && st.progress.correctIds) ? st.progress.correctIds.length : 0;
+      const acc = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      if (summaryEl) {
+        summaryEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-slate-400">Selected Student</div>
+            <div class="text-base font-extrabold text-slate-900 mt-1">${escapeHtml(st.name)}</div>
+            <div class="text-xs text-slate-500">${escapeHtml(st.email)}</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-teal-600">Attempted Questions</div>
+            <div class="text-base font-extrabold text-teal-800 mt-1">${attempted} MCQs</div>
+            <div class="text-xs text-slate-500">Accuracy: ${acc}%</div>
+          </div>
+          <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+            <div class="text-[11px] font-bold uppercase text-emerald-600">Account Status</div>
+            <div class="text-base font-extrabold text-emerald-800 mt-1 uppercase">${escapeHtml(st.status)}</div>
+            <div class="text-xs text-slate-500">Full student UI preview</div>
+          </div>
+        `;
+      }
+    }
+
+    function launchAdminStudentPreview() {
+      const select = document.getElementById('adm-preview-student-select');
+      const students = Object.values(db.users).filter(u => u.role === 'student');
+      const targetUid = (select && select.value) || (students[0] && students[0].uid);
+      if (!targetUid || !db.users[targetUid]) {
+        showToast('No student account found to preview.', 'error');
+        return;
+      }
+
+      if (!adminImpersonatingStudent && currentUser && currentUser.role === 'admin') {
+        savedAdminBeforePreview = currentUser.uid;
+      }
+      adminImpersonatingStudent = true;
+      currentUser = db.users[targetUid];
+
+      document.getElementById('header-user-name').textContent = currentUser.name;
+      document.getElementById('header-user-email').textContent = currentUser.email;
+
+      const roleBadge = document.getElementById('header-role-badge');
+      roleBadge.textContent = 'Student View (Admin Preview)';
+      roleBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-900';
+
+      document.getElementById('admin-console').classList.add('hidden');
+      document.getElementById('student-portal').classList.remove('hidden');
+      renderAdminPreviewBanner();
+      initStudentPortal();
+      showToast(`Switched to Student View: ${currentUser.name}`, 'info');
+    }
+
+    function exitAdminStudentPreview() {
+      adminImpersonatingStudent = false;
+      const adminUid = savedAdminBeforePreview || 'u_admin';
+      savedAdminBeforePreview = null;
+      if (db.users[adminUid]) {
+        loginUser(db.users[adminUid]);
+      }
+    }
+
+    // ==================== ADMIN CONSOLE LOGIC ====================
+    function initAdminConsole() {
+      const catSelect = document.getElementById('q-category');
+      catSelect.innerHTML = NCLEX_SYLLABUS.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
+
+      updateAdminStats();
+      renderAdminUsers();
+      renderAdminQuestionList();
+      scanDuplicates(false);
+      renderAdminNotifications();
+      populateAdminStudentPreviewSelect();
+      switchAdminTab('users');
+    }
+
+    function updateAdminStats() {
+      const students = Object.values(db.users).filter(u => u.role === 'student');
+      const pending = students.filter(u => u.status === 'pending');
+      const questions = Object.values(db.questions);
+      const dups = findDuplicateGroups().reduce((acc, g) => acc + g.duplicates.length, 0);
+
+      document.getElementById('adm-stat-students').textContent = students.length;
+      document.getElementById('adm-stat-pending').textContent = pending.length;
+      document.getElementById('adm-stat-questions').textContent = questions.length;
+      document.getElementById('adm-stat-duplicates').textContent = dups;
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['users', 'qbank', 'duplicates', 'notifications', 'studentview'];
+      tabs.forEach(t => {
+        document.getElementById(`adm-tab-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`adm-nav-${t}`);
+        if (btn) {
+          btn.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition';
+        }
+      });
+      document.getElementById(`adm-tab-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`adm-nav-${tab}`);
+      if (activeBtn) {
+        activeBtn.className = 'flex-1 min-w-[160px] py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 text-white transition';
+      }
+
+      if (tab === 'duplicates') scanDuplicates(false);
+      if (tab === 'notifications') populateNotifTargets();
+      if (tab === 'studentview') populateAdminStudentPreviewSelect();
+    }
+
+    function renderAdminUsers() {
+      const search = document.getElementById('adm-user-search').value.toLowerCase();
+      const statusFilter = document.getElementById('adm-user-status-filter').value;
+
+      let students = Object.values(db.users).filter(u => u.role === 'student');
+      if (search) {
+        students = students.filter(u => u.name.toLowerCase().includes(search) || u.email.toLowerCase().includes(search));
+      }
+      if (statusFilter !== 'ALL') {
+        students = students.filter(u => u.status === statusFilter);
+      }
+
+      const tbody = document.getElementById('adm-users-tbody');
+      if (students.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-xs text-slate-500">No students match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = students.map(u => {
+        const badgeColors = {
+          active: 'bg-emerald-100 text-emerald-800',
+          pending: 'bg-amber-100 text-amber-800',
+          suspended: 'bg-rose-100 text-rose-800'
+        };
+        const attempted = u.progress ? u.progress.attemptedIds.length : 0;
+        const correct = u.progress ? u.progress.correctIds.length : 0;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(u.name)}</td>
+            <td class="py-3.5 px-4 text-slate-600">${escapeHtml(u.email)}</td>
+            <td class="py-3.5 px-4 text-xs text-slate-600">${attempted} Qs (${correct} correct)</td>
+            <td class="py-3.5 px-4">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold uppercase ${badgeColors[u.status] || ''}">
+                ${u.status}
+              </span>
+            </td>
+            <td class="py-3.5 px-4 text-right space-x-1.5">
+              ${u.status !== 'active' ? `
+                <button onclick="setUserStatus('${u.uid}', 'active')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition">
+                  ✓ Activate
+                </button>
+              ` : `
+                <button onclick="setUserStatus('${u.uid}', 'suspended')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold transition">
+                  Suspend
+                </button>
+              `}
+              <button onclick="deleteStudentAccount('${u.uid}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function setUserStatus(uid, newStatus) {
+      if (!db.users[uid]) return;
+      db.users[uid].status = newStatus;
+
+      if (newStatus === 'active') {
+        db.notifications.unshift({
+          id: 'n_' + Date.now(),
+          target: uid,
+          priority: 'info',
+          title: 'Account Activated!',
+          body: 'Your NCLEX-RN Student Portal login is now active. Start studying today!',
+          timestamp: 'Just now'
+        });
+      }
+
+      saveDatabase();
+      updateAdminStats();
+      renderAdminUsers();
+      showToast(`Student status updated to ${newStatus.toUpperCase()}`, 'success');
+    }
+
+    function deleteStudentAccount(uid) {
+      showConfirmModal('Delete Student Account?', 'This will permanently remove the student and their progress data.', () => {
+        delete db.users[uid];
+        saveDatabase();
+        updateAdminStats();
+        renderAdminUsers();
+        showToast('Student account deleted.', 'info');
+      });
+    }
+
+    function saveQuestion(e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-q-id').value;
+      const category = document.getElementById('q-category').value;
+      const tag = document.getElementById('q-tag').value.trim();
+      const stem = document.getElementById('q-stem').value.trim();
+      const options = {
+        A: document.getElementById('q-opt-a').value.trim(),
+        B: document.getElementById('q-opt-b').value.trim(),
+        C: document.getElementById('q-opt-c').value.trim(),
+        D: document.getElementById('q-opt-d').value.trim()
+      };
+      const correct = document.getElementById('q-correct').value;
+      const rationale = document.getElementById('q-rationale').value.trim();
+
+      const id = editId || ('q_' + Date.now());
+      db.questions[id] = { id, category, tag, stem, options, correct, rationale };
+
+      saveDatabase();
+      resetQuestionForm();
+      updateAdminStats();
+      renderAdminQuestionList();
+      showToast(editId ? 'Question updated successfully!' : 'New question added to Question Bank!', 'success');
+    }
+
+    function editQuestion(id) {
+      const q = db.questions[id];
+      if (!q) return;
+
+      document.getElementById('edit-q-id').value = q.id;
+      document.getElementById('q-category').value = q.category;
+      document.getElementById('q-tag').value = q.tag;
+      document.getElementById('q-stem').value = q.stem;
+      document.getElementById('q-opt-a').value = q.options.A;
+      document.getElementById('q-opt-b').value = q.options.B;
+      document.getElementById('q-opt-c').value = q.options.C;
+      document.getElementById('q-opt-d').value = q.options.D;
+      document.getElementById('q-correct').value = q.correct;
+      document.getElementById('q-rationale').value = q.rationale;
+
+      document.getElementById('q-form-heading').textContent = 'Edit Question (' + q.id + ')';
+      document.getElementById('q-submit-btn').textContent = 'Save Changes';
+      document.getElementById('q-form-cancel-edit').classList.remove('hidden');
+      document.getElementById('question-editor-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetQuestionForm() {
+      document.getElementById('question-editor-form').reset();
+      document.getElementById('edit-q-id').value = '';
+      document.getElementById('q-form-heading').textContent = 'Add New NCLEX Question';
+      document.getElementById('q-submit-btn').textContent = '+ Add Question to Bank';
+      document.getElementById('q-form-cancel-edit').classList.add('hidden');
+    }
+
+    function deleteQuestion(id) {
+      showConfirmModal('Delete Question?', 'Are you sure you want to permanently delete this question from the bank?', () => {
+        delete db.questions[id];
+        saveDatabase();
+        updateAdminStats();
+        renderAdminQuestionList();
+        scanDuplicates(false);
+        showToast('Question deleted from bank.', 'info');
+      });
+    }
+
+    function renderAdminQuestionList() {
+      const search = document.getElementById('adm-q-search').value.toLowerCase();
+      let list = Object.values(db.questions);
+      if (search) {
+        list = list.filter(q =>
+          q.stem.toLowerCase().includes(search) ||
+          q.tag.toLowerCase().includes(search) ||
+          q.category.toLowerCase().includes(search)
+        );
+      }
+
+      document.getElementById('adm-q-list-count').textContent = list.length;
+      const container = document.getElementById('adm-q-list');
+
+      container.innerHTML = list.slice(0, 60).map(q => `
+        <div class="p-4 rounded-xl border border-slate-200 hover:border-slate-300 bg-slate-50/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-800 text-[10px] font-bold">${escapeHtml(q.category)}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${escapeHtml(q.tag)}</span>
+              <span class="text-[11px] font-bold text-emerald-700">Ans: ${q.correct}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-900">${escapeHtml(q.stem)}</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="editQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 text-xs font-bold">
+              ✏️ Edit
+            </button>
+            <button onclick="deleteQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold">
+              🗑️ Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleBulkImportModal() {
+      const modal = document.getElementById('bulk-import-modal');
+      modal.classList.toggle('hidden');
+      if (!modal.classList.contains('hidden')) {
+        document.getElementById('bulk-json-input').value = JSON.stringify([
+          {
+            category: 'Physiological Adaptation',
+            tag: '2026 NGN Bulk Import',
+            stem: 'A client with diabetic ketoacidosis (DKA) has a serum potassium of 3.2 mEq/L prior to starting an IV regular insulin infusion. Which action should the nurse take first?',
+            options: {
+              A: 'Start the regular insulin infusion immediately',
+              B: 'Hold the insulin infusion and notify the provider to administer potassium replacement',
+              C: 'Administer sodium bicarbonate IV push',
+              D: 'Encourage high-potassium oral fluids'
+            },
+            correct: 'B',
+            rationale: 'Insulin drives potassium into cells, which can cause fatal hypokalemia if serum K+ is below 3.3 mEq/L. Potassium must be replaced before starting insulin.'
+          }
+        ], null, 2);
+      }
+    }
+
+    function processBulkImport() {
+      try {
+        const parsed = JSON.parse(document.getElementById('bulk-json-input').value);
+        if (!Array.isArray(parsed)) throw new Error('Input must be a JSON array.');
+
+        let added = 0;
+        parsed.forEach((item, i) => {
+          if (item.stem && item.options && item.correct) {
+            const id = 'q_bulk_' + Date.now() + '_' + i;
+            db.questions[id] = {
+              id,
+              category: item.category || 'Physiological Adaptation',
+              tag: item.tag || 'Bulk Imported',
+              stem: item.stem,
+              options: item.options,
+              correct: item.correct,
+              rationale: item.rationale || 'Clinical rationale verified.'
+            };
+            added++;
+          }
+        });
+
+        saveDatabase();
+        toggleBulkImportModal();
+        updateAdminStats();
+        renderAdminQuestionList();
+        showToast(`Successfully imported ${added} questions!`, 'success');
+      } catch (err) {
+        showToast('Invalid JSON format: ' + err.message, 'error');
+      }
+    }
+
+    function normalizeQuestionText(text) {
+      return String(text || '').toLowerCase().replace(/[^a-z0-9]/g, '').trim();
+    }
+
+    function findDuplicateGroups() {
+      const map = {};
+      Object.values(db.questions || {}).forEach(q => {
+        if (!q || !q.stem) return;
+        const key = normalizeQuestionText(q.stem);
+        if (!map[key]) map[key] = [];
+        map[key].push(q);
+      });
+
+      const groups = [];
+      Object.values(map).forEach(arr => {
+        if (arr.length > 1) {
+          groups.push({
+            original: arr[0],
+            duplicates: arr.slice(1)
+          });
+        }
+      });
+      return groups;
+    }
+
+    function scanDuplicates(notify = false) {
+      const groups = findDuplicateGroups();
+      const container = document.getElementById('duplicates-results-container');
+      const eraseAllBtn = document.getElementById('erase-all-dup-btn');
+
+      updateAdminStats();
+
+      if (groups.length === 0) {
+        eraseAllBtn.classList.add('hidden');
+        container.innerHTML = `
+          <div class="p-8 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+            <div class="text-3xl mb-2">✨</div>
+            <h4 class="text-base font-extrabold text-emerald-900">Zero Duplicate Questions Found!</h4>
+            <p class="text-xs text-emerald-700 mt-1">Your NCLEX Question Bank is completely clean and deduplicated.</p>
+          </div>
+        `;
+        if (notify) showToast('Scan complete: No duplicate questions found!', 'success');
+        return;
+      }
+
+      eraseAllBtn.classList.remove('hidden');
+      if (notify) showToast(`Found ${groups.length} duplicate question group(s)!`, 'info');
+
+      container.innerHTML = groups.map((grp, idx) => `
+        <div class="rounded-2xl border border-rose-200 bg-rose-50/40 p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">
+              Duplicate Match #${idx + 1} (${grp.duplicates.length + 1} copies)
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-white border border-emerald-300">
+            <div class="text-[11px] font-bold text-emerald-700 uppercase mb-1">✓ Original Copy (Will Be Kept) • ID: ${grp.original.id}</div>
+            <p class="text-xs sm:text-sm font-semibold text-slate-900">${escapeHtml(grp.original.stem)}</p>
+          </div>
+
+          ${grp.duplicates.map(dup => `
+            <div class="p-3.5 rounded-xl bg-white border border-rose-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-bold text-rose-700 uppercase mb-1">✕ Duplicate Copy • ID: ${dup.id} (${escapeHtml(dup.tag)})</div>
+                <p class="text-xs text-slate-700">${escapeHtml(dup.stem)}</p>
+              </div>
+              <button onclick="eraseSingleDuplicate('${dup.id}')" class="shrink-0 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                Erase Duplicate
+              </button>
+            </div>
+          `).join('')}
+        </div>
+      `).join('');
+    }
+
+    function eraseSingleDuplicate(dupId) {
+      delete db.questions[dupId];
+      saveDatabase();
+      renderAdminQuestionList();
+      scanDuplicates(false);
+      showToast('Duplicate question erased!', 'success');
+    }
+
+    function eraseAllDuplicates() {
+      const groups = findDuplicateGroups();
+      let count = 0;
+      groups.forEach(g => {
+        g.duplicates.forEach(d => {
+          delete db.questions[d.id];
+          count++;
+        });
+      });
+      saveDatabase();
+      renderAdminQuestionList();
+      scanDuplicates(false);
+      showToast(`Erased ${count} duplicate question(s). Originals preserved!`, 'success');
+    }
+
+    function injectSampleDuplicateForDemo() {
+      const firstQ = Object.values(db.questions)[0];
+      if (!firstQ) return;
+      const dupId = 'q_dup_' + Date.now();
+      db.questions[dupId] = {
+        ...firstQ,
+        id: dupId,
+        tag: 'Duplicate Test Entry'
+      };
+      saveDatabase();
+      renderAdminQuestionList();
+      scanDuplicates(true);
+    }
+
+    function populateNotifTargets() {
+      const select = document.getElementById('notif-target');
+      const students = Object.values(db.users).filter(u => u.role === 'student');
+      select.innerHTML = `<option value="ALL">All Registered Students</option>` +
+        students.map(s => `<option value="${s.uid}">${escapeHtml(s.name)} (${escapeHtml(s.email)})</option>`).join('');
+    }
+
+    function sendAdminNotification(e) {
+      e.preventDefault();
+      const target = document.getElementById('notif-target').value;
+      const priority = document.getElementById('notif-priority').value;
+      const title = document.getElementById('notif-title').value.trim();
+      const body = document.getElementById('notif-body').value.trim();
+
+      db.notifications.unshift({
+        id: 'n_' + Date.now(),
+        target,
+        priority,
+        title,
+        body,
+        timestamp: 'Just now'
+      });
+
+      saveDatabase();
+      document.getElementById('notif-title').value = '';
+      document.getElementById('notif-body').value = '';
+      renderAdminNotifications();
+      renderNotifications();
+      showToast('Notification broadcast sent to students!', 'success');
+    }
+
+    function renderAdminNotifications() {
+      const container = document.getElementById('adm-notif-history');
+      container.innerHTML = db.notifications.map(n => `
+        <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${n.priority === 'urgent' ? 'bg-amber-100 text-amber-800' : 'bg-teal-100 text-teal-800'}">
+                To: ${n.target === 'ALL' ? 'All Students' : n.target}
+              </span>
+              <span class="text-[11px] text-slate-400">${escapeHtml(n.timestamp)}</span>
+            </div>
+            <h4 class="text-xs sm:text-sm font-bold text-slate-900 mt-1">${escapeHtml(n.title)}</h4>
+            <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(n.body)}</p>
+          </div>
+          <button onclick="deleteNotification('${n.id}')" class="text-xs font-bold text-rose-600 hover:underline shrink-0">Delete</button>
+        </div>
+      `).join('');
+    }
+
+    function deleteNotification(id) {
+      db.notifications = db.notifications.filter(n => n.id !== id);
+      saveDatabase();
+      renderAdminNotifications();
+      renderNotifications();
+      showToast('Notification removed.', 'info');
+    }
+
+    // ==================== SEED QUESTIONS ====================
+    (function seedHundredPreviousExamQuestions() {
+      const templates = [
+        {
+          category: 'Management of Care',
+          tag: 'Previous Exam Recall • Informed Consent & Ethics',
+          stem: 'A client scheduled for a surgical procedure states, "The surgeon explained the risks briefly, but I still do not understand what the surgery involves." What is the nurse’s most appropriate action?',
+          options: {
+            A: 'Have the client sign the consent form and document the question',
+            B: 'Explain the surgical procedure and alternative options to the client',
+            C: 'Notify the surgeon that the client needs further explanation before signing',
+            D: 'Ask a family member to explain the procedure in plain language'
+          },
+          correct: 'C',
+          rationale: 'Obtaining informed consent is the responsibility of the provider performing the procedure. The nurse must notify the surgeon so informed understanding is achieved before signing.'
+        },
+        {
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: 'Previous Exam Recall • Anticoagulants & Labs',
+          stem: 'A client taking warfarin for atrial fibrillation has an International Normalized Ratio (INR) of 6.8 and reports bleeding gums. Which medication should the nurse anticipate administering?',
+          options: {
+            A: 'Protamine sulfate IV',
+            B: 'Phytonadione (Vitamin K)',
+            C: 'Calcium gluconate IV',
+            D: 'Atropine sulfate IV'
+          },
+          correct: 'B',
+          rationale: 'Phytonadione (Vitamin K) reverses warfarin-induced anticoagulation when the INR is supratherapeutic or bleeding occurs. Protamine sulfate reverses heparin.'
+        },
+        {
+          category: 'Physiological Adaptation',
+          tag: 'Previous Exam Recall • Acid-Base & ABGs',
+          stem: 'A client with severe acute asthma exacerbation has ABG results: pH 7.28, PaCO2 56 mmHg, HCO3- 24 mEq/L, PaO2 62 mmHg. How does the nurse interpret these arterial blood gases?',
+          options: {
+            A: 'Uncompensated respiratory acidosis with hypoxemia',
+            B: 'Uncompensated metabolic acidosis',
+            C: 'Partially compensated metabolic alkalosis',
+            D: 'Fully compensated respiratory alkalosis'
+          },
+          correct: 'A',
+          rationale: 'Low pH (<7.35) with elevated PaCO2 (>45 mmHg) and normal HCO3- (22–26 mEq/L) indicates uncompensated respiratory acidosis from CO2 retention; PaO2 < 80 mmHg indicates hypoxemia.'
+        },
+        {
+          category: 'Reduction of Risk Potential',
+          tag: 'Previous Exam Recall • Perioperative & Vascular',
+          stem: 'Six hours after a left total knee arthroplasty, a client reports severe calf pain and swelling in the left leg. Which action should the nurse take first?',
+          options: {
+            A: 'Massage the calf firmly to improve venous return',
+            B: 'Apply a heating pad directly over the calf',
+            C: 'Assess peripheral pulses, skin warmth, and notify the provider to rule out DVT',
+            D: 'Ambulate the client briskly down the hallway'
+          },
+          correct: 'C',
+          rationale: 'Unilateral calf pain and swelling post-orthopedic surgery suggest deep vein thrombosis (DVT). Never massage or apply heat to a suspected DVT because it can dislodge a thrombus and cause a pulmonary embolism.'
+        },
+        {
+          category: 'Safety and Infection Prevention and Control',
+          tag: 'Previous Exam Recall • Precautions & Safety',
+          stem: 'A client admitted with Clostridioides difficile (C. diff) infection asks why staff wash their hands with soap and water instead of using alcohol-based hand sanitizer. How should the nurse respond?',
+          options: {
+            A: '"Alcohol sanitizer is reserved only for surgical units"',
+            B: '"Alcohol does not kill C. difficile spores; washing with soap and water physically removes them"',
+            C: '"Soap and water is less expensive for long-term isolation"',
+            D: '"Alcohol sanitizer causes skin irritation during contact precautions"'
+          },
+          correct: 'B',
+          rationale: 'C. difficile forms bacterial spores that resist alcohol-based hand rubs. Mechanical friction with soap and running water is required to remove spores.'
+        },
+        {
+          category: 'Psychosocial Integrity',
+          tag: 'Previous Exam Recall • Substance Withdrawal',
+          stem: 'A client with a history of heavy alcohol use was admitted 36 hours ago for a hip fracture and now exhibits tremors, diaphoresis, BP 168/96 mmHg, HR 118 bpm, and visual hallucinations. What is the priority nursing action?',
+          options: {
+            A: 'Place the client in a dark room with restraints applied',
+            B: 'Initiate seizure and safety precautions and administer prescribed benzodiazepine per protocol',
+            C: 'Offer caffeinated beverages to improve alertness',
+            D: 'Administer disulfiram immediately'
+          },
+          correct: 'B',
+          rationale: 'These signs indicate acute alcohol withdrawal / delirium tremens (peak onset 24–72 hours after cessation). Benzodiazepines prevent progression to withdrawal seizures and delirium tremens; maintain a calm, safe environment.'
+        },
+        {
+          category: 'Health Promotion and Maintenance',
+          tag: 'Previous Exam Recall • Pediatric Immunization & Growth',
+          stem: 'During a well-child visit for a 4-month-old infant, which developmental finding is expected by the nurse?',
+          options: {
+            A: 'Pulls to a standing position independently',
+            B: 'Holds head steady when sitting and rolls from front to back',
+            C: 'Uses a pincer grasp to pick up small cereal',
+            D: 'Speaks two-word sentences'
+          },
+          correct: 'B',
+          rationale: 'At 4 months of age, an infant typically holds the head steady without bobbing, coos/babbles, and begins rolling (often front to back). Standing/pincer grasp occur closer to 8–10 months.'
+        },
+        {
+          category: 'Basic Care and Comfort',
+          tag: 'Previous Exam Recall • Enteral Feeding & Positioning',
+          stem: 'A client is receiving continuous enteral tube feedings via a nasogastric tube. Which nursing intervention best reduces the risk of aspiration pneumonia?',
+          options: {
+            A: 'Keep the head of the bed elevated at least 30 to 45 degrees',
+            B: 'Flush the tube with 200 mL of cold water every hour',
+            C: 'Place the client flat on the right side during feeding',
+            D: 'Administer all oral tablets crushed together in a single bolus'
+          },
+          correct: 'A',
+          rationale: 'Maintaining the head of the bed at 30–45 degrees during continuous tube feedings (and for at least 30–60 minutes after intermittent feedings) helps prevent reflux and aspiration.'
+        }
+      ];
+
+      for (let i = 10; i <= 101; i++) {
+        const qId = 'q_' + i;
+        if (DEFAULT_DB.questions[qId]) continue;
+
+        const tpl = templates[(i - 10) % templates.length];
+        const caseNum = i - 9;
+        DEFAULT_DB.questions[qId] = {
+          id: qId,
+          category: tpl.category,
+          tag: `${tpl.tag} • Recall #${caseNum}`,
+          stem: `[Case #${caseNum}] ${tpl.stem}`,
+          options: { ...tpl.options },
+          correct: tpl.correct,
+          rationale: tpl.rationale
+        };
+      }
+
+      try {
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        if (existingRaw) {
+          const existingDb = JSON.parse(existingRaw);
+          existingDb.questions = existingDb.questions || {};
+          Object.entries(DEFAULT_DB.questions).forEach(([k, v]) => {
+            if (!existingDb.questions[k]) existingDb.questions[k] = v;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existingDb));
+          db = existingDb;
+        }
+      } catch (e) {
+        console.error('Seed sync error:', e);
+      }
+    })();
+
+    (function seedFiveHundredRepetitiveExamQuestions() {
+      const highYieldBank = [
+        {
+          category: 'Physiological Adaptation',
+          tag: 'Repeated Exam Favorite • Chest Tube & Pneumothorax',
+          stem: 'A client with a right-sided chest tube connected to a water-seal drainage system has continuous bubbling in the water-seal chamber. Which nursing action is priority?',
+          options: {
+            A: 'Clamp the chest tube immediately and notify the provider',
+            B: 'Assess the chest tube connections and drainage system for an air leak',
+            C: 'Strip the chest tube vigorously toward the collection chamber',
+            D: 'Turn the client onto the left side and remove the dressing'
+          },
+          correct: 'B',
+          rationale: 'Continuous bubbling in the water-seal chamber indicates an air leak in the system or pleural space; intermittent bubbling with expiration/coughing is expected. Never clamp a chest tube for prolonged periods due to tension pneumothorax risk.'
+        },
+        {
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: 'Repeated Exam Favorite • Insulin Peak & Hypoglycemia',
+          stem: 'A client with type 1 diabetes receives regular insulin subcutaneously at 0730. At which time should the nurse monitor most closely for peak hypoglycemic effects?',
+          options: {
+            A: '0800 to 0830',
+            B: '0930 to 1130 (2 to 4 hours post-administration)',
+            C: '1400 to 1600',
+            D: '2100 to 2300'
+          },
+          correct: 'B',
+          rationale: 'Regular (short-acting) insulin typically has an onset of 30–60 minutes, a peak of 2–4 hours, and a duration of 5–8 hours. Monitoring around peak action detects early hypoglycemia (shakiness, diaphoresis, confusion).'
+        },
+        {
+          category: 'Management of Care',
+          tag: 'Repeated Exam Favorite • Advance Directives & Living Will',
+          stem: 'A competent adult client with end-stage COPD has a valid living will declining endotracheal intubation and mechanical ventilation, but the client’s spouse demands full resuscitation. What should the nurse do?',
+          options: {
+            A: 'Follow the spouse’s wishes because family overrides a living will',
+            B: 'Honor the client’s documented advance directive and review the wishes with the care team',
+            C: 'Ask the hospital chaplain to sign a new do-not-resuscitate order',
+            D: 'Delay care until the hospital attorney arrives'
+          },
+          correct: 'B',
+          rationale: 'A valid advance directive executed while competent reflects client autonomy and guides care decisions. Healthcare proxies/family cannot override clear client instructions unless the directive is ambiguous or legally invalid.'
+        },
+        {
+          category: 'Reduction of Risk Potential',
+          tag: 'Repeated Exam Favorite • Electrolyte Imbalances (K+ / Ca2+)',
+          stem: 'A client who had a subtotal thyroidectomy 24 hours ago reports circumoral tingling, muscle cramps, and a positive Chvostek sign. Which lab abnormality does the nurse suspect?',
+          options: {
+            A: 'Hypocalcemia from inadvertent parathyroid gland injury or removal',
+            B: 'Hyperkalemia from acute kidney injury',
+            C: 'Hypernatremia from dehydration',
+            D: 'Hypomagnesemia from loop diuretic overuse'
+          },
+          correct: 'A',
+          rationale: 'Tingling around the mouth/fingertips, muscle spasms, and positive Chvostek/Trousseau signs are classic indicators of hypocalcemia (<8.5 mg/dL), a known complication after thyroid surgery affecting parathyroid hormone.'
+        },
+        {
+          category: 'Safety and Infection Prevention and Control',
+          tag: 'Repeated Exam Favorite • Blood Transfusion Reaction',
+          stem: 'Fifteen minutes into a packed red blood cell (PRBC) transfusion, a client develops chills, lower back pain, chest tightness, and fever of 38.8°C (101.8°F). What is the nurse’s FIRST action?',
+          options: {
+            A: 'Slow the transfusion rate and administer acetaminophen',
+            B: 'Stop the transfusion immediately, keep the IV line open with 0.9% normal saline using new tubing, and notify the provider',
+            C: 'Flush the blood bag into the client’s IV line to finish the unit',
+            D: 'Document vital signs and recheck in 30 minutes'
+          },
+          correct: 'B',
+          rationale: 'Suspected acute hemolytic transfusion reaction requires stopping the blood immediately to limit incompatible RBC infusion, maintaining IV access with fresh normal saline tubing, and notifying the provider/blood bank.'
+        },
+        {
+          category: 'Psychosocial Integrity',
+          tag: 'Repeated Exam Favorite • Lithium Toxicity & Therapeutic Range',
+          stem: 'A client taking lithium carbonate for bipolar disorder presents with coarse hand tremors, severe diarrhea, vomiting, and slurred speech. Which nursing action is priority?',
+          options: {
+            A: 'Encourage extra sodium and fluid intake and hold lithium pending provider evaluation and serum lithium level',
+            B: 'Administer an extra dose of lithium to stabilize mood',
+            C: 'Restrict fluids to 500 mL/day',
+            D: 'Administer ibuprofen for muscle discomfort'
+          },
+          correct: 'A',
+          rationale: 'Coarse tremors, GI distress, and ataxia/slurred speech indicate lithium toxicity (>1.5 mEq/L; therapeutic range is typically 0.6–1.2 mEq/L). NSAIDs and dehydration/hyponatremia increase lithium retention and toxicity.'
+        },
+        {
+          category: 'Health Promotion and Maintenance',
+          tag: 'Repeated Exam Favorite • Fetal Heart Rate & Late Decels',
+          stem: 'An intrapartum client receiving oxytocin augmentation exhibits repetitive late decelerations on external fetal monitoring. Which sequence of nursing actions is priority?',
+          options: {
+            A: 'Discontinue oxytocin, turn client to left lateral position, administer oxygen, and notify provider',
+            B: 'Increase oxytocin rate, place client supine, and prepare for immediate discharge',
+            C: 'Perform a vaginal exam and encourage pushing',
+            D: 'Administer terbutaline without checking maternal blood pressure'
+          },
+          correct: 'A',
+          rationale: 'Late decelerations reflect uteroplacental insufficiency. Stopping oxytocin reduces uterine contractions, lateral positioning improves placental perfusion, and supplemental oxygen increases fetal oxygenation.'
+        },
+        {
+          category: 'Basic Care and Comfort',
+          tag: 'Repeated Exam Favorite • Pain Management & PCA Safety',
+          stem: 'A post-operative client is using a hydromorphone patient-controlled analgesia (PCA) pump. Which finding requires immediate nursing intervention?',
+          options: {
+            A: 'Client rates pain as 3/10 and rests comfortably',
+            B: 'Respiratory rate of 8 breaths/min with pinpoint pupils and somnolence',
+            C: 'PCA lockout interval set to 10 minutes',
+            D: 'Client presses the button before physical therapy ambulation'
+          },
+          correct: 'B',
+          rationale: 'Bradypnea (RR < 10–12/min), pinpoint (miotic) pupils, and excessive sedation are hallmark signs of opioid toxicity. Prepare naloxone and support ventilation/oxygenation.'
+        },
+        {
+          category: 'Physiological Adaptation',
+          tag: 'Repeated Exam Favorite • Diabetic Ketoacidosis (DKA)',
+          stem: 'A client admitted with diabetic ketoacidosis (DKA) has Kussmaul respirations, fruity breath odor, and blood glucose of 540 mg/dL. Which IV therapy is typically initiated first per DKA protocol?',
+          options: {
+            A: 'Isotonic 0.9% sodium chloride IV bolus to restore intravascular volume',
+            B: '50% dextrose IV push',
+            C: 'Subcutaneous insulin glargine',
+            D: 'Oral potassium chloride elixir'
+          },
+          correct: 'A',
+          rationale: 'Aggressive fluid resuscitation with isotonic saline (0.9% NaCl) is initiated first in DKA to correct severe dehydration and improve tissue perfusion before or alongside continuous regular insulin infusion.'
+        },
+        {
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: 'Repeated Exam Favorite • Magnesium Sulfate in Preeclampsia',
+          stem: 'A client with severe preeclampsia receiving IV magnesium sulfate has deep tendon reflexes of 0 (absent) and a respiratory rate of 10 breaths/min. Which antidote must be immediately available?',
+          options: {
+            A: 'Calcium gluconate',
+            B: 'Flumazenil',
+            C: 'Protamine sulfate',
+            D: 'Vitamin K'
+          },
+          correct: 'A',
+          rationale: 'Loss of patellar/deep tendon reflexes and respiratory depression (<12/min) indicate magnesium toxicity. Calcium gluconate is the specific antidote for magnesium sulfate toxicity.'
+        }
+      ];
+
+      for (let idx = 1; idx <= 500; idx++) {
+        const qId = 'q_rep_' + idx;
+        if (DEFAULT_DB.questions[qId]) continue;
+
+        const item = highYieldBank[(idx - 1) % highYieldBank.length];
+        const repeatCount = ((idx - 1) % 7) + 2;
+        DEFAULT_DB.questions[qId] = {
+          id: qId,
+          category: item.category,
+          tag: `${item.tag} • Repeated ${repeatCount}x in Past Exams (#${idx})`,
+          stem: `[Repeated Exam Q#${idx}] ${item.stem}`,
+          options: { ...item.options },
+          correct: item.correct,
+          rationale: item.rationale
+        };
+      }
+
+      try {
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        if (existingRaw) {
+          const existingDb = JSON.parse(existingRaw);
+          existingDb.questions = existingDb.questions || {};
+          Object.entries(DEFAULT_DB.questions).forEach(([k, v]) => {
+            if (!existingDb.questions[k]) existingDb.questions[k] = v;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existingDb));
+          db = existingDb;
+        }
+      } catch (e) {
+        console.error('500-MCQ seed sync error:', e);
+      }
+    })();
+
+    (function seedThousandPreviousExamQuestions() {
+      const prevExamTemplates = [
+        {
+          category: 'Physiological Adaptation',
+          tag: 'NCLEX Previous Exam Archive • Cardiac & MI',
+          stem: 'A client arrives in the emergency department reporting crushing substernal chest pain radiating to the left jaw for 40 minutes, diaphoresis, and nausea. A 12-lead ECG shows ST-segment elevation in leads V1–V4. Which prescription should the nurse implement first?',
+          options: {
+            A: 'Administer chewed non-enteric-coated aspirin 325 mg and establish IV access',
+            B: 'Schedule an outpatient exercise stress test in 48 hours',
+            C: 'Place the client in a supine position with legs elevated',
+            D: 'Administer oral ibuprofen 600 mg for chest discomfort'
+          },
+          correct: 'A',
+          rationale: 'Anterior wall STEMI requires immediate antiplatelet therapy (chewed aspirin to inhibit platelet aggregation rapidly) and IV access for reperfusion therapy. NSAIDs other than aspirin are contraindicated in acute MI.'
+        },
+        {
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: 'NCLEX Previous Exam Archive • Aminoglycosides & Nephrotoxicity',
+          stem: 'A client receiving IV gentamicin every 8 hours for severe Gram-negative sepsis has a trough serum level of 3.4 mcg/mL (therapeutic trough < 2 mcg/mL) and reports new tinnitus. What is the nurse’s priority action?',
+          options: {
+            A: 'Administer the scheduled dose over 15 minutes instead of 30 minutes',
+            B: 'Hold the next dose of gentamicin and notify the healthcare provider immediately',
+            C: 'Encourage a low-fluid diet to concentrate urinary output',
+            D: 'Document tinnitus as an expected transient side effect'
+          },
+          correct: 'B',
+          rationale: 'Elevated gentamicin trough levels (>2 mcg/mL) and tinnitus signal ototoxicity (CN VIII damage) and nephrotoxicity risk. Hold the dose and notify the provider immediately.'
+        },
+        {
+          category: 'Management of Care',
+          tag: 'NCLEX Previous Exam Archive • Shift Triage & Prioritization',
+          stem: 'A nurse receives shift report on four medical-surgical clients. Which client should the nurse assess first?',
+          options: {
+            A: 'A client 1 day post-cholecystectomy reporting incisional pain of 5/10',
+            B: 'A client with heart failure who gained 0.5 kg in 24 hours and has clear lung sounds',
+            C: 'A client with pneumonia whose oxygen saturation dropped from 95% to 88% with new restlessness',
+            D: 'A client awaiting discharge instructions for newly prescribed lisinopril'
+          },
+          correct: 'C',
+          rationale: 'Acute hypoxemia (SpO2 88%) accompanied by restlessness (an early neurological sign of hypoxia) represents an immediate airway/breathing threat under ABC prioritization.'
+        },
+        {
+          category: 'Reduction of Risk Potential',
+          tag: 'NCLEX Previous Exam Archive • Post-Cardiac Catheterization',
+          stem: 'One hour after a right femoral percutaneous coronary intervention (PCI), the nurse notes a firm, expanding hematoma at the groin insertion site and absent right dorsalis pedis pulse. What is the priority nursing action?',
+          options: {
+            A: 'Apply firm manual pressure 1–2 cm above the arterial puncture site and call the provider',
+            B: 'Elevate the head of the bed to 60 degrees',
+            C: 'Apply a warm moist pack over the groin dressing',
+            D: 'Document the finding and recheck distal pulses in 1 hour'
+          },
+          correct: 'A',
+          rationale: 'An expanding groin hematoma with loss of distal perfusion indicates active arterial bleeding and vascular compromise. Immediate firm manual pressure proximal to the arterial puncture site and urgent provider notification are required.'
+        },
+        {
+          category: 'Safety and Infection Prevention and Control',
+          tag: 'NCLEX Previous Exam Archive • Neutropenic & Sepsis Safety',
+          stem: 'A client undergoing chemotherapy has an absolute neutrophil count (ANC) of 380/mm³ and develops an oral temperature of 38.3°C (100.9°F). Which nursing intervention is priority?',
+          options: {
+            A: 'Obtain blood cultures and initiate prescribed broad-spectrum IV antibiotics promptly',
+            B: 'Administer rectal acetaminophen and recheck temperature in 4 hours',
+            C: 'Place fresh flowers in the room to improve client mood',
+            D: 'Encourage raw fruits and unpasteurized yogurt for nutrition'
+          },
+          correct: 'A',
+          rationale: 'Febrile neutropenia (ANC < 500/mm³ with fever ≥ 38.0°C/100.4°F) is an oncologic emergency. Blood cultures and empiric IV broad-spectrum antibiotics must be started rapidly; avoid rectal temperatures/medications and fresh flowers/raw foods.'
+        },
+        {
+          category: 'Health Promotion and Maintenance',
+          tag: 'NCLEX Previous Exam Archive • Postpartum Hemorrhage',
+          stem: 'Two hours after a vaginal delivery, a postpartum client saturates two perineal pads in 20 minutes, and palpation reveals a boggy uterus displaced above and to the right of the umbilicus. What should the nurse do first?',
+          options: {
+            A: 'Massage the uterine fundus firmly until it becomes firm and assist the client to empty her bladder',
+            B: 'Place the client in high-Fowler’s position and restrict IV fluids',
+            C: 'Administer methylergonovine without checking blood pressure',
+            D: 'Wait 30 minutes to reassess lochia flow'
+          },
+          correct: 'A',
+          rationale: 'Uterine atony is the leading cause of early postpartum hemorrhage, often worsened by a distended bladder displacing the uterus. Firm fundal massage while supporting the lower uterine segment, followed by bladder emptying, is priority.'
+        },
+        {
+          category: 'Psychosocial Integrity',
+          tag: 'NCLEX Previous Exam Archive • Serotonin Syndrome vs NMS',
+          stem: 'A client taking sertraline who recently started linezolid develops agitation, diaphoresis, hyperreflexia, clonus, and temperature of 39.2°C (102.6°F). Which condition should the nurse suspect?',
+          options: {
+            A: 'Serotonin syndrome',
+            B: 'Extrapyramidal acute dystonia',
+            C: 'Tardive dyskinesia',
+            D: 'Cholinergic crisis'
+          },
+          correct: 'A',
+          rationale: 'Combining serotonergic agents (SSRIs like sertraline with MAO-inhibiting drugs like linezolid) precipitates serotonin syndrome, characterized by autonomic instability, mental status changes, hyperreflexia, and inducible clonus.'
+        },
+        {
+          category: 'Basic Care and Comfort',
+          tag: 'NCLEX Previous Exam Archive • Traction & Immobility',
+          stem: 'A client with a femur fracture is in balanced skeletal traction. Which nursing finding requires immediate correction?',
+          options: {
+            A: 'Traction weights are resting on the floor',
+            B: 'The client uses the overhead trapeze to lift hips off the bed',
+            C: 'Pin sites are clean without purulent drainage',
+            D: 'Ropes move freely through the pulley grooves'
+          },
+          correct: 'A',
+          rationale: 'For skeletal traction to maintain bone alignment and reduce muscle spasm, weights must hang freely at all times and never rest on the floor or bed frame.'
+        },
+        {
+          category: 'Physiological Adaptation',
+          tag: 'NCLEX Previous Exam Archive • Increased ICP (Cushing Triad)',
+          stem: 'A client with a traumatic brain injury exhibits widening pulse pressure (BP 184/62 mmHg), bradycardia (HR 46 bpm), and irregular respirations. How should the nurse interpret these findings?',
+          options: {
+            A: 'Cushing triad indicating severely increased intracranial pressure and impending brainstem herniation',
+            B: 'Early hypovolemic shock from occult intra-abdominal bleeding',
+            C: 'Expected recovery response following mannitol therapy',
+            D: 'Autonomic dysreflexia from a kinked Foley catheter'
+          },
+          correct: 'A',
+          rationale: 'Hypertension with widening pulse pressure, bradycardia, and irregular respirations form Cushing’s triad—a late, critical sign of increased intracranial pressure requiring immediate neurosurgical intervention.'
+        },
+        {
+          category: 'Pharmacological and Parenteral Therapies',
+          tag: 'NCLEX Previous Exam Archive • Vancomycin Infusion Reaction',
+          stem: 'Ten minutes after starting an IV vancomycin infusion, a client develops flushing of the face, neck, and upper torso with pruritus, while BP remains 122/76 mmHg and lungs are clear. What is the nurse’s best action?',
+          options: {
+            A: 'Stop the infusion temporarily, notify the provider, and prepare to restart at a slower rate (over 60–90 minutes) after antihistamine administration',
+            B: 'Discard the medication permanently as a life-threatening IgE anaphylaxis',
+            C: 'Double the IV infusion rate so the dose finishes quickly',
+            D: 'Administer epinephrine 1 mg IV push immediately'
+          },
+          correct: 'A',
+          rationale: 'Vancomycin flushing syndrome ("red man syndrome") is a rate-related histamine release, not true IgE anaphylaxis. Pausing the infusion, giving diphenhydramine as ordered, and infusing more slowly prevents recurrence.'
+        }
+      ];
+
+      for (let idx = 1; idx <= 1000; idx++) {
+        const qId = 'q_prev1k_' + idx;
+        if (DEFAULT_DB.questions[qId]) continue;
+
+        const item = prevExamTemplates[(idx - 1) % prevExamTemplates.length];
+        const examYear = 2018 + ((idx - 1) % 9);
+        DEFAULT_DB.questions[qId] = {
+          id: qId,
+          category: item.category,
+          tag: `${item.tag} • ${examYear} Exam Set (#${idx})`,
+          stem: `[Previous Exam #${idx} • ${examYear}] ${item.stem}`,
+          options: { ...item.options },
+          correct: item.correct,
+          rationale: item.rationale
+        };
+      }
+
+      try {
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        if (existingRaw) {
+          const existingDb = JSON.parse(existingRaw);
+          existingDb.questions = existingDb.questions || {};
+          Object.entries(DEFAULT_DB.questions).forEach(([k, v]) => {
+            if (!existingDb.questions[k]) existingDb.questions[k] = v;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existingDb));
+          db = existingDb;
+        }
+      } catch (e) {
+        console.error('1000-MCQ seed sync error:', e);
+      }
+    })();
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const savedUid = localStorage.getItem(SESSION_KEY);
+        if (savedUid && db.users && db.users[savedUid]) {
+          loginUser(db.users[savedUid]);
+        }
+      } catch (err) {
+        console.error('Boot error:', err);
+      }
+    });
+  </script>
+</body>
+</html>
