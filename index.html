@@ -52,13 +52,17 @@
     .gap-3 { gap: 0.75rem; }
     .gap-4 { gap: 1rem; }
     .gap-6 { gap: 1.5rem; }
+    .space-y-0\.5 > * + * { margin-top: 0.125rem; }
     .space-y-1 > * + * { margin-top: 0.25rem; }
     .space-y-1\.5 > * + * { margin-top: 0.375rem; }
     .space-y-2 > * + * { margin-top: 0.5rem; }
     .space-y-2\.5 > * + * { margin-top: 0.625rem; }
     .space-y-3 > * + * { margin-top: 0.75rem; }
+    .space-y-3\.5 > * + * { margin-top: 0.875rem; }
     .space-y-4 > * + * { margin-top: 1rem; }
+    .space-y-5 > * + * { margin-top: 1.25rem; }
     .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-8 > * + * { margin-top: 2rem; }
     .min-h-screen { min-height: 100vh; }
     .min-h-\[150px\] { min-height: 150px; }
     .min-h-\[340px\] { min-height: 340px; }
@@ -88,6 +92,8 @@
     .h-5 { height: 1.25rem; }
     .w-6 { width: 1.5rem; }
     .h-6 { height: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .h-7 { height: 1.75rem; }
     .w-10 { width: 2.5rem; }
     .h-10 { height: 2.5rem; }
     .w-12 { width: 3rem; }
@@ -97,11 +103,12 @@
     .w-16 { width: 4rem; }
     .h-16 { height: 4rem; }
     .h-2\.5 { height: 0.625rem; }
-    .h-3 { height: 0.75rem; }
     .h-9 { height: 2.25rem; }
     .h-32 { height: 8rem; }
     .h-36 { height: 9rem; }
+    .h-fit { height: fit-content; }
     header .h-16 { height: 4rem; }
+    .p-0\.5 { padding: 0.125rem; }
     .p-1 { padding: 0.25rem; }
     .p-1\.5 { padding: 0.375rem; }
     .p-2 { padding: 0.5rem; }
@@ -128,10 +135,13 @@
     .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
     .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
     .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
     .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
     .pt-1 { padding-top: 0.25rem; }
     .pt-2 { padding-top: 0.5rem; }
     .pt-3 { padding-top: 0.75rem; }
+    .pt-5 { padding-top: 1.25rem; }
     .pt-6 { padding-top: 1.5rem; }
     .pb-3 { padding-bottom: 0.75rem; }
     .pb-4 { padding-bottom: 1rem; }
@@ -151,9 +161,11 @@
     .mt-2 { margin-top: 0.5rem; }
     .mt-3 { margin-top: 0.75rem; }
     .mt-4 { margin-top: 1rem; }
+    .mt-5 { margin-top: 1.25rem; }
     .mt-6 { margin-top: 1.5rem; }
     .mt-7 { margin-top: 1.75rem; }
     .mt-8 { margin-top: 2rem; }
+    .mt-10 { margin-top: 2.5rem; }
     .my-6 { margin-top: 1.5rem; margin-bottom: 1.5rem; }
     .fixed { position: fixed; }
     .sticky { position: sticky; }
@@ -177,6 +189,7 @@
     .object-cover { object-fit: cover; }
     .cursor-pointer { cursor: pointer; }
     .select-none { user-select: none; }
+    .rounded-xs { border-radius: 0.25rem; }
     .rounded-lg { border-radius: 0.5rem; }
     .rounded-xl { border-radius: 0.75rem; }
     .rounded-2xl { border-radius: 1rem; }
@@ -197,13 +210,19 @@
     .border-pink-100 { border-color: #fce7f3; }
     .border-pink-200 { border-color: #fbcfe8; }
     .border-pink-300 { border-color: #f9a8d4; }
+    .border-pink-300\/20 { border-color: rgba(249, 168, 212, 0.2); }
+    .border-pink-300\/30 { border-color: rgba(249, 168, 212, 0.3); }
     .border-pink-300\/40 { border-color: rgba(249, 168, 212, 0.4); }
     .border-pink-300\/80 { border-color: rgba(249, 168, 212, 0.8); }
+    .border-slate-100 { border-color: #f1f5f9; }
     .border-slate-200 { border-color: #e2e8f0; }
     .border-slate-300 { border-color: #cbd5e1; }
     .border-slate-300\/80 { border-color: rgba(203, 213, 225, 0.8); }
     .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
     .border-teal-200 { border-color: #99f6e4; }
+    .border-teal-700 { border-color: #0f766e; }
+    .border-teal-800 { border-color: #115e59; }
     .border-emerald-200 { border-color: #a7f3d0; }
     .border-emerald-300 { border-color: #6ee7b7; }
     .border-emerald-500 { border-color: #10b981; }
@@ -264,12 +283,16 @@
     .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #fdf2f8, rgba(240, 253, 250, 0.6)); }
     .from-slate-800.via-teal-900.to-rose-950 { background-image: linear-gradient(to bottom, #1e293b 0%, #134e4a 55%, #4c0519 100%); }
     .from-teal-800.via-teal-900.to-rose-950 { background-image: linear-gradient(to right, #115e59 0%, #134e4a 55%, #4c0519 100%); }
+    .from-teal-900.via-slate-900.to-rose-950 { background-image: linear-gradient(to right, #134e4a 0%, #0f172a 55%, #4c0519 100%); }
+    .from-slate-900.via-teal-950.to-rose-950 { background-image: linear-gradient(to bottom right, #0f172a 0%, #042f2e 55%, #4c0519 100%); }
+    .from-emerald-400.to-teal-300 { background-image: linear-gradient(to right, #34d399 0%, #5eead4 100%); }
     .from-teal-800.to-rose-950 { background-image: linear-gradient(to right, #115e59 0%, #4c0519 100%); }
     .from-teal-600.to-rose-600 { background-image: linear-gradient(to right, #0d9488 0%, #e11d48 100%); }
     .from-amber-500.to-emerald-500 { background-image: linear-gradient(to right, #f59e0b 0%, #10b981 100%); }
     .from-pink-50.to-teal-50\/60 { background-image: linear-gradient(to bottom right, #fdf2f8 0%, rgba(240, 253, 250, 0.6) 100%); }
     .text-white { color: #ffffff; }
     .text-white\/80 { color: rgba(255, 255, 255, 0.8); }
+    .text-white\/95 { color: rgba(255, 255, 255, 0.95); }
     .text-slate-300 { color: #cbd5e1; }
     .text-slate-400 { color: #94a3b8; }
     .text-slate-500 { color: #64748b; }
@@ -278,7 +301,9 @@
     .text-slate-800 { color: #1e293b; }
     .text-slate-900 { color: #0f172a; }
     .text-slate-950 { color: #020617; }
+    .text-pink-50\/95 { color: rgba(253, 242, 248, 0.95); }
     .text-pink-100 { color: #fce7f3; }
+    .text-pink-100\/90 { color: rgba(252, 231, 243, 0.9); }
     .text-pink-200 { color: #fbcfe8; }
     .text-pink-900 { color: #831843; }
     .text-pink-950 { color: #500724; }
@@ -294,6 +319,7 @@
     .text-emerald-900 { color: #064e3b; }
     .text-emerald-950 { color: #022c22; }
     .text-amber-300 { color: #fcd34d; }
+    .text-amber-400 { color: #fbbf24; }
     .text-amber-600 { color: #d97706; }
     .text-amber-700 { color: #b45309; }
     .text-amber-800 { color: #92400e; }
@@ -320,6 +346,7 @@
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .uppercase { text-transform: uppercase; }
     .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
     .tracking-wider { letter-spacing: 0.05em; }
     .leading-relaxed { line-height: 1.625; }
     .leading-snug { line-height: 1.375; }
@@ -329,6 +356,7 @@
     .shadow-xs { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05); }
     .shadow-sm { box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.1); }
     .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.12); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.14); }
     .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15); }
     .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
     .shadow-teal-900\/20 { box-shadow: 0 8px 16px -4px rgba(19, 78, 74, 0.2); }
@@ -352,6 +380,7 @@
       border-color: #0d9488;
       box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.25);
     }
+    .hover\:from-emerald-300.hover\:to-teal-200:hover { background-image: linear-gradient(to right, #6ee7b7 0%, #99f6e4 100%); }
     .hover\:bg-pink-50:hover { background-color: #fdf2f8; }
     .hover\:bg-pink-50\/40:hover { background-color: rgba(253, 242, 248, 0.4); }
     .hover\:bg-pink-50\/50:hover { background-color: rgba(253, 242, 248, 0.5); }
@@ -375,10 +404,15 @@
     .hover\:bg-slate-300:hover { background-color: #cbd5e1; }
     .hover\:bg-slate-800:hover { background-color: #1e293b; }
     .hover\:bg-white\/20:hover { background-color: rgba(255, 255, 255, 0.2); }
+    .hover\:bg-white\/25:hover { background-color: rgba(255, 255, 255, 0.25); }
     .hover\:bg-slate-900\/95:hover { background-color: rgba(15, 23, 42, 0.95); }
     .hover\:text-white:hover { color: #ffffff; }
+    .hover\:text-slate-700:hover { color: #334155; }
     .hover\:text-slate-900:hover { color: #0f172a; }
     .hover\:text-teal-950:hover { color: #042f2e; }
+    .hover\:text-emerald-300:hover { color: #6ee7b7; }
+    .hover\:text-pink-200:hover { color: #fbcfe8; }
+    .hover\:text-rose-700:hover { color: #be123c; }
     .hover\:text-amber-600:hover { color: #d97706; }
     .hover\:text-amber-700:hover { color: #b45309; }
     .hover\:border-teal-400:hover { border-color: #2dd4bf; }
@@ -414,6 +448,7 @@
       .sm\:px-0 { padding-left: 0; padding-right: 0; }
       .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
       .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
       .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
       .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
       .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
@@ -426,7 +461,10 @@
       .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
       .md\:col-span-2 { grid-column: span 2 / span 2; }
+      .md\:col-span-3 { grid-column: span 3 / span 3; }
       .md\:col-span-4 { grid-column: span 4 / span 4; }
+      .md\:col-span-5 { grid-column: span 5 / span 5; }
+      .md\:col-span-8 { grid-column: span 8 / span 8; }
     }
     @media (min-width: 1024px) {
       .lg\:flex-row { flex-direction: row; }
@@ -434,6 +472,7 @@
       .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .lg\:grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
       .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-4 { grid-column: span 4 / span 4; }
       .lg\:col-span-5 { grid-column: span 5 / span 5; }
       .lg\:col-span-6 { grid-column: span 6 / span 6; }
       .lg\:col-span-7 { grid-column: span 7 / span 7; }
@@ -522,14 +561,14 @@
           <button type="button" onclick="openGuestDemoSurface()" class="w-full text-left px-4 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-300 hover:from-emerald-300 hover:to-teal-200 text-slate-950 transition shadow-lg flex items-center justify-between group">
             <div>
               <div class="text-xs sm:text-sm font-extrabold uppercase tracking-wide">🚀 Join Free Demo (No Login Required)</div>
-              <div class="text-[11px] text-slate-800 font-semibold">Explore 3,100+ MCQs, Study Mode, Timed Exam &amp; AI Tutor instantly</div>
+              <div class="text-[11px] text-slate-800 font-semibold">Try 20-Question Clinical Sampler &amp; Free NCLEX Guide instantly</div>
             </div>
             <span class="text-slate-950 font-extrabold text-base group-hover:translate-x-1 transition">→</span>
           </button>
         </div>
       </div>
 
-      <!-- Right Sign In / Sign Up Forms -->
+      <!-- Right Sign In / Sign Up Form -->
       <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center bg-white">
         <!-- Tabs -->
         <div class="flex bg-slate-200/80 p-1 rounded-xl mb-6">
@@ -734,12 +773,12 @@
     <div id="guest-demo-banner" class="hidden bg-gradient-to-r from-teal-900 via-slate-900 to-rose-950 text-white border-b border-pink-300/30">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
         <div class="space-y-0.5">
-          <div class="font-extrabold text-emerald-300 uppercase tracking-wider">✨ Free Interactive Demo Mode — Nurses Abroad Org (25+ Years of Global Nursing Success)</div>
-          <div class="text-pink-100">Exploring 3,100+ Updated NCLEX MCQs, Latest Exam Techniques, Study Mode, Timed Mock Simulator &amp; AI Tutor without login.</div>
+          <div class="font-extrabold text-emerald-300 uppercase tracking-wider">✨ Free Interactive 20-Question NCLEX Demo — Nurses Abroad Academy</div>
+          <div class="text-pink-100">Complete the 20-question clinical judgment sample &amp; Free NCLEX Guide below, then register for full 3,100+ QBank access.</div>
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <button type="button" onclick="exitGuestDemoToAuth('signup')" class="px-3.5 py-2 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold transition">
-            Create Student Account
+            Register Yourself for Full Access
           </button>
           <button type="button" onclick="exitGuestDemoToAuth('signin')" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold border border-white/20 transition">
             Sign In
@@ -747,6 +786,215 @@
         </div>
       </div>
     </div>
+
+    <!-- ==================== 20-QUESTION LOGIN-FREE DEMO SURFACE & FREE GUIDE FOR NCLEX ==================== -->
+    <main id="guest-demo-surface" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+      <!-- FREE GUIDE FOR NCLEX (Updated for 2026 Next Generation NCLEX + Methodology & Editorial Policy) -->
+      <section class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-200 shadow-sm space-y-6">
+        <div class="bg-gradient-to-r from-teal-800 via-teal-900 to-rose-950 rounded-2xl p-6 sm:p-8 text-white shadow-md space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+              FREE GUIDE FOR NCLEX
+            </span>
+            <span class="px-3 py-1 rounded-full bg-white/15 text-pink-100 text-xs font-bold">
+              Updated for the 2026 Next Generation NCLEX
+            </span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+            NCLEX Practice Questions That Make You Think Like a Nurse
+          </h1>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">👩‍⚕️ 3.4M+ nursing students</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">📅 Since 2016</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">🩺 RN-informed content</span>
+            <span class="px-3 py-1.5 rounded-xl bg-white/15 border border-white/20">📚 3,100+ exam-like questions</span>
+          </div>
+          <p class="text-xs sm:text-sm text-pink-50/95 leading-relaxed">
+            Practice the current NCLEX format in one program, aligned with NCSBN NCLEX Test Plans: client-needs categories plus Next Gen case studies, cloze, extended drag-and-drop, hot spot, matrix/grid, SATA, and CAT-style simulations. Questions are developed by Nurse Plus Academy following our methodology, with clear rationales that build clinical judgment instead of memorization. Need a structured study plan? Start with the NCLEX Prep, Review &amp; QBank hub.
+          </p>
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-2 text-xs">
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300 text-sm">500 Next Gen questions</div>
+              <div class="text-pink-100 mt-0.5">Clinical judgment focused</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300 text-sm">30 unfolding case studies</div>
+              <div class="text-pink-100 mt-0.5">6-step NCJMM scenarios</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300 text-sm">Cloze, drag-and-drop, hot spot, matrix</div>
+              <div class="text-pink-100 mt-0.5">All modern NGN item types</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300 text-sm">CAT simulator with current formats</div>
+              <div class="text-pink-100 mt-0.5">Next: Basic Care and Comfort 1</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Methodology and Editorial Policy -->
+        <details class="group rounded-2xl border border-pink-200 bg-pink-50/50 p-5" open>
+          <summary class="cursor-pointer list-none flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-800">Editorial Standards &amp; Clinical Rigor</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Methodology and Editorial Policy — How We Create and Maintain NCLEX Practice Questions</h2>
+              <p class="text-xs text-slate-600 mt-0.5">Our commitment to accuracy, evidence-based content, and continuous improvement</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl bg-white border border-pink-200 text-xs font-extrabold text-teal-800">
+              Toggle Guide Details
+            </span>
+          </summary>
+
+          <div class="mt-5 pt-5 border-t border-pink-200 space-y-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="space-y-2">
+              <p>
+                Every question at Nurse Plus Academy goes through a rigorous multi-layer review process before reaching our students. Quality content is what sets Nurse Plus Academy apart from other online NCLEX preparation resources. Superior exam materials take time to research, write, review, and refine.
+              </p>
+              <p class="font-semibold text-slate-900">
+                Our goal is simple: help nursing students pass the NCLEX on their first attempt by providing practice questions that accurately reflect the real exam in both content and difficulty.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- 1. Content Creation -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-200 space-y-2">
+                <h3 class="font-extrabold text-teal-900 text-sm">1. Content Creation</h3>
+                <p class="text-xs text-slate-600">
+                  Many of our foundational practice questions were developed with guidance from <strong>Winona Suzanne Ball, RN, MHS</strong> -- our Founding Nursing Adviser. Suzanne brought more than 30 years of clinical nursing experience and helped establish the standards we use to evaluate question accuracy, clinical relevance, and educational value. Her work included reviewing the official NCLEX-RN and NCLEX-PN test plans published by the National Council of State Boards of Nursing (NCSBN) to identify topics most likely to appear on the exam. Today, our editorial team continues to review and update the question bank against current NCSBN plans and authoritative nursing sources.
+                </p>
+                <div class="text-xs font-bold text-slate-800 pt-1">Each question is designed to:</div>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  <li>• Test critical thinking and clinical judgment, not just memorization</li>
+                  <li>• Reflect real-world nursing scenarios</li>
+                  <li>• Align with current NCSBN Client Needs categories</li>
+                  <li>• Include detailed rationales explaining why each answer is correct or incorrect</li>
+                </ul>
+              </div>
+
+              <!-- 2. Source Verification -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-200 space-y-2">
+                <h3 class="font-extrabold text-teal-900 text-sm">2. Source Verification</h3>
+                <p class="text-xs text-slate-600">Our content is based on authoritative nursing and medical sources:</p>
+                <ul class="space-y-1.5 text-xs text-slate-700">
+                  <li>• <strong>NCSBN</strong> -- Official NCLEX-RN and NCLEX-PN Test Plans</li>
+                  <li>• <strong>Peer-reviewed nursing journals</strong> -- For current clinical practices</li>
+                  <li>• <strong>CDC, WHO, and NIH guidelines</strong> -- For infection control and public health topics</li>
+                  <li>• <strong>American Heart Association</strong> -- For BLS and ACLS protocols</li>
+                  <li>• <strong>Nursing textbooks</strong> -- Standard references used in accredited nursing programs</li>
+                </ul>
+              </div>
+
+              <!-- 3. User Feedback Integration -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-200 space-y-2">
+                <h3 class="font-extrabold text-teal-900 text-sm">3. User Feedback Integration</h3>
+                <p class="text-xs text-slate-600">
+                  We actively incorporate feedback from our users to improve question quality. Every practice question includes a <strong>“Found a mistake?”</strong> link that allows students to report potential errors or unclear wording. Our editorial team reviews each submission and:
+                </p>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  <li>• Investigates the reported issue against current sources</li>
+                  <li>• Updates the question or rationale if an error is confirmed</li>
+                  <li>• Clarifies wording if the question caused confusion</li>
+                  <li>• Documents the change in our internal revision log</li>
+                </ul>
+                <p class="text-xs text-slate-600">This feedback loop has helped us identify and correct hundreds of issues, making our question bank more accurate with each update.</p>
+              </div>
+
+              <!-- 4. Continuous Updates & 5. NGN Question Development -->
+              <div class="p-4 rounded-2xl bg-white border border-pink-200 space-y-2">
+                <h3 class="font-extrabold text-teal-900 text-sm">4. Continuous Updates &amp; 5. NGN Question Development</h3>
+                <p class="text-xs text-slate-600">We update our practice questions when NCSBN releases new test plans or exam blueprints, clinical guidelines change (e.g., updated CPR protocols), new medications are approved or withdrawn, and evidence-based practices shift. With Next Generation NCLEX (NGN), our question types include:</p>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  <li>• Extended Multiple Response (select all that apply) &amp; Extended Drag and Drop</li>
+                  <li>• Cloze (Drop-Down) questions &amp; Enhanced Hot Spot (Highlighting)</li>
+                  <li>• Matrix Multiple Choice and Multiple Response</li>
+                  <li>• Case Studies with multiple item sets (NCSBN Clinical Judgment Measurement Model - NCJMM)</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Our Editorial Team & Questions About Our Methodology -->
+            <div class="p-4 rounded-2xl bg-teal-50/70 border border-teal-200 grid grid-cols-1 md:grid-cols-12 gap-4 items-center text-xs">
+              <div class="md:col-span-8 space-y-1.5">
+                <div class="font-extrabold text-teal-950 text-sm">Our Editorial Team</div>
+                <p><strong>• Winona Suzanne Ball</strong> -- Founding Nursing Adviser, RN | MHS, Governors State University. Helped establish Nurse Plus Academy’s nursing content standards and contributed to the development of our foundational NCLEX question bank.</p>
+                <p><strong>• Andrei Zakhareuski</strong> -- Co-Founder &amp; CEO, Elegant E-Learning. Oversees test design and learning experience.</p>
+              </div>
+              <div class="md:col-span-4 p-3.5 rounded-xl bg-white border border-teal-200 space-y-1.5">
+                <div class="font-extrabold text-slate-900">Questions About Our Methodology?</div>
+                <p class="text-slate-600">We welcome feedback from nursing educators, students, and healthcare professionals. If you have questions about our editorial process or notice an issue with any question, please reach out.</p>
+                <a href="mailto:nursesabroad05@gmail.com?subject=Methodology%20Feedback%20-%20Nurses%20Abroad%20Academy" class="inline-block font-extrabold text-teal-800 hover:underline">Contact Editorial Team →</a>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 20-QUESTION INTERACTIVE DEMO RUNNER -->
+      <section id="demo-quiz-workspace" class="bg-white rounded-3xl p-6 sm:p-8 border border-pink-200 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-pink-100">
+          <div>
+            <span class="px-2.5 py-1 rounded-md bg-pink-100 text-pink-950 text-xs font-extrabold uppercase tracking-wider">
+              20-Question Clinical Judgment Sampler • Next: Basic Care and Comfort 1
+            </span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1.5">Free 20-Question NCLEX Practice Demo</h2>
+            <p class="text-xs text-slate-600 mt-0.5">Answer all 20 high-yield questions with instant clinical rationales. Complete the demo to unlock full registration.</p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <div class="px-4 py-2 rounded-xl bg-teal-50 border border-teal-200 text-xs font-extrabold text-teal-950">
+              Progress: <span id="demo-progress-text">1 / 20</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-950">
+              Score: <span id="demo-score-text">0</span>/20
+            </div>
+          </div>
+        </div>
+
+        <!-- Demo Progress Bar -->
+        <div class="w-full bg-pink-100 h-2.5 rounded-full overflow-hidden">
+          <div id="demo-progress-bar" class="bg-gradient-to-r from-teal-600 to-rose-600 h-full rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+
+        <!-- Question Card Stage -->
+        <div id="demo-question-stage" class="space-y-4"></div>
+
+        <!-- Demo End Screen: REGISTERED YOURSELF FOR FULL ACCESS -->
+        <div id="demo-complete-panel" class="hidden rounded-3xl bg-gradient-to-br from-slate-900 via-teal-950 to-rose-950 text-white p-6 sm:p-10 text-center space-y-5 shadow-xl">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-400 text-slate-950 text-xs font-extrabold uppercase tracking-wider">
+            🎉 20-Question Free Demo Completed!
+          </div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
+            REGISTERED YOURSELF FOR FULL ACCESS
+          </h3>
+          <p id="demo-final-summary" class="text-sm sm:text-base text-pink-100 max-w-2xl mx-auto leading-relaxed">
+            You completed the 20-question clinical judgment demo! Register your student account now to unlock all 3,100+ NCLEX-RN &amp; NGN practice questions, 30 unfolding case studies, CAT Simulator, and AI Tutor.
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left text-xs">
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300">✓ 3,100+ Full QBank</div>
+              <div class="text-pink-100 mt-0.5">All 8 NCSBN Client Needs &amp; 500 NGN items</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300">✓ Timed CAT &amp; Mock Exams</div>
+              <div class="text-pink-100 mt-0.5">85-question readiness &amp; weak-topic drills</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+              <div class="font-extrabold text-emerald-300">✓ 25+ Yrs Global Mentorship</div>
+              <div class="text-pink-100 mt-0.5">Nurses Abroad Academy licensing guidance</div>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="exitGuestDemoToAuth('signup')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+              🚀 Register Yourself for Full Access →
+            </button>
+            <button type="button" onclick="restartTwentyQuestionDemo()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-sm border border-white/20 transition">
+              ↻ Retake 20-Question Demo
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
 
     <!-- ==================== STUDENT PORTAL ==================== -->
     <main id="student-portal" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
@@ -1611,6 +1859,86 @@
       </section>
 
     </main>
+
+    <!-- ==================== GLOBAL ACADEMY FOOTER ==================== -->
+    <footer class="bg-slate-900 text-slate-300 border-t border-pink-300/20 mt-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <!-- Brand & Tagline -->
+          <div class="md:col-span-5 space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-teal-600 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+                Rx
+              </div>
+              <div>
+                <div class="text-base sm:text-lg font-extrabold text-white tracking-tight uppercase">NURSES ABROAD academy</div>
+                <div class="text-xs text-pink-200 font-semibold">2026 Next Generation NCLEX Mastery Platform</div>
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-pink-100/90 leading-relaxed font-medium">
+              We train split-second nursing judgment one authentic question at a time - because patients won’t give you multiple choice.
+            </p>
+            <div class="pt-1 flex flex-wrap gap-2 text-xs">
+              <a href="https://wa.me/971505064645" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                Help Center • WhatsApp +971505064645
+              </a>
+              <a href="mailto:nursesabroad05@gmail.com" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold border border-white/15 transition">
+                nursesabroad05@gmail.com
+              </a>
+            </div>
+          </div>
+
+          <!-- Resources Column -->
+          <div class="md:col-span-4 space-y-2.5 text-xs">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">Resources</h4>
+            <ul class="space-y-2">
+              <li>
+                <button type="button" onclick="openGuestDemoSurface()" class="hover:text-emerald-300 transition inline-flex items-center gap-2 font-semibold">
+                  <span>NCLEX Question of the Day</span>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-400 text-slate-950 text-[10px] font-extrabold uppercase">New</span>
+                </button>
+              </li>
+              <li><button type="button" onclick="openFooterInfoModal('NCLEX Terminology', 'Master essential NCSBN & NGN terms: Clinical Judgment Measurement Model (NCJMM), Client Needs Categories, SATA (Select All That Apply), Cloze Drop-Down, Bow-Tie, Matrix/Grid, and Computerized Adaptive Testing (CAT).')" class="hover:text-pink-200 transition">NCLEX Terminology</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('NCLEX FAQ', 'The 2026 NCLEX-RN uses Computerized Adaptive Testing (85 to 150 items, up to 5 hours) evaluating clinical judgment across all 8 NCSBN Client Needs categories. Complete our 20-question free demo and register for full access to 3,100+ questions.')" class="hover:text-pink-200 transition">NCLEX FAQ</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('Nursing Career Guide', 'From nursing school graduation to international licensure (USA, Canada, UK, Australia, UAE/Dubai): plan credential evaluation, NCLEX preparation, English proficiency, and visa pathways with Nurses Abroad Academy.')" class="hover:text-pink-200 transition">Nursing Career Guide</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('How much Nurses make', 'Registered Nurses (RNs) earn competitive global compensation—averaging $86,000–$120,000+ annually in the United States depending on specialty and state, with strong benefits and career advancement opportunities worldwide.')" class="hover:text-pink-200 transition">How much Nurses make</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('How to become a Registered Nurse', '1. Graduate from an accredited ADN or BSN nursing program. 2. Apply for licensure with your Board of Nursing and receive your Authorization to Test (ATT). 3. Pass the NCLEX-RN exam using Nurses Abroad Academy 3,100+ QBank.')" class="hover:text-pink-200 transition">How to become a Registered Nurse</button></li>
+            </ul>
+          </div>
+
+          <!-- About & Help Center Column -->
+          <div class="md:col-span-3 space-y-2.5 text-xs">
+            <h4 class="text-xs font-extrabold uppercase tracking-wider text-white">About</h4>
+            <ul class="space-y-2">
+              <li><button type="button" onclick="openFooterInfoModal('Who We Are — Nurses Abroad Academy', 'For 25+ years, Nurses Abroad Academy has empowered millions of nursing students and internationally educated nurses to pass the NCLEX on their first attempt through evidence-based practice questions and split-second clinical judgment training.')" class="hover:text-pink-200 transition">Who We Are</button></li>
+              <li><button type="button" onclick="openGuestDemoSurface()" class="hover:text-pink-200 transition">Methodology and Editorial Policy</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('Terms and Privacy Policy', 'All study progress, quiz attempts, and candidate details are protected for educational use. NCLEX® is a registered trademark of the National Council of State Boards of Nursing (NCSBN).')" class="hover:text-pink-200 transition">Terms and Privacy Policy</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('Contact Us & Help Center', 'Need support or fast account activation? Reach Nurses Abroad Academy via WhatsApp at +971505064645 or email nursesabroad05@gmail.com.')" class="hover:text-pink-200 transition">Contact Us</button></li>
+              <li><button type="button" onclick="openFooterInfoModal('Help Center', '24/7 Student Support: Report any question feedback using the \"Found a mistake?\" link on every practice question, or contact our editorial and admissions team directly.')" class="hover:text-pink-200 transition font-bold text-pink-200">Help Center</button></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px] text-slate-400">
+          <div>© 2001-2026 All rights reserved. NCLEX® is a registered trademark of the National Council of State Boards of Nursing.</div>
+          <div class="text-slate-300 font-semibold">NURSES ABROAD academy • 2026 NCLEX-RN Edition</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Footer Info & Mistake Report Modal -->
+  <div id="info-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6 border border-pink-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="info-modal-title" class="text-lg font-extrabold text-slate-900">Information</h3>
+        <button type="button" onclick="closeFooterInfoModal()" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p id="info-modal-body" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeFooterInfoModal()" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">Close</button>
+      </div>
+    </div>
   </div>
 
   <!-- Bulk JSON Import Modal -->
@@ -1873,17 +2201,17 @@
         },
         'q_9_dup': {
           id: 'q_9_dup',
-          category: 'Safety and Infection Prevention and Control',
-          tag: 'Imported Batch #2 (Duplicate)',
-          stem: 'A client is admitted with suspected active pulmonary tuberculosis (TB) with a productive cough and night sweats. Which infection control precaution must the nurse initiate immediately?',
+          category: 'Physiological Adaptation',
+          tag: 'Duplicate Sample • Airway Priority',
+          stem: 'A client who underwent a total thyroidectomy 2 hours ago develops high-pitched inspiratory stridor, neck tightness, and restlessness. After elevating the head of the bed and applying oxygen, which equipment should the nurse ensure is immediately at the bedside?',
           options: {
-            A: 'Contact precautions with gown and gloves in a standard private room',
-            B: 'Droplet precautions with a surgical mask within 3 feet of the client',
-            C: 'Airborne precautions in a negative-pressure room with N95 respirator use',
-            D: 'Protective neutropenic environment with positive airflow'
+            A: 'Emergency tracheostomy tray and suction setup',
+            B: 'Incentive spirometer and peak flow meter',
+            C: 'Continuous pulse oximetry and cooling blanket',
+            D: 'NG tube insertion kit and pH strips'
           },
-          correct: 'C',
-          rationale: 'Airborne precautions with negative airflow and N95 respirator are mandatory for suspected pulmonary TB.'
+          correct: 'A',
+          rationale: 'High-pitched stridor after thyroidectomy signals acute airway obstruction caused by laryngeal edema or expanding hematoma.'
         }
       },
       notifications: [
@@ -1891,105 +2219,88 @@
           id: 'n_1',
           target: 'ALL',
           priority: 'urgent',
-          title: '3,100+ NCLEX-RN MCQs (1,000 Most Repeated Exam Items Added!)',
-          body: 'Welcome to Nurses Abroad NCLEX engine! 1,000 additional Most Important & Repeated Exam MCQs, NGN Bow-Tie Trainer, and Weak-Spot Recovery Drills are now active.',
-          timestamp: 'Just now'
-        },
-        {
-          id: 'n_2',
-          target: 'ALL',
-          priority: 'info',
-          title: 'New Previous-Year Pharmacology Questions Added',
-          body: 'Practice high-alert medication scenarios (Digoxin, Heparin, Insulin) in Study Mode.',
+          title: '2026 NCLEX-RN 3,100+ Q-Bank & Free Demo Live!',
+          body: 'Updated NCSBN Clinical Judgment scenarios, 30 unfolding case studies, and 3,100+ high-yield previous exam questions are now active.',
           timestamp: 'Today'
         }
       ]
     };
 
-    // ==================== STATE MANAGEMENT & STORAGE ====================
-    const STORAGE_KEY = 'nclex_mastery_db_v2';
-    const SESSION_KEY = 'nclex_mastery_session_v2';
+    // ==================== STATE & STORAGE MANAGEMENT ====================
+    const STORAGE_KEY = 'nurses_abroad_nclex_db_v3';
+    const SESSION_KEY = 'nurses_abroad_nclex_session_uid';
+
+    function loadDatabase() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = JSON.parse(JSON.stringify(DEFAULT_DB));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        const parsed = JSON.parse(raw);
+        parsed.users = parsed.users || JSON.parse(JSON.stringify(DEFAULT_DB.users));
+        parsed.questions = parsed.questions || JSON.parse(JSON.stringify(DEFAULT_DB.questions));
+        parsed.notifications = Array.isArray(parsed.notifications) ? parsed.notifications : JSON.parse(JSON.stringify(DEFAULT_DB.notifications));
+        return parsed;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_DB));
+      }
+    }
 
     let db = loadDatabase();
     let currentUser = null;
     let isGuestDemoMode = false;
     let adminImpersonatingStudent = false;
     let savedAdminBeforePreview = null;
-
     let examState = {
       active: false,
       questions: [],
       answers: {},
       flagged: {},
       currentIndex: 0,
-      secondsRemaining: 0,
+      secondsRemaining: 900,
       timerInterval: null
     };
-
-    function loadDatabase() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('nclex_mastery_db_v1');
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.users) parsed.users = {};
-          parsed.users['u_admin'] = JSON.parse(JSON.stringify(DEFAULT_DB.users['u_admin']));
-          if (!parsed.questions) parsed.questions = {};
-          Object.entries(DEFAULT_DB.questions).forEach(([qId, qObj]) => {
-            if (!parsed.questions[qId]) {
-              parsed.questions[qId] = JSON.parse(JSON.stringify(qObj));
-            }
-          });
-          if (!Array.isArray(parsed.notifications)) {
-            parsed.notifications = JSON.parse(JSON.stringify(DEFAULT_DB.notifications));
-          }
-          return parsed;
-        }
-      } catch (e) {
-        console.error('Error loading DB:', e);
-      }
-      const fresh = JSON.parse(JSON.stringify(DEFAULT_DB));
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
-      return fresh;
-    }
 
     function saveDatabase() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-        if (!isGuestDemoMode && typeof window.persistToGoogleFirebase === 'function') {
+        if (typeof window.persistToGoogleFirebase === 'function') {
           window.persistToGoogleFirebase({
             users: db.users,
             notifications: db.notifications
           });
         }
       } catch (e) {
-        showToast('Storage notice: state saved in active memory.', 'info');
+        console.warn('Local storage save notice:', e);
       }
     }
 
-    function resetDemoDatabase() {
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('nclex_mastery_db_v1');
-      localStorage.removeItem(SESSION_KEY);
-      db = JSON.parse(JSON.stringify(DEFAULT_DB));
-      saveDatabase();
-      showToast('Demo database reset to initial state!', 'success');
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
 
-    // ==================== UI HELPERS ====================
     function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
+      if (!container) return;
       const colors = {
         success: 'bg-emerald-700 text-white border-emerald-500',
         error: 'bg-rose-700 text-white border-rose-500',
         info: 'bg-slate-900 text-white border-slate-700'
       };
-      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-bold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
-      toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border text-xs sm:text-sm font-bold shadow-xl transition-all duration-300 ${colors[type] || colors.info}`;
+      el.textContent = message;
+      container.appendChild(el);
       setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
       }, 3200);
     }
 
@@ -1999,59 +2310,86 @@
       document.getElementById('confirm-message').textContent = message;
       modal.classList.remove('hidden');
 
-      const okBtn = document.getElementById('confirm-ok-btn');
       const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
 
-      const cleanup = () => {
-        modal.classList.add('hidden');
-        okBtn.onclick = null;
-        cancelBtn.onclick = null;
-      };
-
+      const cleanup = () => modal.classList.add('hidden');
       cancelBtn.onclick = cleanup;
       okBtn.onclick = () => {
         cleanup();
-        onConfirm();
+        if (typeof onConfirm === 'function') onConfirm();
       };
     }
 
-    function escapeHtml(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    // ==================== AUTHENTICATION & ROLE GATE ====================
     function switchAuthTab(tab) {
       const signinForm = document.getElementById('signin-form');
       const signupForm = document.getElementById('signup-form');
       const tabSignin = document.getElementById('tab-signin');
       const tabSignup = document.getElementById('tab-signup');
 
-      if (tab === 'signin') {
-        signinForm.classList.remove('hidden');
-        signupForm.classList.add('hidden');
-        tabSignin.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-800 shadow-xs transition';
-        tabSignup.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
-      } else {
+      if (tab === 'signup') {
         signinForm.classList.add('hidden');
         signupForm.classList.remove('hidden');
         tabSignup.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-800 shadow-xs transition';
         tabSignin.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
+      } else {
+        signupForm.classList.add('hidden');
+        signinForm.classList.remove('hidden');
+        tabSignin.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg bg-white text-teal-800 shadow-xs transition';
+        tabSignup.className = 'flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition';
       }
     }
 
     function demoLogin(type) {
-      if (type === 'student_active') {
-        loginUser(db.users['u_student_1']);
-      } else if (type === 'student_pending') {
-        loginUser(db.users['u_student_2']);
-      } else if (type === 'admin') {
+      if (type === 'admin') {
         loginUser(db.users['u_admin']);
+      } else if (type === 'pending') {
+        loginUser(db.users['u_student_2']);
+      } else {
+        loginUser(db.users['u_student_1']);
       }
+    }
+
+    function resetDemoDatabase() {
+      showConfirmModal(
+        'Reset Demo Database?',
+        'This will restore the default 3,100+ NCLEX question bank, sample student progress, and demo accounts.',
+        () => {
+          localStorage.removeItem(STORAGE_KEY);
+          localStorage.removeItem(SESSION_KEY);
+          location.reload();
+        }
+      );
+    }
+
+    // ==================== 20-QUESTION LOGIN-FREE DEMO SURFACE ====================
+    let demoQuizState = {
+      questions: [],
+      currentIndex: 0,
+      answers: {},
+      score: 0
+    };
+
+    function buildTwentyDemoQuestions() {
+      const allQs = Object.values(db.questions || {});
+      const preferredOrder = [
+        'q_1', 'q_2', 'q_3', 'q_4', 'q_5', 'q_6', 'q_7', 'q_8',
+        'q_most_rep1k_1', 'q_most_rep1k_2', 'q_most_rep1k_3', 'q_most_rep1k_4',
+        'q_most_rep1k_5', 'q_most_rep1k_6', 'q_most_rep1k_7', 'q_most_rep1k_8',
+        'q_most_rep1k_9', 'q_most_rep1k_10', 'q_most_rep1k_11', 'q_most_rep1k_12'
+      ];
+      const picked = [];
+      preferredOrder.forEach(id => {
+        if (db.questions[id] && picked.length < 20) {
+          picked.push(db.questions[id]);
+        }
+      });
+      for (let i = 0; i < allQs.length && picked.length < 20; i++) {
+        if (!picked.some(p => p.id === allQs[i].id)) {
+          picked.push(allQs[i]);
+        }
+      }
+      return picked.slice(0, 20);
     }
 
     function openGuestDemoSurface() {
@@ -2079,26 +2417,179 @@
       document.getElementById('app-shell').classList.remove('hidden');
 
       document.getElementById('header-user-name').textContent = 'Free Demo Candidate';
-      document.getElementById('header-user-email').textContent = 'Nurses Abroad Org • Guest Preview';
+      document.getElementById('header-user-email').textContent = 'Nurses Abroad Academy • 20-Q Sampler';
       const roleBadge = document.getElementById('header-role-badge');
-      roleBadge.textContent = 'Free Demo Mode';
+      roleBadge.textContent = '20-Q Free Demo';
       roleBadge.className = 'px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-900';
 
       const authActionBtn = document.getElementById('header-auth-action-btn');
-      if (authActionBtn) authActionBtn.textContent = 'Sign In / Register';
+      if (authActionBtn) authActionBtn.textContent = 'Register / Sign In';
 
       const demoBanner = document.getElementById('guest-demo-banner');
       if (demoBanner) demoBanner.classList.remove('hidden');
 
       document.getElementById('admin-console').classList.add('hidden');
-      document.getElementById('student-portal').classList.remove('hidden');
-      renderAdminPreviewBanner();
-      initStudentPortal();
+      document.getElementById('student-portal').classList.add('hidden');
+      document.getElementById('guest-demo-surface').classList.remove('hidden');
+
+      restartTwentyQuestionDemo();
       renderNotifications();
-      showToast('Welcome to Free Demo Mode! Explore 3,100+ NCLEX MCQs without login.', 'success');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('Free 20-Question NCLEX Demo & Free Guide loaded!', 'success');
     }
 
-    function exitGuestDemoToAuth(targetTab = 'signin') {
+    function restartTwentyQuestionDemo() {
+      demoQuizState = {
+        questions: buildTwentyDemoQuestions(),
+        currentIndex: 0,
+        answers: {},
+        score: 0
+      };
+      document.getElementById('demo-complete-panel').classList.add('hidden');
+      document.getElementById('demo-question-stage').classList.remove('hidden');
+      renderTwentyDemoQuestion();
+    }
+
+    function renderTwentyDemoQuestion() {
+      const idx = demoQuizState.currentIndex;
+      const total = demoQuizState.questions.length || 20;
+      const q = demoQuizState.questions[idx];
+      if (!q) return;
+
+      document.getElementById('demo-progress-text').textContent = `${idx + 1} / ${total}`;
+      document.getElementById('demo-score-text').textContent = demoQuizState.score;
+      document.getElementById('demo-progress-bar').style.width = `${Math.round(((idx + 1) / total) * 100)}%`;
+
+      const chosen = demoQuizState.answers[idx];
+      const isAnswered = Boolean(chosen);
+
+      const optionsHtml = ['A', 'B', 'C', 'D'].map(optKey => {
+        let btnStyle = 'border-slate-200 hover:border-teal-600 hover:bg-pink-50/40 text-slate-800';
+        let badgeStyle = 'bg-slate-100 text-slate-800';
+
+        if (isAnswered) {
+          if (optKey === q.correct) {
+            btnStyle = 'border-emerald-500 bg-emerald-50 text-emerald-950 font-bold';
+            badgeStyle = 'bg-emerald-600 text-white';
+          } else if (optKey === chosen && chosen !== q.correct) {
+            btnStyle = 'border-rose-500 bg-rose-50 text-rose-950';
+            badgeStyle = 'bg-rose-600 text-white';
+          } else {
+            btnStyle = 'border-slate-200 opacity-60';
+          }
+        }
+
+        return `
+          <button type="button" onclick="selectTwentyDemoAnswer('${optKey}')" class="w-full text-left p-4 rounded-xl border transition flex items-start gap-3 ${btnStyle}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeStyle}">${optKey}</span>
+            <span class="text-xs sm:text-sm leading-snug">${escapeHtml(q.options[optKey])}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('demo-question-stage').innerHTML = `
+        <div class="p-5 sm:p-6 rounded-2xl bg-pink-50/40 border border-pink-200 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-md bg-teal-100 text-teal-950 text-xs font-extrabold">${escapeHtml(q.category)}</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-pink-200 text-pink-950 text-xs font-bold">Demo Question ${idx + 1} of ${total}</span>
+            </div>
+            <button type="button" onclick="reportQuestionMistake('${q.id}')" class="text-xs font-bold text-slate-500 hover:text-rose-700 underline">
+              Found a mistake?
+            </button>
+          </div>
+
+          <p class="text-sm sm:text-base font-extrabold text-slate-900 leading-relaxed">
+            ${escapeHtml(q.stem)}
+          </p>
+
+          <div class="space-y-2.5">${optionsHtml}</div>
+
+          ${isAnswered ? `
+            <div class="p-4 rounded-xl border ${chosen === q.correct ? 'bg-emerald-50 border-emerald-300 text-emerald-950' : 'bg-rose-50 border-rose-300 text-rose-950'} space-y-1.5">
+              <div class="text-xs font-extrabold uppercase tracking-wider">
+                ${chosen === q.correct ? '✓ Correct Clinical Judgment — Rationale' : `✕ Incorrect (Correct Answer: Option ${q.correct}) — Rationale`}
+              </div>
+              <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(q.rationale)}</p>
+            </div>
+          ` : ''}
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-pink-200">
+            <button type="button" onclick="navigateTwentyDemo(-1)" ${idx === 0 ? 'disabled' : ''} class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold disabled:opacity-40">
+              ← Previous
+            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="exitGuestDemoToAuth('signup')" class="px-4 py-2.5 rounded-xl bg-pink-100 hover:bg-pink-200 text-pink-950 text-xs font-extrabold">
+                Register for 3,100+ MCQs
+              </button>
+              <button type="button" onclick="navigateTwentyDemo(1)" class="px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-extrabold shadow-xs">
+                ${idx === total - 1 ? 'Finish Demo & Register →' : 'Next Question →'}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectTwentyDemoAnswer(optKey) {
+      const idx = demoQuizState.currentIndex;
+      const q = demoQuizState.questions[idx];
+      if (!q || demoQuizState.answers[idx]) return;
+
+      demoQuizState.answers[idx] = optKey;
+      if (optKey === q.correct) {
+        demoQuizState.score += 1;
+      }
+      renderTwentyDemoQuestion();
+    }
+
+    function navigateTwentyDemo(delta) {
+      const total = demoQuizState.questions.length || 20;
+      const nextIdx = demoQuizState.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < total) {
+        demoQuizState.currentIndex = nextIdx;
+        renderTwentyDemoQuestion();
+      } else if (nextIdx >= total) {
+        completeTwentyQuestionDemo();
+      }
+    }
+
+    function completeTwentyQuestionDemo() {
+      const total = demoQuizState.questions.length || 20;
+      const pct = Math.round((demoQuizState.score / total) * 100);
+      document.getElementById('demo-question-stage').classList.add('hidden');
+      const panel = document.getElementById('demo-complete-panel');
+      panel.classList.remove('hidden');
+      document.getElementById('demo-final-summary').textContent =
+        `You scored ${demoQuizState.score} out of ${total} (${pct}%) on the 20-question clinical judgment sampler! Registered yourself now for full access to all 3,100+ NCLEX-RN & NGN practice questions, 30 unfolding case studies, CAT Simulator, and personalized study plans.`;
+      panel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reportQuestionMistake(qId) {
+      const q = db.questions[qId];
+      db.notifications.unshift({
+        id: 'err_flag_' + Date.now(),
+        target: 'u_admin',
+        priority: 'urgent',
+        title: `Editorial Review ("Found a mistake?") • ${qId}`,
+        body: `A candidate flagged question "${q ? q.stem.slice(0, 90) + '...' : qId}" for editorial team review.`,
+        timestamp: 'Just now'
+      });
+      saveDatabase();
+      showToast('Thank you! Flagged for our Nursing Editorial Team review log.', 'success');
+    }
+
+    function openFooterInfoModal(title, bodyText) {
+      document.getElementById('info-modal-title').textContent = title;
+      document.getElementById('info-modal-body').textContent = bodyText;
+      document.getElementById('info-modal').classList.remove('hidden');
+    }
+
+    function closeFooterInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+    }
+
+    function exitGuestDemoToAuth(targetTab = 'signup') {
       logout();
       switchAuthTab(targetTab);
     }
@@ -2158,6 +2649,8 @@
 
       const demoBanner = document.getElementById('guest-demo-banner');
       if (demoBanner) demoBanner.classList.add('hidden');
+      const guestSurface = document.getElementById('guest-demo-surface');
+      if (guestSurface) guestSurface.classList.add('hidden');
 
       const authActionBtn = document.getElementById('header-auth-action-btn');
       if (authActionBtn) authActionBtn.textContent = 'Logout';
@@ -2220,6 +2713,8 @@
       localStorage.removeItem(SESSION_KEY);
       const demoBanner = document.getElementById('guest-demo-banner');
       if (demoBanner) demoBanner.classList.add('hidden');
+      const guestSurface = document.getElementById('guest-demo-surface');
+      if (guestSurface) guestSurface.classList.add('hidden');
       document.body.className = 'page-light-silver text-slate-900 font-sans antialiased min-h-screen flex flex-col';
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('pending-view').classList.add('hidden');
@@ -2813,9 +3308,14 @@
                 <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-900 text-[11px] font-extrabold">${escapeHtml(q.category)}</span>
                 <span class="px-2.5 py-1 rounded-md bg-pink-50 text-pink-950 text-[11px] font-bold">${escapeHtml(q.tag)}</span>
               </div>
-              <button onclick="toggleBookmarkQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:text-amber-700'}">
-                ${isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
-              </button>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="reportQuestionMistake('${q.id}')" class="text-[11px] font-bold text-slate-500 hover:text-rose-700 underline">
+                  Found a mistake?
+                </button>
+                <button onclick="toggleBookmarkQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${isBookmarked ? 'bg-amber-50 border-amber-300 text-amber-900' : 'bg-white border-slate-200 text-slate-600 hover:text-amber-700'}">
+                  ${isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
+                </button>
+              </div>
             </div>
 
             <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed">
@@ -3844,7 +4344,7 @@
       showToast('Notification removed.', 'info');
     }
 
-    // ==================== SEED QUESTIONS (2,100+ MCQs) ====================
+    // ==================== SEED QUESTIONS (3,100+ MCQs) ====================
     (function seedHundredPreviousExamQuestions() {
       const templates = [
         {
@@ -4719,6 +5219,9 @@
           });
           localStorage.setItem(STORAGE_KEY, JSON.stringify(existingDb));
           db = existingDb;
+        } else {
+          db = JSON.parse(JSON.stringify(DEFAULT_DB));
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
         }
       } catch (e) {
         console.error('Seed sync error:', e);
@@ -4840,7 +5343,7 @@
         } catch (authErr) {
           cloudSyncEnabled = false;
           setSyncPillOffline();
-          console.debug('Firebase Auth unavailable (network/DNS issue) — running in local-first mode:', authErr?.code || authErr?.message || authErr);
+          console.debug('Firebase Auth unavailable — running in local-first mode:', authErr?.code || authErr?.message || authErr);
         }
 
         if (cloudSyncEnabled && fbAuth.currentUser) {
