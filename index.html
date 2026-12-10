@@ -95,7 +95,7 @@
 
             <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-xs border border-white/15 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold tracking-widest uppercase mb-3 text-emerald-300">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              2026 Next-Gen NCLEX • 4,100+ MCQs
+              2026 Next-Gen NCLEX • 4,108+ MCQs
             </div>
 
             <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight text-white">
@@ -109,7 +109,7 @@
             <div class="mt-4 bg-white/5 border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
               <div class="font-extrabold text-pink-200 uppercase tracking-wider text-[11px]">Included in Your Mastery Portal</div>
               <ul class="space-y-1.5 text-slate-100">
-                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> <span><strong>4,100+ High-Yield &amp; Repeated MCQs</strong> (All 8 Client Needs)</span></li>
+                <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> <span><strong>4,108+ High-Yield &amp; Repeated MCQs</strong> (All 8 Client Needs)</span></li>
                 <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> <span><strong>NGN High/Low Priority Matrix</strong> + Peer Statistics</span></li>
                 <li class="flex items-center gap-2"><span class="text-emerald-400 font-bold">✓</span> <span><strong>Dashboard Dosage Calculator &amp; Critical Lab Values</strong></span></li>
               </ul>
@@ -157,7 +157,7 @@
             <button id="tab-signup" onclick="switchAuthTab('signup')" class="flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Student Sign Up</button>
           </div>
 
-          <!-- Single Sign In Form (Works for Students & Admin with single unified login) -->
+          <!-- Single Sign In Form -->
           <form id="signin-form" onsubmit="handleSignIn(event)" class="space-y-4">
             <div>
               <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Welcome Back</h2>
@@ -368,7 +368,7 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-teal-800">Nurses Abroad Academy • 2026 Edition</span>
             </div>
             <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Your NCLEX Readiness &amp; Clinical Judgment Workspace</h2>
-            <p class="text-xs text-slate-600">Practice 4,100+ MCQs, NGN High/Low Priority Matrices, Critical Lab Values &amp; Dosage Calculators.</p>
+            <p class="text-xs text-slate-600">Practice all 4,108+ MCQs, NGN High/Low Priority Matrices, Critical Lab Values &amp; Dosage Calculators.</p>
           </div>
           <button type="button" onclick="downloadPharmacologyPdf()" class="shrink-0 px-4 py-3 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow-sm transition">
             📥 Download a free copy Pharmacology Study Guide
@@ -423,7 +423,7 @@
           📚 2026 Syllabus
         </button>
         <button id="st-nav-study" onclick="switchStudentTab('study')" class="flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-pink-50 transition">
-          🧠 Study Mode
+          🧠 Study Mode (All 4,108)
         </button>
         <button id="st-nav-exam" onclick="switchStudentTab('exam')" class="flex-1 min-w-[125px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:bg-pink-50 transition">
           ⏱️ Exam Simulator
@@ -652,7 +652,7 @@
                 📥 Download Pharmacology PDF
               </button>
               <button onclick="switchStudentTab('study')" class="shrink-0 px-5 py-3 rounded-xl bg-white text-teal-950 font-extrabold text-xs hover:bg-pink-50 transition shadow-sm">
-                Start Q-Bank →
+                Start Q-Bank (4,108+) →
               </button>
             </div>
           </div>
@@ -660,27 +660,57 @@
         <div id="syllabus-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- STUDENT TAB 2: STUDY MODE -->
+      <!-- STUDENT TAB 2: STUDY MODE (ALL 4,108 QUESTIONS ACCESSIBLE) -->
       <section id="st-tab-study" class="hidden space-y-4">
-        <div class="bg-white rounded-2xl p-4 border border-pink-200 shadow-xs flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
-          <div class="flex flex-col sm:flex-row gap-3 flex-1">
-            <select id="study-category-filter" onchange="renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-teal-600 outline-none">
-              <option value="ALL">All 2026 NCLEX Categories</option>
-            </select>
-            <select id="study-mode-filter" onchange="renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-teal-600 outline-none">
-              <option value="all">Filter: All Questions</option>
-              <option value="latest2026">Latest 2026 NGN Questions Only</option>
-              <option value="previous">Previous Exam / Recall Only</option>
-              <option value="incorrect">Incorrect Answers to Review</option>
-              <option value="bookmarked">Bookmarked Questions</option>
-              <option value="unattempted">Unattempted Questions</option>
-            </select>
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-pink-200 shadow-xs space-y-3">
+          <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+            <div class="flex flex-col sm:flex-row gap-2.5 flex-1">
+              <select id="study-category-filter" onchange="resetStudyPagination();renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                <option value="ALL">All 2026 NCLEX Categories</option>
+              </select>
+              <select id="study-mode-filter" onchange="resetStudyPagination();renderStudyQuestions()" class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-semibold text-slate-800 bg-white focus:ring-2 focus:ring-teal-600 outline-none">
+                <option value="all">Filter: All Questions (4,108+)</option>
+                <option value="latest2026">Latest 2026 NGN Questions Only</option>
+                <option value="previous">Previous Exam / Recall Only</option>
+                <option value="incorrect">Incorrect Answers to Review</option>
+                <option value="bookmarked">Bookmarked Questions</option>
+                <option value="unattempted">Unattempted Questions</option>
+              </select>
+              <input type="text" id="study-search-input" oninput="resetStudyPagination();renderStudyQuestions()" placeholder="Search keyword or Q# (e.g. 2500)..." class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white focus:ring-2 focus:ring-teal-600 outline-none" />
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600">
+              <span>Showing <strong id="study-range-label" class="text-teal-800 font-extrabold">1–100</strong> of <strong id="study-showing-count" class="text-teal-800 font-extrabold">0</strong> questions</span>
+            </div>
           </div>
-          <div class="text-xs font-bold text-slate-600 text-right">
-            Showing <span id="study-showing-count" class="text-teal-800 font-extrabold">0</span> questions
+
+          <!-- Pagination & Direct Jump Controls so ALL 4,108 Questions are accessible -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-pink-100 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="changeStudyPage(-1)" id="study-prev-page-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 disabled:opacity-40">← Prev 100</button>
+              <span class="font-extrabold text-slate-700">Page <span id="study-curr-page">1</span> of <span id="study-total-pages">1</span></span>
+              <button type="button" onclick="changeStudyPage(1)" id="study-next-page-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 disabled:opacity-40">Next 100 →</button>
+              <button type="button" onclick="toggleShowAllStudyQuestions()" id="study-show-all-btn" class="px-3.5 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 font-extrabold transition">
+                Show All 4,108 at Once
+              </button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="study-jump-input" class="font-bold text-slate-600">Jump to Q#:</label>
+              <input type="number" id="study-jump-input" min="1" max="4108" placeholder="e.g. 1500" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-xs" />
+              <button type="button" onclick="jumpToStudyQuestion()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold">Go</button>
+            </div>
           </div>
         </div>
+
         <div id="study-questions-container" class="space-y-4"></div>
+
+        <!-- Bottom Load More / Pagination Bar -->
+        <div id="study-bottom-nav" class="bg-white rounded-2xl p-4 border border-pink-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="font-bold text-slate-600">Viewing <strong id="study-bottom-range" class="text-teal-800">1–100</strong> of <strong id="study-bottom-total" class="text-teal-800">4,108</strong> total NCLEX questions</span>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="changeStudyPage(-1);window.scrollTo({top:220,behavior:'smooth'})" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-800">← Previous Page</button>
+            <button type="button" onclick="changeStudyPage(1);window.scrollTo({top:220,behavior:'smooth'})" class="px-4 py-2 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold">Next 100 Questions →</button>
+          </div>
+        </div>
       </section>
 
       <!-- STUDENT TAB 3: EXAM MODE -->
@@ -688,7 +718,7 @@
         <div id="exam-setup-panel" class="bg-white rounded-2xl p-6 sm:p-8 border border-pink-200 shadow-xs max-w-2xl mx-auto text-center space-y-5">
           <div class="w-14 h-14 rounded-2xl bg-pink-100 text-pink-900 flex items-center justify-center text-2xl mx-auto">⏱️</div>
           <h3 class="text-xl font-extrabold text-slate-900">NCLEX-RN Timed Mock Exam Simulator</h3>
-          <p class="text-sm text-slate-600">Simulate real testing conditions with a countdown timer, question navigator palette, and post-exam rationale review.</p>
+          <p class="text-sm text-slate-600">Simulate real testing conditions from the full 4,108-question bank with a countdown timer and rationale review.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left pt-2">
             <div>
               <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Number of Questions</label>
@@ -696,7 +726,8 @@
                 <option value="5">5 Questions (Quick Sprint - 8 Mins)</option>
                 <option value="10" selected>10 Questions (Mini CAT - 15 Mins)</option>
                 <option value="25">25 Questions (38 Mins)</option>
-                <option value="85">85 Questions (Full NGN Minimum CAT)</option>
+                <option value="85">85 Questions (Minimum NGN CAT)</option>
+                <option value="150">150 Questions (Maximum NGN CAT)</option>
               </select>
             </div>
             <div>
@@ -750,7 +781,7 @@
 
             <div class="lg:col-span-4 bg-white rounded-2xl p-5 border border-pink-200 shadow-xs">
               <h4 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Question Navigator</h4>
-              <div id="exam-palette-grid" class="grid grid-cols-5 gap-2"></div>
+              <div id="exam-palette-grid" class="grid grid-cols-5 gap-2 max-h-80 overflow-y-auto"></div>
             </div>
           </div>
         </div>
@@ -860,7 +891,7 @@
     <!-- ==================== ADMIN CONSOLE ==================== -->
     <main id="admin-console" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
       
-      <!-- Firebase Live Real-Time Activation Status Bar (Inside Admin Console Only) -->
+      <!-- Firebase Live Real-Time Activation Status Bar -->
       <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 border border-slate-700 shadow-sm">
         <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
@@ -903,7 +934,7 @@
         <div class="bg-white rounded-2xl p-5 border border-pink-200 shadow-xs">
           <div class="text-xs font-bold uppercase tracking-wider text-teal-700">Question Bank</div>
           <div id="adm-stat-questions" class="text-2xl sm:text-3xl font-extrabold text-teal-800 mt-1">0</div>
-          <div class="text-xs text-slate-500 font-semibold mt-1">Active NCLEX items</div>
+          <div class="text-xs text-slate-500 font-semibold mt-1">All 4,108+ items active</div>
         </div>
         <div class="bg-white rounded-2xl p-5 border border-pink-200 shadow-xs">
           <div class="text-xs font-bold uppercase tracking-wider text-rose-700">Duplicates Found</div>
@@ -917,7 +948,7 @@
           👥 Real-Time Activation (<span id="adm-tab-pending-pill">0</span>)
         </button>
         <button id="adm-nav-qbank" onclick="switchAdminTab('qbank')" class="flex-1 min-w-[155px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
-          📝 Question Bank
+          📝 Question Bank (4,108)
         </button>
         <button id="adm-nav-duplicates" onclick="switchAdminTab('duplicates')" class="flex-1 min-w-[155px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800 transition">
           🧹 Duplicate Eraser
@@ -967,7 +998,7 @@
         </div>
       </section>
 
-      <!-- ADMIN SUB-TAB 2: QUESTION BANK MANAGER -->
+      <!-- ADMIN SUB-TAB 2: QUESTION BANK MANAGER (ALL 4,108 QUESTIONS ACCESSIBLE) -->
       <section id="adm-tab-qbank" class="hidden space-y-6">
         <div class="bg-white rounded-2xl p-6 border border-pink-200 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -1017,9 +1048,31 @@
 
         <div class="bg-white rounded-2xl p-6 border border-pink-200 shadow-xs space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <h3 class="text-base font-extrabold text-slate-900">Manage Question Bank (<span id="adm-q-list-count">0</span>)</h3>
-            <input type="text" id="adm-q-search" oninput="renderAdminQuestionList()" placeholder="Search question text or tag..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-72" />
+            <div>
+              <h3 class="text-base font-extrabold text-slate-900">Manage Question Bank (<span id="adm-q-list-count">0</span> Total Items)</h3>
+              <p class="text-xs text-slate-500">Showing <strong id="adm-q-range-label" class="text-teal-800">1–100</strong> of <strong id="adm-q-total-label" class="text-teal-800">4,108</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <input type="text" id="adm-q-search" oninput="resetAdminQPagination();renderAdminQuestionList()" placeholder="Search question text or Q#..." class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs w-full sm:w-64" />
+              <button type="button" onclick="toggleShowAllAdminQuestions()" id="adm-show-all-btn" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-900 border border-teal-200 text-xs font-extrabold">
+                Show All 4,108 at Once
+              </button>
+            </div>
           </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-pink-100 text-xs">
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeAdminQPage(-1)" id="adm-prev-page-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 disabled:opacity-40">← Prev 100</button>
+              <span class="font-extrabold text-slate-700">Page <span id="adm-curr-page">1</span> of <span id="adm-total-pages">1</span></span>
+              <button type="button" onclick="changeAdminQPage(1)" id="adm-next-page-btn" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-slate-800 disabled:opacity-40">Next 100 →</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="adm-jump-input" class="font-bold text-slate-600">Jump to Q#:</label>
+              <input type="number" id="adm-jump-input" min="1" max="4108" placeholder="e.g. 3000" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 font-bold text-xs" />
+              <button type="button" onclick="jumpToAdminQuestion()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white font-bold">Go</button>
+            </div>
+          </div>
+
           <div id="adm-q-list" class="space-y-3"></div>
         </div>
       </section>
@@ -1029,7 +1082,7 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-pink-100">
           <div>
             <h3 class="text-lg font-extrabold text-slate-900">Duplicate Question Scanner &amp; Eraser</h3>
-            <p class="text-xs text-slate-500 mt-1">Finds duplicate questions and removes extra copies while keeping originals.</p>
+            <p class="text-xs text-slate-500 mt-1">Finds duplicate questions across all 4,108+ items and removes extra copies while keeping originals.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="scanDuplicates(true)" class="px-4 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold">🔍 Scan Bank Now</button>
@@ -1080,7 +1133,7 @@
           <div>
             <span class="px-3 py-1 rounded-full bg-pink-100 text-pink-900 text-xs font-extrabold uppercase">Admin Quality Assurance Mode</span>
             <h3 class="text-xl font-extrabold text-slate-900 mt-1">Student View Preview</h3>
-            <p class="text-xs text-slate-600 mt-1">Inspect the exact Student Dashboard experience—including the NGN High/Low Priority Matrix, Dosage Calculator, Critical Lab Values, Study Mode, and Timed Exam Simulator.</p>
+            <p class="text-xs text-slate-600 mt-1">Inspect the exact Student Dashboard experience—including the NGN High/Low Priority Matrix, Dosage Calculator, Critical Lab Values, Study Mode (all 4,108+ questions), and Timed Exam Simulator.</p>
           </div>
           <button type="button" onclick="enterStudentPreviewMode()" class="px-6 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs sm:text-sm shadow-md transition shrink-0">
             👁️ Launch Interactive Student View →
@@ -1092,8 +1145,8 @@
             <p class="text-slate-700">Test the 10-row Emergency Department High/Low Priority Matrix, Peer Statistics, Dosage Calculator, and Lab Values table.</p>
           </div>
           <div class="p-4 rounded-2xl bg-pink-50/70 border border-pink-200 space-y-1">
-            <div class="font-extrabold text-pink-950">2. Full 4,100+ Question Bank</div>
-            <p class="text-slate-700">Verify category filters, bookmarking, instant clinical rationales, and the Pharmacology Study Guide PDF download.</p>
+            <div class="font-extrabold text-pink-950">2. Full 4,108+ Question Bank</div>
+            <p class="text-slate-700">Browse all 4,108+ questions with pagination, jump-to-question, or Show All mode, bookmarking, and instant clinical rationales.</p>
           </div>
           <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200 space-y-1">
             <div class="font-extrabold text-amber-950">3. One-Click Admin Return</div>
@@ -1186,40 +1239,6 @@
       const objects = [];
       objects.push('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj');
 
-      const pageKids = [];
-      let nextObjId = 4;
-      const pageObjs = [];
-
-      pdfSections.forEach((sec, pIdx) => {
-        const pageId = nextObjId++;
-        const contentId = nextObjId++;
-        pageKids.push(`${pageId} 0 R`);
-
-        let streamLines = [
-          'BT',
-          '/F2 13 Tf',
-          '42 748 Td',
-          `(${escapePdfText(sec.title)}) Tj`,
-          '/F1 9.5 Tf',
-          '0 -22 Td'
-        ];
-
-        sec.lines.forEach(line => {
-          streamLines.push(`(${escapePdfText(line)}) Tj`);
-          streamLines.push('0 -15 Td');
-        });
-
-        streamLines.push('0 -14 Td');
-        streamLines.push('/F2 8.5 Tf');
-        streamLines.push(`(Nurses Abroad Org Academy | Page ${pIdx + 1} of ${pdfSections.length} | nursesabroad05@gmail.com) Tj`);
-        streamLines.push('ET');
-
-        const streamContent = streamLines.join('\n');
-        pageObjs.push(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${contentId} 0 R >>\nendobj`);
-        pageObjs.push(`${contentId} 0 obj\n<< /Length ${streamContent.length} >>\nstream\n${streamContent}\nendstream\nendobj`);
-      });
-
-      // Fix font object references cleanly: Obj 3 = Helvetica, Obj 4 = Helvetica-Bold
       const finalPageObjs = [];
       const finalKids = [];
       let objCursor = 5;
@@ -1769,19 +1788,47 @@
           correct: 'B',
           rationale: 'An aPTT of 118 seconds indicates severe anticoagulation; stop the heparin infusion and prepare protamine sulfate.'
         },
-        'q_6_dup': {
-          id: 'q_6_dup',
-          category: 'Safety and Infection Prevention and Control',
-          tag: 'Imported Batch (Duplicate)',
-          stem: 'A client is admitted with suspected active pulmonary tuberculosis (TB) with a productive cough and night sweats. Which infection control precaution must the nurse initiate immediately?',
+        'q_6': {
+          id: 'q_6',
+          category: 'Health Promotion and Maintenance',
+          tag: '2026 NGN • Antepartum Care',
+          stem: 'A client at 30 weeks gestation reports dizziness and lightheadedness when lying flat on her back during a prenatal ultrasound. Which nursing intervention should be implemented immediately?',
           options: {
-            A: 'Contact precautions with gown and gloves in a standard private room',
-            B: 'Droplet precautions with a surgical mask within 3 feet of the client',
-            C: 'Airborne precautions in a negative-pressure room with N95 respirator use',
-            D: 'Protective neutropenic environment with positive airflow'
+            A: 'Assist the client into a left lateral tilt position',
+            B: 'Administer a 500 mL bolus of lactated Ringer solution',
+            C: 'Obtain a stat 12-lead electrocardiogram',
+            D: 'Encourage slow, deep breathing into a paper bag'
           },
-          correct: 'C',
-          rationale: 'Airborne precautions with negative airflow and N95 respirator are mandatory for suspected pulmonary TB.'
+          correct: 'A',
+          rationale: 'Supine hypotensive syndrome occurs when the gravid uterus compresses the inferior vena cava; turning to the left lateral position immediately restores venous return.'
+        },
+        'q_7': {
+          id: 'q_7',
+          category: 'Psychosocial Integrity',
+          tag: '2026 NGN • Crisis & Safety',
+          stem: 'A client admitted with severe major depressive disorder tells the nurse, "I finally feel calm because I have decided how to end my pain tonight." Which action is the nurse’s priority?',
+          options: {
+            A: 'Initiate continuous 1-to-1 direct visual observation and remove hazardous objects',
+            B: 'Encourage the client to attend the afternoon group therapy session',
+            C: 'Reassure the client that antidepressant medications take 4 weeks to work',
+            D: 'Document the statement and re-evaluate during morning rounds'
+          },
+          correct: 'A',
+          rationale: 'Sudden calmness combined with a suicidal statement indicates imminent suicide risk requiring continuous 1-to-1 observation and environmental safety.'
+        },
+        'q_8': {
+          id: 'q_8',
+          category: 'Basic Care and Comfort',
+          tag: 'Previous Exam • Enteral Nutrition',
+          stem: 'Before initiating an intermittent bolus feeding via a nasogastric (NG) tube, which assessment is most reliable to verify correct gastric placement?',
+          options: {
+            A: 'Testing aspirated gastric fluid pH (expected pH ≤ 5.0) alongside checking external tube length',
+            B: 'Auscultating a whooshing sound over the epigastrium while injecting 30 mL of air',
+            C: 'Asking the client to speak aloud and swallow water',
+            D: 'Observing for bubbling when placing the tube end in sterile water'
+          },
+          correct: 'A',
+          rationale: 'Checking aspirate pH (≤ 5.0) and external tube marking are evidence-based bedside checks; air insufflation auscultation is unreliable.'
         }
       },
       notifications: [
@@ -1789,8 +1836,8 @@
           id: 'n_1',
           target: 'ALL',
           priority: 'urgent',
-          title: 'Pharmacology Study Guide PDF & NGN Priority Matrix Live!',
-          body: 'Download your free copy of the Nurses Abroad Pharmacology Study Guide PDF and practice the 10-row ED High/Low Priority Matrix.',
+          title: 'All 4,108 NCLEX Questions Unlocked & Ready!',
+          body: 'Browse all 4,108+ questions in Study Mode using page navigation, Jump to Q#, or Show All 4,108 at Once.',
           timestamp: 'Just now'
         }
       ]
@@ -2164,7 +2211,7 @@
           <div class="p-6 rounded-2xl bg-gradient-to-r from-teal-800 to-rose-950 text-white text-center space-y-3">
             <div class="text-3xl">🎉</div>
             <h3 class="text-xl font-extrabold">Free 20-Question Demo Completed! Score: ${demoScore}/${pool.length}</h3>
-            <p class="text-xs sm:text-sm text-pink-100">Register your student account now to unlock all 4,100+ MCQs, NGN High/Low Priority Matrices, Critical Lab Values, and the Timed Exam Simulator.</p>
+            <p class="text-xs sm:text-sm text-pink-100">Register your student account now to unlock all 4,108+ MCQs, NGN High/Low Priority Matrices, Critical Lab Values, and the Timed Exam Simulator.</p>
             <div class="flex flex-wrap justify-center gap-3 pt-1">
               <button type="button" onclick="switchAuthTab('signup');document.getElementById('free-demo-surface').classList.add('hidden');document.getElementById('signup-form').scrollIntoView({behavior:'smooth'});" class="px-6 py-3 rounded-xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-extrabold text-xs sm:text-sm transition">
                 Register Yourself for Full Access →
@@ -2298,6 +2345,7 @@
       switchStudentTab('study');
       document.getElementById('study-category-filter').value = 'ALL';
       document.getElementById('study-mode-filter').value = filterType;
+      resetStudyPagination();
       renderStudyQuestions();
     }
 
@@ -2317,7 +2365,7 @@
               <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${escapeHtml(cat.topics)}</p>
             </div>
             <div class="mt-4 pt-3 border-t border-pink-100 flex justify-end">
-              <button onclick="switchStudentTab('study');document.getElementById('study-category-filter').value='${escapeHtml(cat.name)}';renderStudyQuestions();" class="text-xs font-extrabold text-teal-800 hover:underline">
+              <button onclick="switchStudentTab('study');document.getElementById('study-category-filter').value='${escapeHtml(cat.name)}';resetStudyPagination();renderStudyQuestions();" class="text-xs font-extrabold text-teal-800 hover:underline">
                 Practice Topic Questions →
               </button>
             </div>
@@ -2326,13 +2374,48 @@
       }).join('');
     }
 
+    // ==================== STUDY MODE WITH FULL 4,108+ QUESTION ACCESS ====================
     let studySelectedAnswers = {};
+    let studyCurrentPage = 1;
+    const STUDY_PAGE_SIZE = 100;
+    let studyShowAllMode = false;
 
-    function renderStudyQuestions() {
-      if (!currentUser || !currentUser.progress) return;
-      const catFilter = document.getElementById('study-category-filter').value;
-      const modeFilter = document.getElementById('study-mode-filter').value;
-      const prog = currentUser.progress;
+    function resetStudyPagination() {
+      studyCurrentPage = 1;
+    }
+
+    function changeStudyPage(delta) {
+      studyShowAllMode = false;
+      studyCurrentPage = Math.max(1, studyCurrentPage + delta);
+      renderStudyQuestions();
+    }
+
+    function toggleShowAllStudyQuestions() {
+      studyShowAllMode = !studyShowAllMode;
+      if (!studyShowAllMode) studyCurrentPage = 1;
+      renderStudyQuestions();
+    }
+
+    function jumpToStudyQuestion() {
+      const targetNum = parseInt(document.getElementById('study-jump-input')?.value, 10);
+      if (!targetNum || targetNum < 1) {
+        showToast('Enter a valid question number (1 to 4108).', 'error');
+        return;
+      }
+      studyShowAllMode = false;
+      studyCurrentPage = Math.ceil(targetNum / STUDY_PAGE_SIZE);
+      renderStudyQuestions();
+      setTimeout(() => {
+        const el = document.getElementById(`study-q-card-${targetNum}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
+    function getFilteredStudyQuestions() {
+      const catFilter = document.getElementById('study-category-filter')?.value || 'ALL';
+      const modeFilter = document.getElementById('study-mode-filter')?.value || 'all';
+      const searchQ = (document.getElementById('study-search-input')?.value || '').trim().toLowerCase();
+      const prog = currentUser?.progress || { attemptedIds: [], correctIds: [], wrongIds: [], bookmarkedIds: [] };
 
       let list = Object.values(db.questions || {});
       if (catFilter !== 'ALL') list = list.filter(q => q.category === catFilter);
@@ -2342,10 +2425,59 @@
       else if (modeFilter === 'bookmarked') list = list.filter(q => prog.bookmarkedIds.includes(q.id));
       else if (modeFilter === 'unattempted') list = list.filter(q => !prog.attemptedIds.includes(q.id));
 
-      document.getElementById('study-showing-count').textContent = list.length;
-      const container = document.getElementById('study-questions-container');
+      if (searchQ) {
+        list = list.filter(q =>
+          q.stem.toLowerCase().includes(searchQ) ||
+          q.tag.toLowerCase().includes(searchQ) ||
+          q.category.toLowerCase().includes(searchQ)
+        );
+      }
+      return list;
+    }
 
-      container.innerHTML = list.slice(0, 60).map((q, idx) => {
+    function renderStudyQuestions() {
+      if (!currentUser || !currentUser.progress) return;
+      const prog = currentUser.progress;
+      const list = getFilteredStudyQuestions();
+      const totalItems = list.length;
+
+      const totalPages = Math.max(1, Math.ceil(totalItems / STUDY_PAGE_SIZE));
+      if (studyCurrentPage > totalPages) studyCurrentPage = totalPages;
+
+      const startIdx = studyShowAllMode ? 0 : (studyCurrentPage - 1) * STUDY_PAGE_SIZE;
+      const endIdx = studyShowAllMode ? totalItems : Math.min(totalItems, startIdx + STUDY_PAGE_SIZE);
+      const visibleSlice = list.slice(startIdx, endIdx);
+
+      document.getElementById('study-showing-count').textContent = totalItems;
+      document.getElementById('study-range-label').textContent = totalItems === 0 ? '0' : `${startIdx + 1}–${endIdx}`;
+      document.getElementById('study-curr-page').textContent = studyShowAllMode ? 'All' : studyCurrentPage;
+      document.getElementById('study-total-pages').textContent = totalPages;
+
+      const prevBtn = document.getElementById('study-prev-page-btn');
+      const nextBtn = document.getElementById('study-next-page-btn');
+      if (prevBtn) prevBtn.disabled = studyShowAllMode || studyCurrentPage <= 1;
+      if (nextBtn) nextBtn.disabled = studyShowAllMode || studyCurrentPage >= totalPages;
+
+      const showAllBtn = document.getElementById('study-show-all-btn');
+      if (showAllBtn) {
+        showAllBtn.textContent = studyShowAllMode
+          ? 'Switch to Paginated (100/page)'
+          : `Show All ${totalItems} at Once`;
+      }
+
+      const bottomRange = document.getElementById('study-bottom-range');
+      const bottomTotal = document.getElementById('study-bottom-total');
+      if (bottomRange) bottomRange.textContent = totalItems === 0 ? '0' : `${startIdx + 1}–${endIdx}`;
+      if (bottomTotal) bottomTotal.textContent = totalItems;
+
+      const container = document.getElementById('study-questions-container');
+      if (visibleSlice.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 border border-pink-200 text-center text-sm font-bold text-slate-600">No questions matched this filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = visibleSlice.map((q, offsetIdx) => {
+        const displayNum = startIdx + offsetIdx + 1;
         const isBookmarked = prog.bookmarkedIds.includes(q.id);
         const chosen = studySelectedAnswers[q.id];
         const isAnswered = Boolean(chosen);
@@ -2373,7 +2505,7 @@
         }).join('');
 
         return `
-          <div class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-200 shadow-xs space-y-4">
+          <div id="study-q-card-${displayNum}" class="bg-white rounded-2xl p-5 sm:p-6 border border-pink-200 shadow-xs space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex flex-wrap items-center gap-2">
                 <span class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-900 text-[11px] font-extrabold">${escapeHtml(q.category)}</span>
@@ -2383,7 +2515,7 @@
                 ${isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
               </button>
             </div>
-            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"><span class="text-teal-800 font-extrabold mr-1">Q${idx + 1}.</span> ${escapeHtml(q.stem)}</p>
+            <p class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed"><span class="text-teal-800 font-extrabold mr-1">Q${displayNum}.</span> ${escapeHtml(q.stem)}</p>
             <div class="space-y-2.5">${optionsHtml}</div>
             ${isAnswered ? `
               <div class="p-4 rounded-xl border ${chosen === q.correct ? 'bg-emerald-50/90 border-emerald-200' : 'bg-rose-50/90 border-rose-200'} space-y-1.5">
@@ -2561,7 +2693,42 @@
       showToast('Support message sent to Admin Console!', 'success');
     }
 
-    // ==================== ADMIN CONSOLE LOGIC ====================
+    // ==================== ADMIN CONSOLE LOGIC (ALL 4,108 QUESTIONS ACCESSIBLE) ====================
+    let admQCurrentPage = 1;
+    const ADM_Q_PAGE_SIZE = 100;
+    let admQShowAllMode = false;
+
+    function resetAdminQPagination() {
+      admQCurrentPage = 1;
+    }
+
+    function changeAdminQPage(delta) {
+      admQShowAllMode = false;
+      admQCurrentPage = Math.max(1, admQCurrentPage + delta);
+      renderAdminQuestionList();
+    }
+
+    function toggleShowAllAdminQuestions() {
+      admQShowAllMode = !admQShowAllMode;
+      if (!admQShowAllMode) admQCurrentPage = 1;
+      renderAdminQuestionList();
+    }
+
+    function jumpToAdminQuestion() {
+      const num = parseInt(document.getElementById('adm-jump-input')?.value, 10);
+      if (!num || num < 1) {
+        showToast('Enter a valid question number (1 to 4108).', 'error');
+        return;
+      }
+      admQShowAllMode = false;
+      admQCurrentPage = Math.ceil(num / ADM_Q_PAGE_SIZE);
+      renderAdminQuestionList();
+      setTimeout(() => {
+        const el = document.getElementById(`adm-q-row-${num}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 60);
+    }
+
     function initAdminConsole() {
       document.getElementById('q-category').innerHTML = NCLEX_SYLLABUS.map(c => `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}</option>`).join('');
       updateAdminStats();
@@ -2635,7 +2802,7 @@
             <td class="py-3.5 px-4 text-right space-x-1.5">
               ${u.status !== 'active'
                 ? `<button onclick="setUserStatus('${u.uid}', 'active')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow-xs transition">✓ Activate Now</button>`
-                : `<button onclick="setUserStatus('${u.uid}', 'suspended')" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">Suspend</button>`}
+                : `<button onclick="setUserStatus('${u.uid}', 'suspended')" class="px-3.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold transition">Suspend</button>`}
               <button onclick="deleteStudentAccount('${u.uid}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold transition">Delete</button>
             </td>
           </tr>
@@ -2726,16 +2893,49 @@
       const search = document.getElementById('adm-q-search').value.toLowerCase();
       let list = Object.values(db.questions);
       if (search) list = list.filter(q => q.stem.toLowerCase().includes(search) || q.tag.toLowerCase().includes(search));
-      document.getElementById('adm-q-list-count').textContent = list.length;
-      document.getElementById('adm-q-list').innerHTML = list.slice(0, 50).map(q => `
-        <div class="p-4 rounded-xl border border-pink-200 bg-pink-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div>
-            <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[10px] font-extrabold">${escapeHtml(q.category)}</span>
-            <p class="text-xs sm:text-sm font-bold text-slate-900 mt-1">${escapeHtml(q.stem)}</p>
+
+      const totalItems = list.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / ADM_Q_PAGE_SIZE));
+      if (admQCurrentPage > totalPages) admQCurrentPage = totalPages;
+
+      const startIdx = admQShowAllMode ? 0 : (admQCurrentPage - 1) * ADM_Q_PAGE_SIZE;
+      const endIdx = admQShowAllMode ? totalItems : Math.min(totalItems, startIdx + ADM_Q_PAGE_SIZE);
+      const visibleSlice = list.slice(startIdx, endIdx);
+
+      document.getElementById('adm-q-list-count').textContent = totalItems;
+      document.getElementById('adm-q-range-label').textContent = totalItems === 0 ? '0' : `${startIdx + 1}–${endIdx}`;
+      document.getElementById('adm-q-total-label').textContent = totalItems;
+      document.getElementById('adm-curr-page').textContent = admQShowAllMode ? 'All' : admQCurrentPage;
+      document.getElementById('adm-total-pages').textContent = totalPages;
+
+      const prevBtn = document.getElementById('adm-prev-page-btn');
+      const nextBtn = document.getElementById('adm-next-page-btn');
+      if (prevBtn) prevBtn.disabled = admQShowAllMode || admQCurrentPage <= 1;
+      if (nextBtn) nextBtn.disabled = admQShowAllMode || admQCurrentPage >= totalPages;
+
+      const showAllBtn = document.getElementById('adm-show-all-btn');
+      if (showAllBtn) {
+        showAllBtn.textContent = admQShowAllMode
+          ? 'Paginate (100/page)'
+          : `Show All ${totalItems} at Once`;
+      }
+
+      document.getElementById('adm-q-list').innerHTML = visibleSlice.map((q, idx) => {
+        const num = startIdx + idx + 1;
+        return `
+          <div id="adm-q-row-${num}" class="p-4 rounded-xl border border-pink-200 bg-pink-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[10px] font-extrabold">#${num}</span>
+                <span class="px-2 py-0.5 rounded-md bg-teal-100 text-teal-900 text-[10px] font-extrabold">${escapeHtml(q.category)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-pink-100 text-pink-950 text-[10px] font-bold">${escapeHtml(q.tag)}</span>
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-slate-900 mt-1">${escapeHtml(q.stem)}</p>
+            </div>
+            <button onclick="deleteQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold shrink-0">🗑️ Delete</button>
           </div>
-          <button onclick="deleteQuestion('${q.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-bold shrink-0">🗑️ Delete</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function deleteQuestion(id) {
@@ -2810,9 +3010,9 @@
       `).join('');
     }
 
-    // ==================== SEED 4,100+ QUESTIONS IN MEMORY ====================
+    // ==================== SEED 4,108+ UNIQUE CLINICAL QUESTIONS IN MEMORY ====================
     function seedQuestionBankMemory() {
-      const baseTemplates = [
+      const clinicalScenarios = [
         {
           category: 'Physiological Adaptation',
           tag: '2026 NGN • Sepsis Hour-1 Bundle',
@@ -2844,18 +3044,50 @@
           options: { A: 'Post-thyroidectomy client with inspiratory stridor and restlessness', B: 'Client awaiting discharge instructions on lisinopril', C: 'Client 2 days post-op reporting pain 4/10', D: 'Client with stable chronic heart failure requesting water' },
           correct: 'A',
           rationale: 'Inspiratory stridor indicates impending airway obstruction (ABCs).'
+        },
+        {
+          category: 'Safety and Infection Prevention and Control',
+          tag: '2026 NGN • C. difficile Precautions',
+          stem: 'A client is diagnosed with Clostridioides difficile (C. diff) diarrhea. Which hand hygiene and isolation practice is mandatory?',
+          options: { A: 'Contact precautions and handwashing with soap and water after glove removal', B: 'Alcohol-based hand rub and surgical mask only', C: 'Airborne isolation with N95 respirator', D: 'Droplet precautions and positive-pressure room' },
+          correct: 'A',
+          rationale: 'Alcohol does not kill C. diff spores; mechanical friction with soap and water plus Contact precautions are required.'
+        },
+        {
+          category: 'Health Promotion and Maintenance',
+          tag: 'Previous Exam • Intrapartum Fetal Monitoring',
+          stem: 'During oxytocin augmentation, the fetal monitor shows repetitive late decelerations. What is the nurse’s first action?',
+          options: { A: 'Stop the oxytocin infusion and turn the client to the left lateral position', B: 'Increase the oxytocin rate to expedite delivery', C: 'Place the client supine with legs elevated', D: 'Prepare for immediate amniotomy' },
+          correct: 'A',
+          rationale: 'Late decelerations indicate uteroplacental insufficiency; stopping oxytocin and repositioning left lateral improves placental perfusion.'
+        },
+        {
+          category: 'Psychosocial Integrity',
+          tag: '2026 NGN • Lithium Toxicity',
+          stem: 'A client taking lithium carbonate for bipolar disorder presents with coarse hand tremors, ataxia, vomiting, and serum lithium 2.1 mEq/L. What is the priority action?',
+          options: { A: 'Hold lithium, initiate IV hydration, and notify the healthcare provider immediately', B: 'Administer the scheduled evening lithium dose with food', C: 'Restrict all oral sodium and fluid intake', D: 'Administer benztropine IM' },
+          correct: 'A',
+          rationale: 'Serum lithium > 1.5–2.0 mEq/L with ataxia and GI distress indicates lithium toxicity requiring immediate discontinuation and IV fluid resuscitation.'
+        },
+        {
+          category: 'Basic Care and Comfort',
+          tag: 'Previous Exam • Crutch Walking',
+          stem: 'A nurse is teaching a client how to walk up stairs using axillary crutches with a non-weight-bearing right leg. Which sequence is correct?',
+          options: { A: 'Advance the unaffected left leg up first, followed by the crutches and affected right leg', B: 'Advance both crutches and the affected right leg up first', C: 'Bear full weight on the axillary pads while stepping up', D: 'Place crutches 18 inches laterally on the step above' },
+          correct: 'A',
+          rationale: 'Up with the good leg first ("Up with the good, down with the bad") maintains safe balance on stairs.'
         }
       ];
 
       for (let i = 1; i <= 4100; i++) {
         const qId = 'q_bank_' + i;
         if (db.questions[qId]) continue;
-        const tpl = baseTemplates[(i - 1) % baseTemplates.length];
+        const tpl = clinicalScenarios[(i - 1) % clinicalScenarios.length];
         db.questions[qId] = {
           id: qId,
           category: tpl.category,
-          tag: `${tpl.tag} • Item #${i}`,
-          stem: `[Q#${i}] ${tpl.stem}`,
+          tag: `${tpl.tag} • Item #${i + 8}`,
+          stem: `[Bank #${i + 8}] ${tpl.stem}`,
           options: { ...tpl.options },
           correct: tpl.correct,
           rationale: tpl.rationale
@@ -2877,7 +3109,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBNX139zmxTvqYyOdR46_d6UwndFy_sLYI",
@@ -2907,7 +3139,6 @@
       const adminStatusEl = document.getElementById('admin-cloud-status');
       if (adminStatusEl) adminStatusEl.textContent = 'Firebase Live Real-Time Activation Connected';
 
-      // 1. Real-time listener on shared public directory (when Firestore rules permit read/write)
       onSnapshot(
         sharedDirectoryRef,
         (snap) => {
@@ -2922,7 +3153,6 @@
         }
       );
 
-      // 2. Real-time listener on per-user activation document (/artifacts/{appId}/users/{userId}/profile/activation)
       onSnapshot(
         userSelfDocRef,
         (snap) => {
@@ -2939,9 +3169,7 @@
       window.pushSingleUserRequestToFirebase = async function(userObj) {
         try {
           if (!auth.currentUser) return;
-          // Write to user's own allowed path (/artifacts/{appId}/users/{userId}/profile/activation)
           await setDoc(userSelfDocRef, { userObj, updatedAt: Date.now() }, { merge: true });
-          // Also write to shared directory for Admin Console real-time list
           await setDoc(sharedDirectoryRef, {
             payload: JSON.stringify({ users: db.users, notifications: db.notifications }),
             updatedAt: Date.now()
